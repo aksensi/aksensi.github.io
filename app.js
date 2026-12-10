@@ -74,15 +74,51 @@ let projectCategory = 'all';
   let showAllProjects = window.location.hash.startsWith('#project-');
   const projectMore = $('#project-more');
 const categoryLabels = { ai: 'AI and NLP', vision: 'Vision and imaging', ml: 'Applied ML', data: 'Data and analytics' };
+const projectDialog = $('#project-dialog');
+let projectTrigger;
+function openProject(project, trigger) {
+  projectTrigger = trigger;
+  $('#project-dialog-title').textContent = project.title;
+  $('#project-dialog-kind').textContent = project.kind;
+  $('#project-dialog-summary').textContent = project.description;
+  const tags = $('#project-dialog-skills');
+  tags.replaceChildren(...project.stack.map(skill => addText('span', skill)));
+  const publication = window.portfolioContent.publications.find(item => item.project === project.id);
+  const link = $('#project-dialog-publication');
+  link.hidden = !publication;
+  if (publication) {
+    link.href = publication.url;
+    link.textContent = publication.url.includes('doi.org') ? 'Read publication' : 'Find on IEEE author profile';
+  } else link.removeAttribute('href');
+  projectDialog.showModal();
+  projectDialog.scrollTop = 0;
+  document.body.classList.add('dialog-open');
+}
+$('#project-close').addEventListener('click', () => projectDialog.close());
+projectDialog.addEventListener('click', event => {
+  if (event.target !== projectDialog) return;
+  const bounds = projectDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) projectDialog.close();
+});
+projectDialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  projectTrigger?.focus({ preventScroll: true });
+});
 const projectNodes = window.portfolioContent.projects.map(project => {
   const card = document.createElement('article');
-  card.className = 'project-card'; card.id = `project-${project.id}`;
-  card.append(addText('p', project.kind, 'project-kind'), addText('h3', project.title), addText('p', project.description));
+  card.className = 'project-card project-tile'; card.id = `project-${project.id}`;
+  card.append(addText('p', project.kind, 'project-kind'), addText('h3', project.title));
   const tags = document.createElement('div'); tags.className = 'tags';
   project.stack.forEach(item => tags.append(addText('span', item)));
   card.append(tags);
-  const publication = window.portfolioContent.publications.find(item => item.project === project.id);
-  if (publication) { const link = document.createElement('a'); link.href = publication.url; link.textContent = publication.url.includes('doi.org') ? 'Read publication' : 'Find on IEEE author profile'; link.className = 'text-link'; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link); }
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'project-open text-link';
+  open.textContent = 'View summary +';
+  open.setAttribute('aria-label', `View ${project.title} summary`);
+  open.setAttribute('aria-haspopup', 'dialog');
+  open.addEventListener('click', () => openProject(project, open));
+  card.append(open);
   projectGrid.append(card);
   return { project, card, search: [project.title, project.description, project.kind, categoryLabels[project.category], ...project.stack].join(' ').toLowerCase() };
 });

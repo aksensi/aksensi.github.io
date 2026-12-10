@@ -139,3 +139,27 @@ body,body *{font-family:var(--body)!important}
  .education-tiles .education-tile{gap:0}
  .education-tiles .education-open{padding-top:12px;text-align:left}
 }
+
+/* Project tiles reveal their summary in the same dialog pattern as education. */
+.project-grid .project-tile{min-height:270px;cursor:pointer}
+.project-grid .project-tile .tags{margin-top:auto;margin-bottom:22px}
+.project-open{background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 6px;align-self:flex-start;text-align:left;cursor:pointer}
+.project-open::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.project-tile:focus-within{outline:3px solid var(--accent);outline-offset:5px}
+#project-dialog{max-width:800px}
+#project-dialog .dialog-top{justify-content:flex-end;margin-bottom:8px}
+#project-dialog h2{font-size:1.8rem;line-height:1.35;overflow-wrap:anywhere;margin-bottom:24px}
+#project-dialog-kind{font-size:.75rem;margin-bottom:12px}
+#project-dialog h3{font-size:1rem;margin:24px 0 12px}
+#project-dialog-summary{font-size:.95rem;line-height:1.8;color:var(--muted)}
+#project-dialog-skills{gap:8px}
+#project-dialog-publication{margin-top:28px}
+#project-dialog-publication[hidden]{display:none}
+@media(max-width:760px){
+ .project-grid .project-tile{min-height:0}
+ .project-grid .project-tile .tags{margin-bottom:16px}
+ .project-grid .project-open{margin-top:0;font-size:.72rem}
+ #project-dialog{padding:20px;max-height:88dvh}
+ #project-dialog h2{font-size:1.3rem}
+ #project-dialog-summary{font-size:.85rem;line-height:1.75}
+}
