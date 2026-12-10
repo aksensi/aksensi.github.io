@@ -82,3 +82,5 @@ body,body *{font-family:var(--body)!important}
 @media(max-width:1199px){.has-section-sidebar .hero{display:flex;flex-direction:column;align-items:flex-start;gap:26px}.profile-portrait{order:-1;width:180px;padding:7px;border-radius:21px}.profile-portrait img{border-radius:15px}}
 
 .about-hero .hero-description{font-size:1rem;line-height:1.85;margin-bottom:22px;max-width:760px}.about-hero .hero-description:last-child{margin-bottom:0}.has-section-sidebar .about-hero{padding-bottom:64px}
+
+#publications .publication-row:first-child{border-top:0;padding-top:0}
