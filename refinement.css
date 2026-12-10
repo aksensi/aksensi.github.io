@@ -80,3 +80,5 @@ body,body *{font-family:var(--body)!important}
 .profile-portrait{margin:0;width:300px;justify-self:end;border:1px solid var(--line);padding:10px;background:var(--panel);border-radius:28px;overflow:hidden}.profile-portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
 @media(min-width:1200px){.has-section-sidebar .hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:48px}.hero-copy{min-width:0}.has-section-sidebar .hero h1{font-size:clamp(2.2rem,3.2vw,3.3rem)}}
 @media(max-width:1199px){.has-section-sidebar .hero{display:flex;flex-direction:column;align-items:flex-start;gap:26px}.profile-portrait{order:-1;width:180px;padding:7px;border-radius:21px}.profile-portrait img{border-radius:15px}}
+
+.about-hero .hero-description{font-size:1rem;line-height:1.85;margin-bottom:22px;max-width:760px}.about-hero .hero-description:last-child{margin-bottom:0}.has-section-sidebar .about-hero{padding-bottom:64px}

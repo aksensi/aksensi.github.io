@@ -64,7 +64,7 @@ if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: 0.08 });
   document.querySelectorAll('.work-card, .timeline-entry, .about-copy').forEach(node => { node.classList.add('reveal'); observer.observe(node); });
   const navObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) document.querySelectorAll('.section-sidebar nav a').forEach(a => { const active = a.hash === `#${entry.target.id}`; if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }), { rootMargin: '-20% 0px -50% 0px' });
-  document.querySelectorAll('#experience, #expertise, #education, #projects, #about').forEach(section => navObserver.observe(section));
+  document.querySelectorAll('#about, #experience, #expertise, #education, #projects').forEach(section => navObserver.observe(section));
 }
 
 // A shared project catalog keeps category filters, search, and publication links in sync.

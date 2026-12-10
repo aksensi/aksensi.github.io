@@ -27,9 +27,8 @@ assert.equal(new Set(projects.map(project => project.title.toLowerCase())).size,
 for (const publication of publications) assert(projects.some(project => project.id === publication.project), 'Publication points to a missing project');
 const index = await readFile(new URL('index.html', root), 'utf8');
 for (const [, key] of index.matchAll(/data-case="([^"]+)"/g)) assert(cases[key], `Missing case study ${key}`);
-const summary = index.match(/<div class="impact-strip[\s\S]*?<\/div>\s*<\/div>/)?.[0];
-assert(summary?.includes('2+ years') && summary.includes('M.S. · NC State'));
-assert(!/5 weeks|16,000|200\+/.test(summary), 'Opening summary still contains employer metrics');
-assert(!/Robotics, perception|4 papers/.test(summary), 'Opening summary contains removed items');
+assert.equal((index.match(/id="about"/g) || []).length, 1, 'About must appear once');
+assert(index.indexOf('id="about"') < index.indexOf('id="experience"'), 'About must be the landing section');
+assert(!/impact-strip|building useful AI|class="current-role"|class="hero-actions"/.test(index), 'Removed hero content remains');
 for (const file of ['app.js', 'content.js', 'outside.js']) new vm.Script(await readFile(new URL(file, root), 'utf8'));
 console.log('Passed: local links, anchors, unique IDs, excluded content, case-study data, and JavaScript syntax.');
