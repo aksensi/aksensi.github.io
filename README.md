@@ -1,6 +1,6 @@
 # Akshay Khanna portfolio
 
-Live website: https://aksensi.github.io/akshay-github.io/
+Live website: https://aksensi.github.io/
 
 Static HTML, CSS, and JavaScript.
 
