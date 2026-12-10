@@ -152,7 +152,7 @@ body,body *{font-family:var(--body)!important}
 #project-dialog-kind{font-size:.75rem;margin-bottom:12px}
 #project-dialog h3{font-size:1rem;margin:24px 0 12px}
 #project-dialog-summary{font-size:.95rem;line-height:1.8;color:var(--muted)}
-#project-dialog-skills{gap:8px}
+#project-dialog-skills{gap:8px;margin-top:24px}
 #project-dialog-publication{margin-top:28px}
 #project-dialog-publication[hidden]{display:none}
 @media(max-width:760px){
