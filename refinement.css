@@ -125,3 +125,17 @@ body,body *{font-family:var(--body)!important}
  .journal-end{padding-block:28px}
  .life-gallery{padding-bottom:25px}
 }
+
+/* Keep the desktop tile arrangement on phones, scaled to two columns. */
+@media(max-width:760px){
+ .project-grid,.education-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .project-grid>.project-card,.education-tiles>.education-tile{min-width:0;padding:14px;border-radius:12px;min-height:0}
+ .project-grid .project-card h3,.education-tiles .education-tile h3{font-size:1rem;line-height:1.35;letter-spacing:-.035em;overflow-wrap:anywhere;margin-bottom:12px}
+ .project-grid .project-kind,.education-tiles .project-kind{font-size:.65rem;line-height:1.6;margin-bottom:12px}
+ .project-grid .project-card>p:not(.project-kind),.education-tiles .education-tile>p:not(.project-kind){font-size:.8rem;line-height:1.6;overflow-wrap:anywhere}
+ .project-grid .tags{gap:5px;margin-top:auto;padding-top:12px}
+ .project-grid .tags span{font-size:.65rem;padding:3px 6px;max-width:100%;overflow-wrap:anywhere}
+ .project-grid .text-link,.education-tiles .education-open{font-size:.75rem;line-height:1.5}
+ .education-tiles .education-tile{gap:0}
+ .education-tiles .education-open{padding-top:12px;text-align:left}
+}
