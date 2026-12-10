@@ -163,3 +163,7 @@ body,body *{font-family:var(--body)!important}
  #project-dialog h2{font-size:1.3rem}
  #project-dialog-summary{font-size:.85rem;line-height:1.75}
 }
+
+/* Keep project and education tiles and their popups free of dotted dividers. */
+.project-card .tags{border-top:0}
+#project-dialog .dialog-top,#education-dialog .dialog-top{border:0;padding-bottom:0}
