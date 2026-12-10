@@ -1,5 +1,49 @@
-dist/
-node_modules/
-.DS_Store
-Thumbs.db
-*.log
+# Deny new files by default. Only reviewed website files below may be committed.
+*
+
+# Required parent directories
+!/.github/
+!/assets/
+!/scripts/
+!/.github/workflows/
+!/assets/logos/
+!/assets/photos/
+
+# Reviewed public website files
+!/.github/workflows/pages.yml
+!/.gitignore
+!/.nojekyll
+!/404.html
+!/README.md
+!/app.js
+!/assets/favicon.svg
+!/assets/logos/deutsche-bank.png
+!/assets/logos/innoveo.png
+!/assets/logos/nc-state.svg
+!/assets/logos/sun-mobility.png
+!/assets/logos/waters.svg
+!/assets/photos/mobile-robot-arm.jpg
+!/assets/photos/mountaineering-rock.jpg
+!/assets/photos/mountaineering-snow.jpg
+!/assets/photos/profile.jpg
+!/assets/photos/robot-dog.jpg
+!/assets/photos/running-finish.jpg
+!/assets/photos/running-race.jpg
+!/assets/photos/skydiving.jpg
+!/assets/social-card.svg
+!/content.js
+!/editorial.css
+!/index.html
+!/outside.css
+!/outside.html
+!/outside.js
+!/package.json
+!/refinement.css
+!/scripts/build.mjs
+!/scripts/check.mjs
+!/scripts/serve.mjs
+!/styles.css
+
+
+# Never add secrets, private documents, or original media here.
+# Existing tracked files are not made private by this ignore file.
