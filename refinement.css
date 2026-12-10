@@ -167,3 +167,11 @@ body,body *{font-family:var(--body)!important}
 /* Keep project and education tiles and their popups free of dotted dividers. */
 .project-card .tags{border-top:0}
 #project-dialog .dialog-top,#education-dialog .dialog-top{border:0;padding-bottom:0}
+
+/* A quiet terminal caret replaces the logo and contact headline punctuation. */
+.text-cursor{display:inline-block;width:.055em;height:.82em;margin-left:.12em;vertical-align:-.04em;background:currentColor;animation:caret-blink 1.2s steps(1,end) infinite}
+.wordmark{white-space:nowrap}
+.wordmark .text-cursor{color:var(--accent);width:.065em}
+@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.text-cursor{animation:none}}
+@media print{.text-cursor{animation:none}}
