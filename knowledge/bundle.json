@@ -1,0 +1,1333 @@
+{
+  "version": "2026-12-11.1",
+  "sources": {
+    "profile": {
+      "title": "About Akshay",
+      "url": "/portfolio.html#about"
+    },
+    "experience": {
+      "title": "Professional experience",
+      "url": "/portfolio.html#experience"
+    },
+    "skills": {
+      "title": "Technical skills",
+      "url": "/portfolio.html#expertise"
+    },
+    "education": {
+      "title": "Education",
+      "url": "/portfolio.html#education"
+    },
+    "projects": {
+      "title": "Projects",
+      "url": "/portfolio.html#projects"
+    },
+    "publications": {
+      "title": "Peer-reviewed publications",
+      "url": "/portfolio.html#publications"
+    },
+    "interests": {
+      "title": "Outside of work",
+      "url": "/outside.html"
+    },
+    "contact": {
+      "title": "Contact Akshay",
+      "url": "/portfolio.html#contact"
+    },
+    "project-gpt": {
+      "title": "Language model from scratch",
+      "url": "/portfolio.html#project-gpt"
+    },
+    "project-passengers": {
+      "title": "Passenger detection in bus transport",
+      "url": "/portfolio.html#project-passengers"
+    },
+    "project-edge": {
+      "title": "Deep compression for edge devices",
+      "url": "/portfolio.html#project-edge"
+    },
+    "project-gan": {
+      "title": "Pruning generative networks",
+      "url": "/portfolio.html#project-gan"
+    },
+    "project-simclr": {
+      "title": "Self supervised image representations",
+      "url": "/portfolio.html#project-simclr"
+    },
+    "project-terrain": {
+      "title": "Terrain identification from wearable sensors",
+      "url": "/portfolio.html#project-terrain"
+    },
+    "project-retina": {
+      "title": "Retinal disorder classification",
+      "url": "/portfolio.html#project-retina"
+    },
+    "project-metrology": {
+      "title": "Single view metrology",
+      "url": "/portfolio.html#project-metrology"
+    },
+    "project-pyramid": {
+      "title": "Interactive pyramid blending",
+      "url": "/portfolio.html#project-pyramid"
+    },
+    "project-kalman": {
+      "title": "Kalman filtering and state estimation",
+      "url": "/portfolio.html#project-kalman"
+    },
+    "project-speech": {
+      "title": "Native and non native English speech",
+      "url": "/portfolio.html#project-speech"
+    },
+    "project-articles": {
+      "title": "Scientific article text classification",
+      "url": "/portfolio.html#project-articles"
+    },
+    "project-insurance": {
+      "title": "Automobile insurance fraud detection",
+      "url": "/portfolio.html#project-insurance"
+    },
+    "project-credit": {
+      "title": "Credit fraud detection",
+      "url": "/portfolio.html#project-credit"
+    },
+    "project-rain": {
+      "title": "Rainfall prediction",
+      "url": "/portfolio.html#project-rain"
+    },
+    "project-ltv": {
+      "title": "Customer lifetime value and segmentation",
+      "url": "/portfolio.html#project-ltv"
+    },
+    "project-farm": {
+      "title": "AI Farm crop recommendation",
+      "url": "/portfolio.html#project-farm"
+    },
+    "project-mcq": {
+      "title": "Study question generator",
+      "url": "/portfolio.html#project-mcq"
+    },
+    "project-covid": {
+      "title": "Pandemic trends and visualization",
+      "url": "/portfolio.html#project-covid"
+    },
+    "project-cotton": {
+      "title": "Cotton fiber image analysis",
+      "url": "/portfolio.html#project-cotton"
+    },
+    "project-housing": {
+      "title": "Nashville housing data cleaning",
+      "url": "/portfolio.html#project-housing"
+    },
+    "project-movies": {
+      "title": "Movie data exploratory analysis",
+      "url": "/portfolio.html#project-movies"
+    }
+  },
+  "records": [
+    {
+      "id": "profile",
+      "category": "profile",
+      "title": "Akshay Vijay Khanna",
+      "summary": "Akshay is an AI/ML software engineer with 2+ years of experience, currently at Deutsche Bank. He builds enterprise RAG platforms, reusable agent workflows, and evaluation pipelines for AI coding tools. His work covers retrieval, tool integration, cloud deployment, and the controls needed to run AI applications in production.\n\nHe holds a master’s in Electrical Engineering from NC State, with a focus on machine learning and computer vision. He is interested in building reliable, compliance-aware AI systems that solve practical problems. He cares about how these systems perform in production and whether they make work easier for the people using them.",
+      "tags": [
+        "about",
+        "software engineer",
+        "AI",
+        "ML",
+        "Deutsche Bank",
+        "NC State"
+      ],
+      "sourceIds": [
+        "profile"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "experience-1",
+      "category": "experience",
+      "title": "Deutsche Bank",
+      "summary": "FEB 2025 to PRESENT North Carolina Deutsche Bank Software Engineer, AI/ML Enterprise AI across Regulatory and Cross Product (dbSleuth) and AI Developer Experience. Independently architected and deployed Knowledge Store, an enterprise RAG platform, on Google Kubernetes Engine in five weeks using Docker, Helm, and automated CI/CD. Built incremental ingestion and hybrid retrieval with PostgreSQL, pgvector, and Redis, with user-level access controls, jailbreak detection, and PII redaction. Created 25+ reusable agent workflows using MCP and REST APIs, and supported AI adoption across 200+ technical and business users. Designed 10+ LLM-as-a-Judge and deterministic evaluation pipelines for coding assistants used by 16,000+ people, covering code correctness, context fidelity, and injection attacks. Python RAG and MCP GCP / Kubernetes",
+      "tags": [
+        "Deutsche Bank",
+        "experience",
+        "work"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "experience-2",
+      "category": "experience",
+      "title": "Waters Corporation",
+      "summary": "JUN 2023 to AUG 2023 Remote Waters Corporation Data Science Intern Developed Python pipelines for brain image segmentation, tissue classification, and mass spectrometry data exploration. Evaluated dimensionality reduction and clustering approaches, including PCA, t SNE, UMAP, and HDBSCAN. Built 10+ Streamlit dashboards for object masking, analyte composition, and clustering results. Used version control and CI/CD while delivering research tasks in two week sprint cycles. Image Processing Clustering Streamlit",
+      "tags": [
+        "Waters Corporation",
+        "experience",
+        "work"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "experience-3",
+      "category": "experience",
+      "title": "Autonomous robot dog",
+      "summary": "MAY 2023 to JUN 2023 NC State RESEARCH EXPERIENCE Autonomous robot dog Graduate Research Assistant Implemented autonomous navigation and point cloud generation using RTAB MAP and Nav2. Integrated camera and LiDAR data through ROS 2, explored YOLOv8 obstacle detection, and worked on simulation in Gazebo. Improved point cloud processing through statistical outlier removal, voxel downsampling, and alignment with Open3D. ROS 2 LiDAR RealSense Open3D Gazebo",
+      "tags": [
+        "Autonomous robot dog",
+        "experience",
+        "work"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "experience-4",
+      "category": "experience",
+      "title": "Visual SLAM and autonomous navigation",
+      "summary": "JAN 2023 to MAY 2023 NC State GRADUATE ENGINEERING PROJECT Visual SLAM and autonomous navigation Integration Lead · Graduate project Integrated RTAB MAP with a ZED camera and Jetson Nano to generate point clouds and occupancy maps. Worked with a Clearpath Jackal UGV and JACO arm to explore navigation and 3D reconstruction. Connected ROS topics in Python and used Adaptive Monte Carlo Localization and move_base to coordinate global and local planning. Visual SLAM ROS Jetson Nano RTAB MAP AMCL",
+      "tags": [
+        "Visual SLAM and autonomous navigation",
+        "experience",
+        "work"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "experience-5",
+      "category": "experience",
+      "title": "Sun Mobility",
+      "summary": "NOV 2021 to JUL 2022 Mumbai, India Sun Mobility Data Analytics Intern Connected operational data, customer behavior, and business decisions for battery swapping infrastructure. Supported a data driven rollout strategy across 30+ cities through market research and transport analysis. Analyzed battery performance and customer usage with Python, SQL, regression, and classification models. Created Tableau KPI dashboards and communicated survey findings to business and project stakeholders. SQL / Python Tableau Predictive Analytics",
+      "tags": [
+        "Sun Mobility",
+        "experience",
+        "work"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "experience-6",
+      "category": "experience",
+      "title": "Innoveo",
+      "summary": "MAR 2021 to JUN 2021 Remote · Switzerland Innoveo Data and Business Analyst Intern Contributed to low code/no code software delivery, UI design, requirements analysis, and testing. Designed and documented an asset management tool with stakeholder and client input. Developed a Dialogflow chatbot connected to REST APIs and database webhooks for real time retrieval. Worked across the SDLC, from requirements and interaction design to manual testing and automation. Dialogflow REST APIs SDLC and UI Design",
+      "tags": [
+        "Innoveo",
+        "experience",
+        "work"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "case-knowledge",
+      "category": "experience",
+      "title": "Knowledge Store",
+      "summary": "Deutsche Bank · Regulatory and Cross Product (dbSleuth)\nEnterprise knowledge was spread across repositories, Confluence pages, and documents. Akshay identified a division wide discovery gap and independently architected a retrieval platform to connect those sources.\nAkshay owned delivery from ideation to deployment on Google Kubernetes Engine in five weeks. Asynchronous, multithreaded ingestion uses GCS staging, content hashing, and incremental indexing to avoid redundant embeddings. PostgreSQL and pgvector combine with Reciprocal Rank Fusion for hybrid retrieval, while Redis provides semantic caching. REST APIs deliver natural language queries and citation backed responses.\nUser level retrieval permissions, classifier based jailbreak detection, and output level PII redaction support enterprise AI governance. Docker, Helm, automated CI/CD, and scheduled GitHub Actions support delivery and ingestion.\nDelivered a production enterprise RAG platform in five weeks, with incremental ingestion, hybrid retrieval, and access aware responses.\n4,200+ Files collected\n53 Repositories connected\n2,020 Confluence pages\n7+ File formats supported",
+      "tags": [
+        "Python",
+        "PostgreSQL",
+        "pgvector",
+        "Redis",
+        "GCS",
+        "GKE",
+        "Docker",
+        "Helm",
+        "rag",
+        "retrieval",
+        "production",
+        "cloud",
+        "kubernetes"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "case-agents",
+      "category": "experience",
+      "title": "Governed agentic workflows",
+      "summary": "Deutsche Bank · Regulatory and Cross Product (dbSleuth)\nEnterprise AI adoption needs reusable workflows, reliable tool integration, and appropriate human oversight. His work focused on bringing those pieces together for technical and business users.\nAkshay designed and scaled 25+ reusable AI skills using MCP, hybrid RAG, REST APIs, and human in the loop controls. These skills automate enterprise SDLC workflows while keeping verification and governance part of the process.\nAkshay supported adoption through all hands presentations, technical demonstrations, and knowledge transfer sessions, establishing a continuous feedback loop for iteration. The work supported spec driven development readiness across 175 repositories and delivery of 1,000+ Jira items.\nEnabled creation and verification of 48 Jira stories and 102 dependency links in under 13 minutes, with zero reported issues in that workflow. Led AI adoption across 200+ technical and business users.\n25+ Governed AI skills\n48 Jira stories verified\n102 Dependency links verified\n<13 min For the story/link workflow",
+      "tags": [
+        "MCP",
+        "Hybrid RAG",
+        "REST APIs",
+        "Human in the loop",
+        "Jira",
+        "OpenSpec",
+        "agents",
+        "agentic",
+        "workflows",
+        "mcp"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "case-evaluation",
+      "category": "experience",
+      "title": "AI developer experience",
+      "summary": "Deutsche Bank · AI DevX / AI Enablement\nCoding assistants used by 16,000+ people require consistent evaluation of correctness, safety, and context fidelity, alongside visibility into adoption and cost.\nAkshay designed an evaluation framework with 10+ LLM as a Judge and deterministic pipelines, automated multi turn regression testing, and BDD workflows. Grafana tracks 20+ safety and performance metrics. He also integrated LiteLLM, mandatory API cost tagging, and Langfuse observability into the SDK for provider agnostic model access and distributed tracing.\nEvaluations cover injection attacks, context fidelity, and code correctness. The SDK work enables agent telemetry, token monitoring, and cost attribution across 20+ services and 50+ users.\nAnalyzed AI adoption with a tree based classifier and identified an opportunity for a 13% reduction in AI infrastructure costs. This is an identified opportunity, rather than a claim of realized savings.\n16,000+ Coding assistant users\n20M+ Jira stories analyzed\n96.8% Adoption classifier F1 score\n13% Potential infrastructure cost reduction",
+      "tags": [
+        "LiteLLM",
+        "Langfuse",
+        "Grafana",
+        "LLM as a Judge",
+        "BDD",
+        "Classification",
+        "evaluation",
+        "coding",
+        "llm",
+        "observability"
+      ],
+      "sourceIds": [
+        "experience"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-ai-10",
+      "category": "skills",
+      "title": "AI and machine learning",
+      "summary": "Agentic AI, RAG, Context Engineering, LLM Evaluation, Vector Embeddings, Supervised and Unsupervised Learning",
+      "tags": [
+        "Agentic AI",
+        "RAG",
+        "Context Engineering",
+        "LLM Evaluation",
+        "Vector Embeddings",
+        "Supervised and Unsupervised Learning"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-ai-11",
+      "category": "skills",
+      "title": "Models and frameworks",
+      "summary": "PyTorch, TensorFlow, Keras, Hugging Face, LangChain, LangGraph, Google ADK, LiteLLM",
+      "tags": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "Hugging Face",
+        "LangChain",
+        "LangGraph",
+        "Google ADK",
+        "LiteLLM"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-engineering-12",
+      "category": "skills",
+      "title": "Languages",
+      "summary": "Python, SQL, Java, JavaScript, MATLAB",
+      "tags": [
+        "Python",
+        "SQL",
+        "Java",
+        "JavaScript",
+        "MATLAB"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-cloud-13",
+      "category": "skills",
+      "title": "Cloud and delivery",
+      "summary": "GCP, Terraform, Docker, Kubernetes, Jenkins, Airflow, Spark / PySpark, Hadoop, Databricks, Artifactory",
+      "tags": [
+        "GCP",
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "Airflow",
+        "Spark / PySpark",
+        "Hadoop",
+        "Databricks",
+        "Artifactory"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-cloud-14",
+      "category": "skills",
+      "title": "Observability and MLOps",
+      "summary": "Langfuse, OpenTelemetry, MLflow, Grafana",
+      "tags": [
+        "Langfuse",
+        "OpenTelemetry",
+        "MLflow",
+        "Grafana"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-data-15",
+      "category": "skills",
+      "title": "Data and storage",
+      "summary": "PostgreSQL, pgvector, Redis, BigQuery, AlloyDB, Cloud SQL, MySQL, MongoDB, SQL Server / T SQL, Snowflake",
+      "tags": [
+        "PostgreSQL",
+        "pgvector",
+        "Redis",
+        "BigQuery",
+        "AlloyDB",
+        "Cloud SQL",
+        "MySQL",
+        "MongoDB",
+        "SQL Server / T SQL",
+        "Snowflake"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-engineering-16",
+      "category": "skills",
+      "title": "Tools and protocols",
+      "summary": "MCP, OpenSpec, Jira, Confluence, Postman, Dialogflow, Selenium, GitLab CI/CD, Linux",
+      "tags": [
+        "MCP",
+        "OpenSpec",
+        "Jira",
+        "Confluence",
+        "Postman",
+        "Dialogflow",
+        "Selenium",
+        "GitLab CI/CD",
+        "Linux"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-vision-17",
+      "category": "skills",
+      "title": "Computer vision and robotics",
+      "summary": "OpenCV, Open3D, ROS / ROS 2, RTAB MAP, Nav2, AMCL, YOLO, Gazebo, rviz, LiDAR, 3D Reconstruction",
+      "tags": [
+        "OpenCV",
+        "Open3D",
+        "ROS / ROS 2",
+        "RTAB MAP",
+        "Nav2",
+        "AMCL",
+        "YOLO",
+        "Gazebo",
+        "rviz",
+        "LiDAR",
+        "3D Reconstruction"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "skills-data-18",
+      "category": "skills",
+      "title": "Analytics and visualization",
+      "summary": "pandas, NumPy, SciPy, Scikit learn, Tableau, Power BI, Excel, Streamlit, Plotly, Matplotlib, Seaborn",
+      "tags": [
+        "pandas",
+        "NumPy",
+        "SciPy",
+        "Scikit learn",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Streamlit",
+        "Plotly",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "sourceIds": [
+        "skills"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "education-1",
+      "category": "education",
+      "title": "North Carolina State University",
+      "summary": "2022 to 2024 North Carolina State University Master of Science in Electrical Engineering Machine Learning concentration",
+      "tags": [
+        "degree",
+        "university",
+        "masters",
+        "education"
+      ],
+      "sourceIds": [
+        "education"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "education-2",
+      "category": "education",
+      "title": "University of Mumbai",
+      "summary": "2018 to 2022 University of Mumbai Bachelor of Engineering in Electronics and Telecommunication Engineering",
+      "tags": [
+        "degree",
+        "university",
+        "masters",
+        "education"
+      ],
+      "sourceIds": [
+        "education"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-gpt",
+      "category": "projects",
+      "title": "Language model from scratch",
+      "summary": "Academic project. Built a GPT style text generation pipeline on OpenWebText, including vocabulary extraction and memory mapped text retrieval.",
+      "tags": [
+        "Python",
+        "GPT",
+        "OpenWebText"
+      ],
+      "sourceIds": [
+        "project-gpt"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-passengers",
+      "category": "projects",
+      "title": "Passenger detection in bus transport",
+      "summary": "Undergraduate final year project. Collected aerial camera views in Mumbai buses and trained YOLOv5 for passenger detection. Used region of interest masking to reduce over counting and displayed crowd information in an app.",
+      "tags": [
+        "YOLOv5",
+        "Raspberry Pi",
+        "OpenCV"
+      ],
+      "sourceIds": [
+        "project-passengers"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-edge",
+      "category": "projects",
+      "title": "Deep compression for edge devices",
+      "summary": "Academic project. Explored VGG 16 compression on CIFAR 10 using layer sensitivity analysis, pruning, K means quantization, and Huffman encoding.",
+      "tags": [
+        "PyTorch",
+        "Model Compression",
+        "CIFAR 10"
+      ],
+      "sourceIds": [
+        "project-edge"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-gan",
+      "category": "projects",
+      "title": "Pruning generative networks",
+      "summary": "Academic project. Pruned generator and discriminator layers in DCGAN models trained on CIFAR 10 and Fashion MNIST, studying sparsity alongside image quality.",
+      "tags": [
+        "DCGAN",
+        "Pruning",
+        "Generative Models"
+      ],
+      "sourceIds": [
+        "project-gan"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-simclr",
+      "category": "projects",
+      "title": "Self supervised image representations",
+      "summary": "Academic project. Implemented SimCLR with PyTorch Lightning to study image feature representation against supervised baselines.",
+      "tags": [
+        "SimCLR",
+        "PyTorch Lightning",
+        "Computer Vision"
+      ],
+      "sourceIds": [
+        "project-simclr"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-terrain",
+      "category": "projects",
+      "title": "Terrain identification from wearable sensors",
+      "summary": "Academic research project. Used accelerometer and gyroscope time series to identify terrain for a prosthetic leg application. Explored LSTM models, sliding windows, interpolation, and class imbalance.",
+      "tags": [
+        "LSTM",
+        "Time Series",
+        "Sensor Data"
+      ],
+      "sourceIds": [
+        "project-terrain"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-retina",
+      "category": "projects",
+      "title": "Retinal disorder classification",
+      "summary": "Published research · 2021. Designed a deep CNN for four category OCT retinal disorder classification using pooling, dropout, undersampling, and image augmentation.",
+      "tags": [
+        "TensorFlow",
+        "Keras",
+        "Medical Imaging"
+      ],
+      "sourceIds": [
+        "project-retina"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-metrology",
+      "category": "projects",
+      "title": "Single view metrology",
+      "summary": "Academic project. Reconstructed spatial dimensions and a 3D projection from a single image using vanishing points, homography, and world to image transforms; mapped object planes in Blender.",
+      "tags": [
+        "OpenCV",
+        "3D Geometry",
+        "Blender"
+      ],
+      "sourceIds": [
+        "project-metrology"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-pyramid",
+      "category": "projects",
+      "title": "Interactive pyramid blending",
+      "summary": "Academic project. Implemented Gaussian and Laplacian pyramid blending with custom convolution, padding, and sampling functions. Built a Tkinter interface for selecting image masks.",
+      "tags": [
+        "OpenCV",
+        "Tkinter",
+        "Image Processing"
+      ],
+      "sourceIds": [
+        "project-pyramid"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-kalman",
+      "category": "projects",
+      "title": "Kalman filtering and state estimation",
+      "summary": "Academic project. Modeled a constant velocity dynamical system with noisy measurements in MATLAB, calculating Kalman gain, state estimates, and instantaneous mean squared error.",
+      "tags": [
+        "MATLAB",
+        "Signal Processing",
+        "State Estimation"
+      ],
+      "sourceIds": [
+        "project-kalman"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-speech",
+      "category": "projects",
+      "title": "Native and non native English speech",
+      "summary": "Published research · 2021. Compared CNN and classical machine learning approaches for speech classification as a foundation for accent conversion research.",
+      "tags": [
+        "CNN",
+        "Speech Classification",
+        "Scikit learn"
+      ],
+      "sourceIds": [
+        "project-speech"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-articles",
+      "category": "projects",
+      "title": "Scientific article text classification",
+      "summary": "Academic / data challenge. Compared LSTM, Naive Bayes, and XGBoost approaches on scientific article data, exploring text preprocessing, tokenization, and category prediction.",
+      "tags": [
+        "TensorFlow",
+        "Keras",
+        "NLP"
+      ],
+      "sourceIds": [
+        "project-articles"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-insurance",
+      "category": "projects",
+      "title": "Automobile insurance fraud detection",
+      "summary": "Academic project. Benchmarked seven ML algorithms with exploratory analysis and feature engineering to identify potentially fraudulent claims.",
+      "tags": [
+        "Python",
+        "Logistic Regression",
+        "LDA"
+      ],
+      "sourceIds": [
+        "project-insurance"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-credit",
+      "category": "projects",
+      "title": "Credit fraud detection",
+      "summary": "Academic project. Explored imbalanced classification with logistic regression, GridSearchCV, PCA, and t SNE to identify patterns associated with fraudulent transactions.",
+      "tags": [
+        "Scikit learn",
+        "Classification",
+        "Imbalanced Data"
+      ],
+      "sourceIds": [
+        "project-credit"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-rain",
+      "category": "projects",
+      "title": "Rainfall prediction",
+      "summary": "Published research · 2021. Compared machine learning and ensemble approaches, including MLP and XGBoost, with preprocessing and missing value imputation.",
+      "tags": [
+        "XGBoost",
+        "MLP",
+        "Predictive Modeling"
+      ],
+      "sourceIds": [
+        "project-rain"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-ltv",
+      "category": "projects",
+      "title": "Customer lifetime value and segmentation",
+      "summary": "Academic project. Explored customer churn, future purchase behavior, and customer segments using XGBoost and K means on a retail dataset.",
+      "tags": [
+        "XGBoost",
+        "K means",
+        "Customer Analytics"
+      ],
+      "sourceIds": [
+        "project-ltv"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-farm",
+      "category": "projects",
+      "title": "AI Farm crop recommendation",
+      "summary": "Published research · 2021. Modeled soil composition and environmental factors to recommend suitable crops, including an XGBoost based approach.",
+      "tags": [
+        "XGBoost",
+        "Tabular ML",
+        "Agriculture"
+      ],
+      "sourceIds": [
+        "project-farm"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-mcq",
+      "category": "projects",
+      "title": "Study question generator",
+      "summary": "Personal project. Built a Streamlit application that generates multiple choice questions from PDFs and text using the OpenAI API and LangChain; used it to review course material.",
+      "tags": [
+        "Streamlit",
+        "LangChain",
+        "OpenAI API"
+      ],
+      "sourceIds": [
+        "project-mcq"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-covid",
+      "category": "projects",
+      "title": "Pandemic trends and visualization",
+      "summary": "Academic project. Used SQL joins, CTEs, and window functions to analyze COVID 19 data; transformed data with PySpark and visualized patterns in Tableau.",
+      "tags": [
+        "SQL",
+        "PySpark",
+        "Tableau"
+      ],
+      "sourceIds": [
+        "project-covid"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-cotton",
+      "category": "projects",
+      "title": "Cotton fiber image analysis",
+      "summary": "Exploratory academic project. Prepared imagery and bounding box crops for automated cotton diameter measurement, exploring a CNN based estimation approach.",
+      "tags": [
+        "OpenCV",
+        "NumPy",
+        "TensorFlow"
+      ],
+      "sourceIds": [
+        "project-cotton"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-housing",
+      "category": "projects",
+      "title": "Nashville housing data cleaning",
+      "summary": "Academic project. Cleaned more than 60,000 housing records with SQL, standardizing dates, populating and parsing addresses, and removing duplicate records.",
+      "tags": [
+        "SQL",
+        "Data Quality",
+        "Data Cleaning"
+      ],
+      "sourceIds": [
+        "project-housing"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "project-movies",
+      "category": "projects",
+      "title": "Movie data exploratory analysis",
+      "summary": "Academic project. Cleaned and explored a dataset of 6,000+ movies using pandas and Matplotlib to understand structure, attributes, and relationships.",
+      "tags": [
+        "pandas",
+        "Matplotlib",
+        "EDA"
+      ],
+      "sourceIds": [
+        "project-movies"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "publication-1",
+      "category": "publications",
+      "title": "Multi label classification of Retinal Disorders in Optical Coherence Tomography using Deep Learning",
+      "summary": "International Conference on Electronics and Communication Systems, 2021.",
+      "tags": [
+        "paper",
+        "publication",
+        "research",
+        "Multi label classification of Retinal Disorders in Optical Coherence Tomography using Deep Learning"
+      ],
+      "sourceIds": [
+        "publications"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "publication-2",
+      "category": "publications",
+      "title": "Native and Non Native English Speech Classification: A Premise to Accent Conversion",
+      "summary": "International Conference on Electrical, Computer and Communication Technologies, 2021.",
+      "tags": [
+        "paper",
+        "publication",
+        "research",
+        "Native and Non Native English Speech Classification: A Premise to Accent Conversion"
+      ],
+      "sourceIds": [
+        "publications"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "publication-3",
+      "category": "publications",
+      "title": "AI Farm: A crop recommendation system",
+      "summary": "International Conference on Advances in Computing and Communications, 2021.",
+      "tags": [
+        "paper",
+        "publication",
+        "research",
+        "AI Farm: A crop recommendation system"
+      ],
+      "sourceIds": [
+        "publications"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "publication-4",
+      "category": "publications",
+      "title": "Rainfall Prediction: Analysis of Machine Learning Algorithms and Ensemble Techniques",
+      "summary": "International Conference on Signal Processing and Communication, 2021.",
+      "tags": [
+        "paper",
+        "publication",
+        "research",
+        "Rainfall Prediction: Analysis of Machine Learning Algorithms and Ensemble Techniques"
+      ],
+      "sourceIds": [
+        "publications"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "interests",
+      "category": "interests",
+      "title": "Outside of work",
+      "summary": "Outside work, I am training for a triathlon. I run long distances, swim, cycle, go to the gym, skydive, spend time in the mountains, and travel.",
+      "tags": [
+        "triathlon",
+        "running",
+        "swim",
+        "cycle",
+        "gym",
+        "skydive",
+        "mountains",
+        "travel"
+      ],
+      "sourceIds": [
+        "interests"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "contact",
+      "category": "contact",
+      "title": "Contact Akshay",
+      "summary": "Email Akshay at akshayvijaykhanna@gmail.com. LinkedIn: Akshay Vijay Khanna. GitHub: aksensi.",
+      "tags": [
+        "email",
+        "contact",
+        "linkedin",
+        "github"
+      ],
+      "sourceIds": [
+        "contact"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    }
+  ],
+  "faq": [
+    {
+      "id": "about",
+      "question": "Tell me about Akshay.",
+      "aliases": [
+        "Who is Akshay?",
+        "Who is Akshay Khanna?",
+        "Tell me about yourself",
+        "Tell me about Akshay",
+        "Summarize his background"
+      ],
+      "answer": "Akshay is an AI/ML software engineer with 2+ years of experience, currently at Deutsche Bank. His work includes enterprise RAG platforms, reusable agent workflows and evaluation pipelines for AI coding tools. He holds a master’s in Electrical Engineering from NC State, focused on machine learning and computer vision.",
+      "recordIds": [
+        "profile"
+      ],
+      "topic": "profile"
+    },
+    {
+      "id": "current",
+      "question": "What does Akshay currently do?",
+      "aliases": [
+        "Where does he work?",
+        "What does he do?",
+        "What is his current role?"
+      ],
+      "answer": "Akshay is a Software Engineer, AI/ML at Deutsche Bank, where he builds enterprise RAG platforms, reusable agent workflows and evaluation pipelines for AI coding tools.",
+      "recordIds": [
+        "experience-1"
+      ],
+      "topic": "experience-1"
+    },
+    {
+      "id": "ai",
+      "question": "Explore his AI engineering experience.",
+      "aliases": [
+        "What is his experience with generative AI?",
+        "What is his AI engineering background?",
+        "What production AI systems has he built?"
+      ],
+      "answer": "At Deutsche Bank, Akshay independently architected and deployed Knowledge Store, an enterprise RAG platform, in five weeks. He also created 25+ reusable agent workflows and designed 10+ evaluation pipelines for coding assistants used by 16,000+ people.",
+      "recordIds": [
+        "experience-1"
+      ],
+      "topic": "case-knowledge"
+    },
+    {
+      "id": "rag",
+      "question": "How has Akshay used RAG in production?",
+      "aliases": [
+        "Has he built production RAG applications?",
+        "Tell me about Knowledge Store",
+        "What is Knowledge Store?",
+        "What is his RAG experience?"
+      ],
+      "answer": "Akshay built Knowledge Store at Deutsche Bank and delivered it on GKE in five weeks. It combines incremental ingestion, PostgreSQL and pgvector hybrid retrieval, Reciprocal Rank Fusion, Redis caching and citation-backed responses. Access controls, jailbreak detection and PII redaction support its governance.",
+      "recordIds": [
+        "case-knowledge"
+      ],
+      "topic": "case-knowledge"
+    },
+    {
+      "id": "agents",
+      "question": "What agent workflows has Akshay built?",
+      "aliases": [
+        "Tell me about his agent workflows",
+        "What is his experience with multi-agent systems?"
+      ],
+      "answer": "Akshay designed 25+ governed, reusable AI skills using MCP, hybrid RAG, REST APIs and human oversight for enterprise SDLC workflows. The approved portfolio establishes agent workflows; it does not establish every possible multi-agent orchestration pattern.",
+      "recordIds": [
+        "case-agents"
+      ],
+      "topic": "case-agents"
+    },
+    {
+      "id": "evaluation",
+      "question": "What AI evaluation systems has he worked on?",
+      "aliases": [
+        "Tell me about AI evaluation",
+        "How does he evaluate AI?"
+      ],
+      "answer": "Akshay designed 10+ LLM-as-a-Judge and deterministic evaluation pipelines for coding assistants, with multi-turn regression testing and BDD workflows. Evaluations cover injection attacks, context fidelity and code correctness; Grafana tracks safety and performance metrics.",
+      "recordIds": [
+        "case-evaluation"
+      ],
+      "topic": "case-evaluation"
+    },
+    {
+      "id": "cloud",
+      "question": "Has Akshay deployed applications on Kubernetes?",
+      "aliases": [
+        "Does he have experience deploying applications on Kubernetes?",
+        "How has Akshay used Kubernetes?",
+        "What is his GCP experience?"
+      ],
+      "answer": "Akshay deployed Knowledge Store on Google Kubernetes Engine using Docker, Helm release management and automated CI/CD. Its ingestion pipeline uses Google Cloud Storage staging.",
+      "recordIds": [
+        "case-knowledge"
+      ],
+      "topic": "case-knowledge"
+    },
+    {
+      "id": "skills",
+      "question": "What is his technical expertise?",
+      "aliases": [
+        "What are his technical skills?",
+        "What technologies does he specialize in?",
+        "What skills does Akshay have?"
+      ],
+      "answer": "His portfolio spans Python, SQL, Java and JavaScript; RAG, agent workflows and LLM evaluation; PostgreSQL, pgvector and Redis; and GCP, Docker, Kubernetes and observability. The Skills section separates the full list into engineering, AI, cloud, data and vision groups.",
+      "recordIds": [
+        "profile",
+        "skills-ai-10",
+        "skills-ai-11",
+        "skills-engineering-12",
+        "skills-cloud-13"
+      ],
+      "topic": "skills"
+    },
+    {
+      "id": "languages",
+      "question": "What programming languages does Akshay know?",
+      "aliases": [
+        "Which languages does he use?"
+      ],
+      "answer": "The portfolio lists Python, SQL, Java, JavaScript and MATLAB.",
+      "recordIds": [
+        "skills-engineering-12"
+      ],
+      "topic": "skills"
+    },
+    {
+      "id": "projects",
+      "question": "Show me his most interesting projects.",
+      "aliases": [
+        "What projects has he worked on?",
+        "Show me his projects",
+        "What are his projects?"
+      ],
+      "answer": "Projects include a GPT-style language model from scratch, passenger detection with YOLOv5, model compression for edge devices, generative-network pruning, self-supervised image representations and terrain identification from wearable sensors. Academic and personal work is labeled separately from employment.",
+      "recordIds": [
+        "project-gpt",
+        "project-passengers",
+        "project-edge"
+      ],
+      "topic": "projects"
+    },
+    {
+      "id": "degree",
+      "question": "What is his educational background?",
+      "aliases": [
+        "Where did he study?",
+        "What is his education?"
+      ],
+      "answer": "Akshay holds a Master of Science in Electrical Engineering from North Carolina State University (2022-2024), with a Machine Learning concentration. He completed a Bachelor of Engineering in Electronics and Telecommunication Engineering at the University of Mumbai (2018-2022).",
+      "recordIds": [
+        "education-1",
+        "education-2"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "research",
+      "question": "Does Akshay have research experience?",
+      "aliases": [
+        "Explore his research experience",
+        "Tell me about his robotics research"
+      ],
+      "answer": "His NC State graduate work includes autonomous robot navigation and point-cloud processing with ROS 2, LiDAR, RealSense and Open3D. A separate graduate engineering project integrated visual SLAM and navigation using RTAB MAP, a ZED camera, Jetson Nano and ROS.",
+      "recordIds": [
+        "experience-3",
+        "experience-4"
+      ],
+      "topic": "experience-3"
+    },
+    {
+      "id": "papers",
+      "question": "Has he published research papers?",
+      "aliases": [
+        "What are his publications?",
+        "Tell me about his publications"
+      ],
+      "answer": "The portfolio lists four peer-reviewed conference publications from 2021, on retinal disorder classification, English speech classification, crop recommendation and rainfall prediction. The Publications section contains the paper references.",
+      "recordIds": [
+        "publication-1",
+        "publication-2",
+        "publication-3",
+        "publication-4"
+      ],
+      "topic": "publications"
+    },
+    {
+      "id": "interests",
+      "question": "What does he do outside of work?",
+      "aliases": [
+        "What are his hobbies?",
+        "What are his interests?",
+        "Tell me about his hobbies"
+      ],
+      "answer": "Outside work, Akshay is training for a triathlon. He runs long distances, swims, cycles, goes to the gym, skydives, spends time in the mountains and travels.",
+      "recordIds": [
+        "interests"
+      ],
+      "topic": "interests"
+    },
+    {
+      "id": "contact",
+      "question": "How can I contact him?",
+      "aliases": [
+        "How do I contact Akshay?",
+        "What is his email?",
+        "How can I contact Akshay?"
+      ],
+      "answer": "You can email Akshay at akshayvijaykhanna@gmail.com. His portfolio also links to LinkedIn and GitHub. This assistant does not send messages to him.",
+      "recordIds": [
+        "contact"
+      ],
+      "topic": "contact"
+    },
+    {
+      "id": "waters",
+      "question": "What did Akshay do at Waters Corporation?",
+      "aliases": [
+        "Tell me about his Waters internship"
+      ],
+      "answer": "As a Data Science Intern at Waters in June-August 2023, Akshay worked on Python pipelines for scientific imaging and mass-spectrometry data exploration, compared dimensionality reduction and clustering methods, and built Streamlit dashboards.",
+      "recordIds": [
+        "experience-2"
+      ],
+      "topic": "experience-2"
+    },
+    {
+      "id": "ownership",
+      "question": "What did Akshay own on Knowledge Store?",
+      "aliases": [
+        "What was his role on Knowledge Store?"
+      ],
+      "answer": "Akshay identified the knowledge-discovery gap and independently architected and developed Knowledge Store, owning delivery from ideation through deployment. His work covered ingestion, retrieval, APIs, caching, access controls and cloud delivery.",
+      "recordIds": [
+        "case-knowledge"
+      ],
+      "topic": "case-knowledge"
+    },
+    {
+      "id": "reliability",
+      "question": "How has Akshay handled AI reliability?",
+      "aliases": [
+        "What controls did he build for AI?"
+      ],
+      "answer": "His documented work includes permission-aware retrieval, jailbreak detection and PII redaction for Knowledge Store, plus deterministic and LLM-based evaluations of coding-assistant behavior. These are engineering controls, not a guarantee that every AI response is correct.",
+      "recordIds": [
+        "case-knowledge",
+        "case-evaluation"
+      ],
+      "topic": "case-evaluation"
+    },
+    {
+      "id": "role",
+      "question": "Which experience is relevant to an Applied AI Engineer role?",
+      "aliases": [
+        "Would Akshay be a good fit for an Applied AI Engineer position?",
+        "Which of his projects are relevant to an Applied AI Engineer position?"
+      ],
+      "answer": "Relevant evidence includes his production RAG platform, governed agent workflows, AI evaluation pipelines and GCP/Kubernetes deployment experience. These align with applied AI engineering responsibilities; suitability depends on the role and interview assessment.",
+      "recordIds": [
+        "case-knowledge",
+        "case-agents",
+        "case-evaluation"
+      ],
+      "topic": "experience-1"
+    },
+    {
+      "id": "overview",
+      "question": "Summarize his professional experience in five points.",
+      "aliases": [
+        "Summarize his professional experience"
+      ],
+      "answer": "- Enterprise RAG platform architecture and deployment at Deutsche Bank.\n- Governed agent workflows and AI adoption.\n- Evaluation and observability for AI coding tools.\n- Scientific image-processing and data exploration at Waters.\n- Earlier analytics and software-delivery internships at Sun Mobility and Innoveo.",
+      "recordIds": [
+        "experience-1",
+        "experience-2",
+        "experience-5",
+        "experience-6"
+      ],
+      "topic": "experience-1"
+    }
+  ],
+  "checksum": "ddd2edd93082b7b1ce0baa7680a38753eb80ec922803093522089ded0d762030"
+}

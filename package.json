@@ -1,13 +1,33 @@
 {
   "name": "akshay-khanna-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Akshay Khanna's interactive, static GitHub Pages portfolio",
+  "description": "Conversational portfolio with offline FAQs and a guarded optional Gemini backend",
   "scripts": {
-    "dev": "node scripts/serve.mjs",
-    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs",
+    "knowledge": "node scripts/knowledge.mjs",
     "check": "node scripts/check.mjs",
-    "build": "node scripts/build.mjs"
+    "test": "node scripts/test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "worker:dev": "wrangler dev --config worker/wrangler.jsonc --port 8787",
+    "worker:build": "wrangler deploy --dry-run --config worker/wrangler.jsonc --outdir .worker-build",
+    "pages:dev": "wrangler pages dev dist --port 4174",
+    "test:runtime": "node --test tests-runtime/*.test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "format:check": "prettier --check \"chat/**/*.{js,css}\" \"shared/*.js\" \"worker/src/*.ts\" \"functions/**/*.ts\" \"tests/**/*.mjs\" \"tests-runtime/**/*.mjs\" \"scripts/{build,check,dev,knowledge,lint,test}.mjs\" index.html privacy.html tsconfig.json package.json",
+    "pages:build": "wrangler pages functions build functions --outdir .pages-build"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261210.1",
+    "miniflare": "5.20261208.1",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "wrangler": "4.173.1"
+  }
 }

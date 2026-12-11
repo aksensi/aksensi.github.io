@@ -1,20 +1,35 @@
-# Deny new files by default. Only reviewed website files below may be committed.
+# Deny new files by default; only reviewed public project sources are admitted.
 *
 
-# Required parent directories
 !/.github/
 !/assets/
+!/chat/
+!/docs/
+!/evaluations/
+!/functions/
+!/knowledge/
 !/scripts/
+!/shared/
+!/tests/
+!/tests-runtime/
+!/worker/
 !/.github/workflows/
 !/assets/logos/
 !/assets/photos/
+!/functions/api/
+!/worker/src/
 
-# Reviewed public website files
+!/.editorconfig
+!/.env.example
 !/.github/workflows/pages.yml
+!/.github/workflows/v2.yml
 !/.gitignore
 !/.nojekyll
 !/404.html
 !/README.md
+!/SETUP_CHECKLIST.md
+!/_headers
+!/_redirects
 !/app.js
 !/assets/favicon.svg
 !/assets/logos/deutsche-bank.png
@@ -31,19 +46,67 @@
 !/assets/photos/running-race.jpg
 !/assets/photos/skydiving.jpg
 !/assets/social-card.svg
+!/chat/chat.css
+!/chat/chat.js
 !/content.js
+!/docs/AI_GUARDRAILS.md
+!/docs/API.md
+!/docs/ARCHITECTURE.md
+!/docs/DEPLOYMENT.md
+!/docs/KNOWLEDGE_BASE.md
+!/docs/OPERATIONS.md
+!/docs/PRD.md
+!/docs/REPOSITORY_ASSESSMENT.md
+!/docs/THREAT_MODEL.md
 !/editorial.css
+!/evaluations/deterministic.json
+!/functions/api/[[path]].ts
 !/index.html
+!/knowledge/bundle.json
 !/outside.css
 !/outside.html
 !/outside.js
+!/package-lock.json
 !/package.json
+!/portfolio.html
+!/privacy.html
 !/refinement.css
+!/robots.txt
 !/scripts/build.mjs
 !/scripts/check.mjs
+!/scripts/dev.mjs
+!/scripts/knowledge.mjs
+!/scripts/lint.mjs
 !/scripts/serve.mjs
+!/shared/core.js
+!/shared/legacy-routes.js
+!/shared/theme-init.js
+!/shared/theme.js
 !/styles.css
+!/tests-runtime/cloudflare.test.mjs
+!/tests/accessibility.test.mjs
+!/tests/api.test.mjs
+!/tests/core.test.mjs
+!/tests/evaluations.test.mjs
+!/tests/provider.test.mjs
+!/tests/security.test.mjs
+!/tsconfig.json
+!/worker/.dev.vars.example
+!/worker/src/app.ts
+!/worker/src/config.ts
+!/worker/src/index.ts
+!/worker/src/prompt.ts
+!/worker/src/provider.ts
+!/worker/src/quota-engine.ts
+!/worker/src/quota.ts
+!/worker/src/security.ts
+!/worker/wrangler.jsonc
+!/wrangler.jsonc
 
+# Secrets, local state, originals, dist and node_modules stay ignored by default.
 
-# Never add secrets, private documents, or original media here.
-# Existing tracked files are not made private by this ignore file.
+!/tests/build.test.mjs
+
+!/scripts/test.mjs
+!/docs/TEST_REPORT.md
+!/docs/MILESTONES.md

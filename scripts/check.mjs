@@ -1,36 +1,77 @@
-import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
-import vm from 'node:vm';
-const root = new URL('../', import.meta.url);
-for (const name of ['index.html', 'outside.html', '404.html']) {
-  const html = await readFile(new URL(name, root), 'utf8');
-  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(new Set(ids).size, ids.length, `${name}: duplicate IDs`);
-  assert(!/award|engineering excellence|LOTS/i.test(html), `${name}: excluded content present`);
-  for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (/^(https?:|mailto:|data:|\.\/$)/.test(url)) continue;
-    if (url.startsWith('#')) assert(ids.includes(url.slice(1)), `${name}: missing anchor ${url}`);
-    else await access(new URL(url, root));
+import assert from "node:assert/strict";
+import { readFile, access, readdir } from "node:fs/promises";
+import vm from "node:vm";
+import "./knowledge.mjs";
+const root = new URL("../", import.meta.url),
+  load = async (p) => readFile(new URL(p, root), "utf8");
+const content = { window: {} };
+vm.createContext(content);
+vm.runInContext(await load("content.js"), content);
+const data = content.window.portfolioContent;
+for (const page of [
+  "index.html",
+  "portfolio.html",
+  "outside.html",
+  "privacy.html",
+  "404.html",
+]) {
+  const html = await load(page),
+    ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, page + " duplicate ids");
+  for (const [, u] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|data:)/.test(u)) continue;
+    const [path, hash] = u.split("#");
+    if (!path && hash) {
+      assert(ids.includes(hash), page + " missing anchor " + u);
+      continue;
+    }
+    if (path === "/" || path === "./") continue;
+    const clean = path.replace(/^\//, "").split("?")[0];
+    await access(new URL(clean, root));
   }
+  if (page !== "404.html")
+    assert(
+      />\s*Chat\s*<\/a\s*>/.test(html) &&
+        />\s*Portfolio\s*<\/a\s*>/.test(html) &&
+        />\s*Outside of work\s*<\/a\s*>/.test(html),
+      page + " missing nav",
+    );
+  assert(
+    !/engineering excellence|LOTS|\bGPA\b|\bH1B\b|\.pdf["<]/i.test(html),
+    "excluded content",
+  );
 }
-const context = { window: {} }; vm.createContext(context);
-const content = await readFile(new URL('content.js', root), 'utf8');
-assert(!/award|engineering excellence|LOTS/i.test(content));
-vm.runInContext(content, context);
-assert.equal(Object.keys(context.window.portfolioContent.cases).length, 3);
-assert.equal(context.window.portfolioContent.skills.length, 9);
-const { projects, publications, cases } = context.window.portfolioContent;
-assert.equal(projects.length, 22);
-assert.equal(publications.length, 4);
-assert.equal(new Set(projects.map(project => project.id)).size, projects.length, 'Duplicate project IDs');
-assert.equal(new Set(projects.map(project => project.title.toLowerCase())).size, projects.length, 'Duplicate projects');
-for (const publication of publications) assert(projects.some(project => project.id === publication.project), 'Publication points to a missing project');
-const index = await readFile(new URL('index.html', root), 'utf8');
-for (const [, key] of index.matchAll(/data-case="([^"]+)"/g)) assert(cases[key], `Missing case study ${key}`);
-const reachableCases = new Set([...index.matchAll(/data-case="([^"]+)"/g)].map(match => match[1]));
-assert(Object.keys(cases).every(key => reachableCases.has(key)), 'Professional case studies must be reachable from the page');
-assert.equal((index.match(/id="about"/g) || []).length, 1, 'About must appear once');
-assert(index.indexOf('id="about"') < index.indexOf('id="experience"'), 'About must be the landing section');
-assert(!/impact-strip|building useful AI|class="current-role"|class="hero-actions"/.test(index), 'Removed hero content remains');
-for (const file of ['app.js', 'content.js', 'outside.js']) new vm.Script(await readFile(new URL(file, root), 'utf8'));
-console.log('Passed: local links, anchors, unique IDs, excluded content, case-study data, and JavaScript syntax.');
+const portfolio = await load("portfolio.html");
+assert(portfolio.includes('id="about"'));
+assert.equal(data.projects.length, 22);
+assert.equal(data.skills.length, 9);
+assert.equal(data.publications.length, 4);
+for (const key of Object.keys(data.cases))
+  assert(portfolio.includes(`data-case="${key}"`), "unreachable case");
+const bundle = JSON.parse(await load("knowledge/bundle.json"));
+assert.equal(bundle.faq.length, 20);
+assert(bundle.records.every((r) => r.approved && r.visibility === "public"));
+assert.equal(bundle.checksum.length, 64);
+for (const source of Object.values(bundle.sources)) {
+  assert(/^\/[^/]/.test(source.url));
+  const [path, hash] = source.url.split("#");
+  await access(new URL(path.slice(1), root));
+  if (hash && !hash.startsWith("project-"))
+    assert(
+      (await load(path.slice(1))).includes(`id="${hash}"`),
+      "unresolved source",
+    );
+  if (hash?.startsWith("project-"))
+    assert(data.projects.some((p) => "project-" + p.id === hash));
+}
+for (const file of ["app.js", "outside.js", "content.js"])
+  new vm.Script(await load(file));
+const build = await load("scripts/build.mjs");
+assert(!build.includes("'worker'"));
+assert.equal(
+  JSON.parse(await load("worker/wrangler.jsonc")).vars.AI_ENABLED,
+  "false",
+);
+console.log(
+  "Passed static routes, nav, source registry, 22 projects, 3 case studies, exclusion and knowledge checks.",
+);

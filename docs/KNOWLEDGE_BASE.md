@@ -1,0 +1,9 @@
+# Knowledge base
+
+Run npm run knowledge. scripts/knowledge.mjs reads only portfolio.html, outside.html and content.js, never a resume, repository history, LinkedIn, private documents or arbitrary URLs. It emits 49 approved public records, 20 FAQs, a source registry, version 2026-12-11.1 and SHA-256 checksum into knowledge/bundle.json. Public build copies that bundle into chat/knowledge.json; Worker imports the same bundle at build time.
+
+Records have stable ID, category, title, summary, tags, sourceIds, visibility=public, approved=true and lastReviewed. Flags express use of the owner's previously approved public site content, not a new third-party verification. Dates/metrics are not independently inferred. First-person biography is rewritten in the third person for the assistant. Awards, grades, private contact details, visa data and source files are excluded. Public email is approved.
+
+Review workflow: edit the underlying public portfolio facts; inspect generated changes and curated wording; increment the knowledge version for released fact changes; run check, test, runtime tests and build; inspect sources; deploy frontend and Worker from the same commit. Never add private facts merely because a source resume contains them. If generated code/data changes, review the new checksum. Curated answers are a reviewed derived presentation and must be checked against their linked record IDs; source facts must not be silently edited without updating those answers.
+
+Source URLs are relative /portfolio.html#section, /portfolio.html#project-ID or /outside.html. Source registry changes are validated at build time. A dynamic generated cache is intentionally deferred, so no old generated answers need invalidating. Browser cache is no-store for chat API responses; rebuild/redeploy static knowledge when updated.

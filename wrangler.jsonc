@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aksensi",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2026-12-01",
+  "services": [
+    {
+      "binding": "PORTFOLIO_API",
+      "service": "akshay-portfolio-api"
+    }
+  ],
+  "env": {
+    "preview": {
+      "services": []
+    }
+  }
+}
