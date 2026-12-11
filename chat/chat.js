@@ -367,7 +367,7 @@ try {
   setStatus(
     config.liveAI
       ? "Quick answers are ready. Live AI is available after verification."
-      : "Quick answers are ready. Live AI is not connected yet.",
+      : "Quick questions are ready.",
   );
 } catch {
   fail(

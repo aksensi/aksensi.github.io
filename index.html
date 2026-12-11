@@ -64,18 +64,19 @@
         id="chat-intro"
         aria-labelledby="chat-heading"
       >
-        <p class="eyebrow">AKSHAY VIJAY KHANNA</p>
-        <h1 id="chat-heading">
-          Curiosity<br />starts here<span
-            class="text-cursor"
-            aria-hidden="true"
-          ></span>
-        </h1>
-        <p class="chat-lede">Get to know the engineer behind the work.</p>
-        <p class="chat-explainer">
-          Ask his portfolio assistant about experience, projects, technical
-          skills, or life outside work.
-        </p>
+        <figure class="chat-portrait">
+          <img
+            src="/assets/photos/profile.jpg"
+            alt="Akshay Vijay Khanna"
+            width="112"
+            height="112"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+        <h1 id="chat-heading">Akshay Vijay Khanna</h1>
+        <p class="chat-role">AI/ML Software Engineer</p>
+        <h2 class="chat-prompt">What do you want to know about me?</h2>
       </section>
       <div class="chat-toolbar" id="chat-toolbar" hidden>
         <p>Akshay's portfolio assistant</p>
@@ -92,34 +93,6 @@
         aria-label="Conversation"
         hidden
       ></section>
-      <div
-        class="chat-suggestions"
-        id="suggestions"
-        aria-label="Suggested questions"
-      >
-        <button type="button" data-question="Tell me about Akshay.">
-          Meet Akshay</button
-        ><button
-          type="button"
-          data-question="Explore his AI engineering experience."
-        >
-          AI engineering</button
-        ><button
-          type="button"
-          data-question="What production AI systems has he built?"
-        >
-          Production AI</button
-        ><button type="button" data-question="What is his technical expertise?">
-          Technical skills</button
-        ><button
-          type="button"
-          data-question="Show me his most interesting projects."
-        >
-          Explore projects</button
-        ><button type="button" data-question="What does he do outside of work?">
-          Outside of work
-        </button>
-      </div>
       <div class="composer-area">
         <form id="chat-form" class="chat-composer">
           <label class="sr-only" for="question"
@@ -127,14 +100,14 @@
           ><textarea
             id="question"
             name="question"
-            rows="2"
+            rows="1"
             maxlength="1000"
             placeholder="Ask about Akshay..."
             aria-describedby="composer-hint"
             required
           ></textarea>
           <div class="composer-controls">
-            <span id="composer-hint"
+            <span id="composer-hint" class="sr-only"
               >Enter to send; Shift + Enter for a new line</span
             ><span id="character-count" hidden></span
             ><button class="button primary" id="send" type="submit">
@@ -142,13 +115,40 @@
             </button>
           </div>
         </form>
+        <div
+          class="chat-suggestions"
+          id="suggestions"
+          aria-label="Suggested questions"
+        >
+          <button type="button" data-question="What does Akshay currently do?">
+            What do you work on?
+          </button>
+          <button
+            type="button"
+            data-question="What production AI systems has he built?"
+          >
+            What AI systems have you built?
+          </button>
+          <button
+            type="button"
+            data-question="Show me his most interesting projects."
+          >
+            Which projects should I explore?
+          </button>
+          <button
+            type="button"
+            data-question="What does he do outside of work?"
+          >
+            What do you do outside work?
+          </button>
+        </div>
         <p
           id="chat-status"
           class="chat-status"
           role="status"
           aria-live="polite"
         >
-          Quick answers are available without live AI.
+          Quick questions are ready.
         </p>
         <p id="chat-error" class="chat-error" role="alert" hidden></p>
         <div id="verification" class="verification" hidden>
