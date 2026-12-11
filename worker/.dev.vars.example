@@ -1,0 +1,6 @@
+# Dummy placeholders only; copy to worker/.dev.vars locally, never commit real values.
+GEMINI_API_KEY="replace-with-provider-secret"
+TURNSTILE_SECRET_KEY="replace-with-turnstile-secret"
+SESSION_SIGNING_SECRET="replace-with-independent-random-32-byte-secret"
+IP_HASH_SECRET="replace-with-different-random-32-byte-secret"
+# Local live inference remains off unless explicitly configured; use mocked tests instead.
