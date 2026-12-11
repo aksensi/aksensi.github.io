@@ -60,7 +60,7 @@
 !/docs/THREAT_MODEL.md
 !/editorial.css
 !/evaluations/deterministic.json
-!/functions/api/[[path]].ts
+!/functions/api/\[\[path\]\].ts
 !/index.html
 !/knowledge/bundle.json
 !/outside.css
@@ -110,3 +110,5 @@
 !/scripts/test.mjs
 !/docs/TEST_REPORT.md
 !/docs/MILESTONES.md
+
+!/.gitattributes
