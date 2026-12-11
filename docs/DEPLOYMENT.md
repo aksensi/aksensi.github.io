@@ -1,6 +1,6 @@
 # Deployment and operator setup
 
-V1 stays at https://aksensi.github.io/ on main. V2 uses feature/conversational-portfolio, Cloudflare Pages, a private Worker, a same-origin service binding and a SQLite Durable Object. No Cloudflare resources, billing changes or Gemini requests have been provisioned by this implementation. The proposed aksensi.pages.dev hostname is not reserved or verified.
+V1 stays at https://aksensi.github.io/ on main. V2 uses feature/conversational-portfolio, Cloudflare Pages, a private Worker, a same-origin service binding and a SQLite Durable Object. No Cloudflare resources, billing changes or Gemini requests have been provisioned by this implementation. The proposed akshayvijaykhanna.pages.dev hostname is not reserved or verified.
 
 ## Operator-owned steps
 1. Sign in to your Cloudflare account and confirm Workers Free. Do not upgrade or add paid services. Ensure the account can create Pages/Workers/SQLite Durable Objects. Account/region restrictions require your own verification.
@@ -39,7 +39,7 @@ npx wrangler deploy --config worker/wrangler.jsonc
 Wrangler creates the SQLite-backed QuotaCoordinator namespace via migration v1. The single portfolio-global-v1 object coordinates the whole project's quota. Do not switch to random object names or a separate namespace per request. workers_dev and preview_urls remain false; do not expose a bypass URL. Verify the installed CLI commands with npx wrangler --help if Cloudflare changes its tooling.
 
 ## Frontend deployment
-Create a Cloudflare Pages Git project named aksensi if available (otherwise choose a hostname and use it consistently):
+Create a Cloudflare Pages Git project named akshayvijaykhanna:
 
 - Repository: aksensi/aksensi.github.io
 - Production branch: feature/conversational-portfolio
