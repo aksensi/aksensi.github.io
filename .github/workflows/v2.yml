@@ -1,0 +1,33 @@
+name: Validate conversational portfolio V2
+on:
+  push:
+    branches: [feature/conversational-portfolio]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: v2-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run pages:build
+      - run: npm run worker:build
+      - run: npm run test:runtime
+      - run: npm audit --audit-level=high
+# Deployments are separate: Pages Git integration on this branch and explicit Worker deployment.
+# No production inference keys are available to this workflow.
