@@ -112,3 +112,5 @@
 !/docs/MILESTONES.md
 
 !/.gitattributes
+
+!/scripts/build-worker.mjs

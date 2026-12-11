@@ -25,7 +25,7 @@ Chrome desktop and device-emulated 375px/320px layouts reviewed. Three-way nav, 
 
 ## Resolved findings
 
-Initial Miniflare test used a legacy option shape; corrected using the installed official convertV4MiniflareOptions adapter and reran successfully. HTML formatting initially broke a whitespace-sensitive nav assertion; corrected the assertion. Browser review found first-person biography copy in curated answers; corrected to third-person and added regression coverage. Technology follow-up initially repeated too much context; shortened to tagged technologies. Formatting check caught a renamed long test title; reformatted before final verification. Public artifact tests now run after a fresh build, including in clean CI.
+Initial Miniflare test used a legacy option shape; corrected using the installed official convertV4MiniflareOptions adapter and reran successfully. HTML formatting initially broke a whitespace-sensitive nav assertion; corrected the assertion. Browser review found first-person biography copy in curated answers; corrected to third-person and added regression coverage. Technology follow-up initially repeated too much context; shortened to tagged technologies. Formatting check caught a renamed long test title; reformatted before final verification. Public artifact tests now run after a fresh build, including in clean CI. Linux CI exposed a config-relative Worker output-directory mismatch masked by a previous local artifact; the build now supplies an absolute repository-root output path and the runtime test is rerun against that fresh bundle.
 
 ## Deferred release checks and residual risk
 
