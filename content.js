@@ -91,7 +91,7 @@ window.portfolioContent = {
         ],
         [
           "96.8%",
-          "Classifier F1 score"
+          "Adoption classifier F1 score"
         ],
         [
           "13%",

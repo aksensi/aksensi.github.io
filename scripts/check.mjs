@@ -27,6 +27,8 @@ assert.equal(new Set(projects.map(project => project.title.toLowerCase())).size,
 for (const publication of publications) assert(projects.some(project => project.id === publication.project), 'Publication points to a missing project');
 const index = await readFile(new URL('index.html', root), 'utf8');
 for (const [, key] of index.matchAll(/data-case="([^"]+)"/g)) assert(cases[key], `Missing case study ${key}`);
+const reachableCases = new Set([...index.matchAll(/data-case="([^"]+)"/g)].map(match => match[1]));
+assert(Object.keys(cases).every(key => reachableCases.has(key)), 'Professional case studies must be reachable from the page');
 assert.equal((index.match(/id="about"/g) || []).length, 1, 'About must appear once');
 assert(index.indexOf('id="about"') < index.indexOf('id="experience"'), 'About must be the landing section');
 assert(!/impact-strip|building useful AI|class="current-role"|class="hero-actions"/.test(index), 'Removed hero content remains');
