@@ -1,4 +1,5 @@
 import "../shared/theme.js";
+import { quotaFallback, quotaCooldown } from "./availability.js";
 import {
   localAnswer,
   retrieve,
@@ -19,12 +20,21 @@ let bundle,
   verified = false,
   widget = null,
   verificationPending = false,
-  generation = 0;
+  generation = 0,
+  quotaNotice = null;
 const setStatus = (text) => {
   status.textContent = text;
 };
-function fail(text) {
+function emailLink() {
+  const link = document.createElement("a");
+  link.href = "mailto:akshayvijaykhanna@gmail.com";
+  link.className = "button primary contact-action";
+  link.textContent = "Email Akshay";
+  return link;
+}
+function fail(text, contact = false) {
   errors.textContent = text;
+  if (contact) errors.append(emailLink());
   errors.hidden = false;
   setStatus("Quick questions and the portfolio remain available.");
 }
@@ -73,7 +83,9 @@ function append(role, text, answer) {
         ? "Live AI answer"
         : answer.responseType === "curated"
           ? "Quick answer"
-          : "Portfolio reference";
+          : answer.contact === true
+            ? "Live AI limit reached"
+            : "Portfolio reference";
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "copy-answer";
@@ -88,6 +100,7 @@ function append(role, text, answer) {
     });
     tools.append(type, copy);
     article.append(tools);
+    if (answer.contact === true) article.append(emailLink());
     if (answer.suggestedQuestions?.length) {
       const follow = document.createElement("div");
       follow.className = "followups";
@@ -159,10 +172,12 @@ async function request(path, body) {
   }
   if (!r.ok) {
     if (r.status === 401) verified = false;
-    throw Error(
+    const problem = new Error(
       value.error?.message ||
         "The assistant is temporarily unavailable. Quick questions still work.",
     );
+    problem.code = value.error?.code;
+    throw problem;
   }
   return value;
 }
@@ -214,7 +229,7 @@ async function challenge() {
         setStatus("Verified. Preparing your answer.");
         form.requestSubmit();
       } catch (e) {
-        fail(e.message);
+        fail(e.message, Boolean(quotaFallback(e.code)));
         window.turnstile.reset(widget);
       }
     },
@@ -246,7 +261,11 @@ form.addEventListener("submit", async (event) => {
     fail("Please keep your question under 1,000 characters.");
     return;
   }
-  const local = localAnswer(question, bundle, topic);
+  const activeLimit =
+    quotaNotice && Date.now() < quotaNotice.until
+      ? quotaFallback(quotaNotice.code)
+      : null;
+  const local = localAnswer(question, bundle, topic) || activeLimit;
   if (!local && config.liveAI && config.turnstileSiteKey && !verified) {
     await challenge();
     return;
@@ -290,12 +309,21 @@ form.addEventListener("submit", async (event) => {
     );
   } catch (e) {
     if (epoch !== generation) return;
-    input.value = question;
-    fail(
-      e.name === "TimeoutError"
-        ? "The AI answer took too long. Your question is still in the composer."
-        : e.message,
-    );
+    const limited = quotaFallback(e.code);
+    if (limited) {
+      quotaNotice = { code: e.code, until: quotaCooldown(e.code) };
+      append("assistant", limited.answer, limited);
+      setStatus(
+        "Quick questions are still available. You can also email Akshay.",
+      );
+    } else {
+      input.value = question;
+      fail(
+        e.name === "TimeoutError"
+          ? "The AI answer took too long. Your question is still in the composer."
+          : e.message,
+      );
+    }
   } finally {
     if (epoch === generation) setBusy(false);
   }

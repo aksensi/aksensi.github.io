@@ -7,11 +7,11 @@ Date: December 11, 2026. Environment: Windows, Node 24.18.0; exact npm developme
 | Check | Actual result |
 |---|---|
 | npm run check | Passed: static pages, navigation, source IDs/anchors, public-only knowledge, 22 projects, 9 skill groups, 4 publications and 3 professional cases |
-| npm test | 104 Node tests passed, 0 failures; includes automatic static build and public-artifact scan |
+| npm test | 109 Node tests passed, 0 failures; includes automatic static build and public-artifact scan |
 | npm run typecheck | Passed TypeScript checking for Worker, Pages proxy and shared core |
 | npm run lint | JavaScript syntax validation passed; not a claim of a complete semantic ESLint audit |
 | npm run format:check | Passed for the newly authored/modified application modules listed in package.json |
-| npm run build | Passed; 40 frontend files; backend, prompts, tests, docs, environment files and node_modules excluded |
+| npm run build | Passed; 41 frontend files; backend, prompts, tests, docs, environment files and node_modules excluded |
 | npm run pages:build | Pages Function compiled successfully |
 | npm run worker:build | Wrangler dry run passed; no production resource created; ~81 KiB uncompressed Worker bundle |
 | npm run test:runtime | 1 Miniflare/Cloudflare runtime integration passed with actual SQLite-backed Durable Object |
@@ -30,3 +30,5 @@ Initial Miniflare test used a legacy option shape; corrected using the installed
 ## Deferred release checks and residual risk
 
 No Cloudflare account provisioning/deployment, real Turnstile flow, actual model selection/free quotas, Gemini-generated factuality or production smoke test has been verified. API tests use mocks for upstreams; they do not prove current account eligibility. Live inference remains disabled with zero budgets. Full audience/region/provider-term review is operator-owned. A heuristic output/source check cannot prove semantic grounding; human review of live answers remains required. Scope false positives/negatives, shared-IP limits and free-platform exhaustion remain possible. M6 is pending operator configuration; M7/M8 are future work. This is deployment-prepared code, not a claim of a running production AI service.
+
+Quota contact update: five additional deterministic tests cover contact fallback for application/provider/rate limits, unrelated errors and cooldown durations. No live Gemini quota was used.

@@ -114,3 +114,6 @@
 !/.gitattributes
 
 !/scripts/build-worker.mjs
+
+!/chat/availability.js
+!/tests/availability.test.mjs

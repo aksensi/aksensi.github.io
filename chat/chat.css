@@ -554,3 +554,13 @@
     padding-block: 6px;
   }
 }
+
+.contact-action {
+  margin-top: 14px;
+  min-height: 44px;
+  font-size: 0.8rem;
+}
+.chat-error .contact-action {
+  display: flex;
+  width: fit-content;
+}
