@@ -142,13 +142,6 @@
   padding-left: 14px;
   margin-top: 12px;
 }
-.chat-disclosure {
-  font-size: 0.7rem;
-  line-height: 1.8;
-  color: var(--muted);
-  margin: 9px 3px 0;
-}
-.chat-disclosure a,
 .chat-exit a,
 .privacy-main a {
   text-decoration: underline;
@@ -394,11 +387,6 @@
     font-size: 0.68rem;
     margin-top: 10px;
   }
-  .chat-disclosure {
-    font-size: 0.65rem;
-    line-height: 1.65;
-    margin-top: 5px;
-  }
   .chat-exit {
     gap: 10px 20px;
     margin-top: 12px;
@@ -564,18 +552,5 @@
   }
   .chat-composer {
     padding-block: 6px;
-  }
-}
-
-/* Keep the AI disclosure visually secondary to the conversation. */
-.chat-disclosure {
-  font-size: 0.625rem;
-  line-height: 1.5;
-  margin-top: 4px;
-}
-@media (max-width: 760px) {
-  .chat-disclosure {
-    font-size: 0.6rem;
-    line-height: 1.5;
   }
 }
