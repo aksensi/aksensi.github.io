@@ -1,4 +1,5 @@
 import "../shared/theme.js";
+import { presetAnswer } from "./presets.js";
 import { quotaFallback, quotaCooldown } from "./availability.js";
 import {
   localAnswer,
@@ -124,14 +125,27 @@ function append(role, text, answer) {
     article.scrollIntoView({ block: "nearest", behavior: "instant" });
   return article;
 }
+function resizeComposer() {
+  input.style.height = "auto";
+  input.style.height = `${input.scrollHeight}px`;
+  form.parentElement.classList.toggle(
+    "composer-expanded",
+    input.scrollHeight > window.innerHeight * 0.45,
+  );
+}
+window.addEventListener("resize", resizeComposer);
+resizeComposer();
 function setBusy(value) {
   busy = value;
+  $("#typing-indicator").hidden = !value;
+  input.placeholder = value ? "" : "Ask AIM about Akshay...";
+  resizeComposer();
   send.disabled = value;
   input.disabled = value;
   form.setAttribute("aria-busy", String(value));
   send.setAttribute("aria-busy", String(value));
-  send.setAttribute("aria-label", value ? "Preparing answer" : "Send question");
-  send.title = value ? "Preparing answer" : "Send question";
+  send.setAttribute("aria-label", value ? "AIM is typing" : "Send question");
+  send.title = value ? "AIM is typing" : "Send question";
 }
 function fallback(question) {
   const records = retrieve(question, bundle, topic).slice(0, 1);
@@ -184,7 +198,7 @@ async function request(path, body) {
 }
 async function challenge() {
   $("#verification").hidden = false;
-  setStatus("Preparing your answer...");
+  setStatus("Verifying your connection...");
   if (widget !== null) {
     window.turnstile?.reset(widget);
     return;
@@ -223,7 +237,7 @@ async function challenge() {
         });
         verified = true;
         $("#verification").hidden = true;
-        setStatus("Preparing your answer...");
+        setStatus("Verifying your connection...");
         form.requestSubmit();
       } catch (e) {
         fail(e.message, Boolean(quotaFallback(e.code)));
@@ -242,6 +256,7 @@ async function challenge() {
 async function ask(question) {
   if (busy || !bundle) return;
   input.value = question;
+  resizeComposer();
   form.requestSubmit();
 }
 form.addEventListener("submit", async (event) => {
@@ -263,6 +278,7 @@ form.addEventListener("submit", async (event) => {
       ? quotaFallback(quotaNotice.code)
       : null;
   const local =
+    presetAnswer(question, bundle) ||
     localAnswer(question, bundle, topic, { semantic: config.liveAI }) ||
     activeLimit;
   if (!local && config.liveAI && config.turnstileSiteKey && !verified) {
@@ -278,7 +294,7 @@ form.addEventListener("submit", async (event) => {
     local
       ? "Finding a quick answer..."
       : config.liveAI
-        ? "Preparing a grounded answer..."
+        ? "AIM is typing..."
         : "Finding approved portfolio information...",
   );
   try {
@@ -334,6 +350,7 @@ input.addEventListener("keydown", (e) => {
   }
 });
 input.addEventListener("input", () => {
+  resizeComposer();
   const count = $("#character-count");
   count.hidden = input.value.length < 800;
   count.textContent = `${input.value.length}/1000`;
@@ -364,6 +381,7 @@ $("#chat-reset").addEventListener("click", async () => {
   document.body.classList.remove("has-conversation");
   errors.hidden = true;
   input.value = "";
+  resizeComposer();
   $("#verification").hidden = true;
   setStatus("New conversation. Quick questions are ready.");
   input.focus();
@@ -389,11 +407,7 @@ try {
       config.liveAI = false;
     }
   } else config.liveAI = false;
-  setStatus(
-    config.liveAI
-      ? "Quick answers and live AI are ready."
-      : "Quick questions are ready.",
-  );
+  setStatus("");
 } catch {
   fail(
     "Chat information could not load. Please explore the portfolio using the navigation.",

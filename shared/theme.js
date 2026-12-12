@@ -18,3 +18,14 @@ toggle?.addEventListener("click", () => {
   } catch {}
   sync();
 });
+
+const palette = document.querySelector(".palette-select");
+if (palette) {
+  palette.value = document.documentElement.dataset.palette || "green";
+  palette.addEventListener("change", () => {
+    document.documentElement.dataset.palette = palette.value;
+    try {
+      localStorage.setItem("ak-palette", palette.value);
+    } catch {}
+  });
+}

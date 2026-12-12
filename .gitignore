@@ -150,3 +150,6 @@
 !/tests/review.test.mjs
 
 !/tests-runtime/review.test.mjs
+
+!/chat/presets.js
+!/tests/presets.test.mjs

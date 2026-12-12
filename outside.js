@@ -1,16 +1,3 @@
-const themeButton = document.querySelector('.theme-toggle');
-function syncTheme() {
-  const dark = document.documentElement.dataset.theme === 'dark';
-  themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#101714' : '#f4f6f1';
-}
-syncTheme();
-themeButton.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('ak-theme', theme); } catch {}
-  syncTheme();
-});
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const gallery = document.querySelector('.life-gallery');
