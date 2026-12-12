@@ -68,10 +68,27 @@ for (const file of ["app.js", "outside.js", "content.js"])
   new vm.Script(await load(file));
 const build = await load("scripts/build.mjs");
 assert(!build.includes("'worker'"));
-assert.equal(
-  JSON.parse(await load("worker/wrangler.jsonc")).vars.AI_ENABLED,
-  "false",
-);
+const workerConfig = JSON.parse(await load("worker/wrangler.jsonc"));
+const pagesConfig = JSON.parse(await load("wrangler.jsonc"));
+assert(["true", "false"].includes(workerConfig.vars.AI_ENABLED));
+assert.equal(workerConfig.workers_dev, false);
+assert.equal(workerConfig.preview_urls, false);
+assert.equal(pagesConfig.env.preview.vars.PUBLIC_LIVE_AI, "false");
+assert.deepEqual(pagesConfig.env.preview.services, []);
+if (workerConfig.vars.AI_ENABLED === "true") {
+  assert(workerConfig.vars.GEMINI_MODEL);
+  for (const [budget, quota] of [
+    ["GLOBAL_DAILY_REQUEST_BUDGET", "GEMINI_VERIFIED_DAILY_QUOTA"],
+    ["GLOBAL_REQUESTS_PER_MINUTE", "GEMINI_VERIFIED_RPM"],
+    ["GLOBAL_TOKENS_PER_MINUTE", "GEMINI_VERIFIED_TPM"],
+  ]) {
+    assert(Number(workerConfig.vars[budget]) > 0);
+    assert(
+      Number(workerConfig.vars[budget]) <=
+        Math.floor(Number(workerConfig.vars[quota]) * 0.8),
+    );
+  }
+}
 console.log(
   "Passed static routes, nav, source registry, 22 projects, 3 case studies, exclusion and knowledge checks.",
 );
