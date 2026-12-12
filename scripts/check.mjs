@@ -49,7 +49,7 @@ assert.equal(data.publications.length, 4);
 for (const key of Object.keys(data.cases))
   assert(portfolio.includes(`data-case="${key}"`), "unreachable case");
 const bundle = JSON.parse(await load("knowledge/bundle.json"));
-assert.equal(bundle.faq.length, 20);
+assert.equal(bundle.faq.length, 21);
 assert(bundle.records.every((r) => r.approved && r.visibility === "public"));
 assert.equal(bundle.checksum.length, 64);
 for (const source of Object.values(bundle.sources)) {

@@ -1149,6 +1149,7 @@
       "aliases": [
         "What are his technical skills?",
         "What technologies does he specialize in?",
+        "What technologies does he work with?",
         "What skills does Akshay have?"
       ],
       "answer": "His portfolio spans Python, SQL, Java and JavaScript; RAG, agent workflows and LLM evaluation; PostgreSQL, pgvector and Redis; and GCP, Docker, Kubernetes and observability. The Skills section separates the full list into engineering, AI, cloud, data and vision groups.",
@@ -1317,7 +1318,8 @@
       "id": "overview",
       "question": "Summarize his professional experience in five points.",
       "aliases": [
-        "Summarize his professional experience"
+        "Summarize his professional experience",
+        "What is his past experience?"
       ],
       "answer": "- Enterprise RAG platform architecture and deployment at Deutsche Bank.\n- Governed agent workflows and AI adoption.\n- Evaluation and observability for AI coding tools.\n- Scientific image-processing and data exploration at Waters.\n- Earlier analytics and software-delivery internships at Sun Mobility and Innoveo.",
       "recordIds": [
@@ -1327,7 +1329,18 @@
         "experience-6"
       ],
       "topic": "experience-1"
+    },
+    {
+      "id": "opportunities",
+      "question": "What kind of opportunities is he looking for?",
+      "aliases": [],
+      "answer": "Akshay is interested in applied AI engineering problems that combine model quality, reliable software and practical use. His experience is relevant to AI/ML software engineering, RAG, agent workflows and AI evaluation. His portfolio does not state current job-search availability; contact him directly to discuss a specific opportunity.",
+      "recordIds": [
+        "profile",
+        "experience-1"
+      ],
+      "topic": "profile"
     }
   ],
-  "checksum": "ddd2edd93082b7b1ce0baa7680a38753eb80ec922803093522089ded0d762030"
+  "checksum": "7db781186b203a8eef875a01823679d2a6a6c6a5ad9644b928079abac099d91c"
 }

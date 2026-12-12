@@ -251,6 +251,7 @@ answer(
   [
     "What are his technical skills?",
     "What technologies does he specialize in?",
+    "What technologies does he work with?",
     "What skills does Akshay have?",
   ],
   "His portfolio spans Python, SQL, Java and JavaScript; RAG, agent workflows and LLM evaluation; PostgreSQL, pgvector and Redis; and GCP, Docker, Kubernetes and observability. The Skills section separates the full list into engineering, AI, cloud, data and vision groups.",
@@ -369,10 +370,18 @@ answer(
 answer(
   "overview",
   "Summarize his professional experience in five points.",
-  ["Summarize his professional experience"],
+  ["Summarize his professional experience", "What is his past experience?"],
   "- Enterprise RAG platform architecture and deployment at Deutsche Bank.\n- Governed agent workflows and AI adoption.\n- Evaluation and observability for AI coding tools.\n- Scientific image-processing and data exploration at Waters.\n- Earlier analytics and software-delivery internships at Sun Mobility and Innoveo.",
   ["experience-1", "experience-2", "experience-5", "experience-6"],
   "experience-1",
+);
+answer(
+  "opportunities",
+  "What kind of opportunities is he looking for?",
+  [],
+  "Akshay is interested in applied AI engineering problems that combine model quality, reliable software and practical use. His experience is relevant to AI/ML software engineering, RAG, agent workflows and AI evaluation. His portfolio does not state current job-search availability; contact him directly to discuss a specific opportunity.",
+  ["profile", "experience-1"],
+  "profile",
 );
 const base = { version: "2026-12-11.1", sources, records, faq };
 const bundle = {
