@@ -333,7 +333,7 @@ answer(
     "What are his interests?",
     "Tell me about his hobbies",
   ],
-  "Outside work, Akshay is training for a triathlon. He runs long distances, swims, cycles, goes to the gym, skydives, spends time in the mountains and travels.",
+  "Outside of work, Akshay is training for triathlons and marathons. He enjoys endurance training, spending time in the mountains, and traveling. His day always starts with a strong black coffee.",
   ["interests"],
   "interests",
 );

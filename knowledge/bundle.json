@@ -1047,7 +1047,7 @@
       "id": "interests",
       "category": "interests",
       "title": "Out of office",
-      "summary": "Outside work, I am training for a triathlon. I run long distances, swim, cycle, go to the gym, skydive, spend time in the mountains, and travel. My day starts with a strong black coffee.",
+      "summary": "Outside of work, I am training for triathlons and marathons. I enjoy endurance training, spending time in the mountains, and traveling. My day always starts with a strong black coffee.",
       "tags": [
         "triathlon",
         "running",
@@ -1283,7 +1283,7 @@
         "What are his interests?",
         "Tell me about his hobbies"
       ],
-      "answer": "Outside work, Akshay is training for a triathlon. He runs long distances, swims, cycles, goes to the gym, skydives, spends time in the mountains and travels.",
+      "answer": "Outside of work, Akshay is training for triathlons and marathons. He enjoys endurance training, spending time in the mountains, and traveling. His day always starts with a strong black coffee.",
       "recordIds": [
         "interests"
       ],
@@ -1414,5 +1414,5 @@
       "topic": "interests"
     }
   ],
-  "checksum": "a7c20bd94a29d2ab6cfff6fb9971d0c4e1c9aacf3e58502c62004ad51a17747b"
+  "checksum": "938edc193bf4dcf8bf9b2dce9c6c401cf7923e33b46f75e0da8d3dbf0c975f12"
 }
