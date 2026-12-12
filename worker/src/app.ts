@@ -268,7 +268,7 @@ export async function handle(
         json({
           status: result,
           answer:
-            "That detail isn�t included here yet. I can help you explore Akshay�s experience, projects or technical skills.",
+            "That detail isn't included here yet. I can help you explore Akshay's experience, projects or technical skills.",
           sources: [],
           suggestedQuestions: [],
           responseType: "fallback",

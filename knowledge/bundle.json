@@ -1321,7 +1321,7 @@
         "Summarize his professional experience",
         "What is his past experience?"
       ],
-      "answer": "Akshay�s experience spans enterprise AI, scientific imaging, analytics and software delivery. At Deutsche Bank, he builds RAG platforms, agent workflows and evaluation systems for AI coding tools. Before that, he worked on scientific imaging and data exploration at Waters Corporation, battery-swapping analytics at Sun Mobility, and software delivery and chatbot development at Innoveo. His graduate work at NC State adds experience in computer vision and autonomous navigation.",
+      "answer": "Akshay's experience spans enterprise AI, scientific imaging, analytics and software delivery. At Deutsche Bank, he builds RAG platforms, agent workflows and evaluation systems for AI coding tools. Before that, he worked on scientific imaging and data exploration at Waters Corporation, battery-swapping analytics at Sun Mobility, and software delivery and chatbot development at Innoveo. His graduate work at NC State adds experience in computer vision and autonomous navigation.",
       "recordIds": [
         "experience-1",
         "experience-2",
@@ -1344,5 +1344,5 @@
       "topic": "profile"
     }
   ],
-  "checksum": "9049b426ad98a4db827e1bd86078ed0ed881d89068c866a6e2ce01c065e70689"
+  "checksum": "e3d1b65189f2e58a9d3841957e46471eef44df85de3958d5637049b00dbca314"
 }

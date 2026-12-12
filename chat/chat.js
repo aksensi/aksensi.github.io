@@ -137,7 +137,7 @@ function fallback(question) {
     return {
       status: "insufficient_information",
       answer:
-        "That detail isn�t included here yet. Try asking about Akshay�s experience, projects or technical skills.",
+        "That detail isn't included here yet. Try asking about Akshay's experience, projects or technical skills.",
       sources: [],
       suggestedQuestions: topicQuestions(""),
       responseType: "fallback",
@@ -146,7 +146,7 @@ function fallback(question) {
   return {
     status: "answered",
     answer:
-      "Here is some relevant background from Akshay�s portfolio:\n\n" + summary,
+      "Here is some relevant background from Akshay's portfolio:\n\n" + summary,
     sources: recordSources(records, bundle),
     suggestedQuestions: topicQuestions(records[0].id),
     responseType: "fallback",
@@ -304,7 +304,7 @@ form.addEventListener("submit", async (event) => {
     setStatus(
       answer.responseType === "generated"
         ? "Answer complete. Check the sources for details."
-        : "Answered from Akshay�s portfolio.",
+        : "Answered from Akshay's portfolio.",
     );
   } catch (e) {
     if (epoch !== generation) return;

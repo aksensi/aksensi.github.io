@@ -371,7 +371,7 @@ answer(
   "overview",
   "Summarize his professional experience in five points.",
   ["Summarize his professional experience", "What is his past experience?"],
-  "Akshay�s experience spans enterprise AI, scientific imaging, analytics and software delivery. At Deutsche Bank, he builds RAG platforms, agent workflows and evaluation systems for AI coding tools. Before that, he worked on scientific imaging and data exploration at Waters Corporation, battery-swapping analytics at Sun Mobility, and software delivery and chatbot development at Innoveo. His graduate work at NC State adds experience in computer vision and autonomous navigation.",
+  "Akshay's experience spans enterprise AI, scientific imaging, analytics and software delivery. At Deutsche Bank, he builds RAG platforms, agent workflows and evaluation systems for AI coding tools. Before that, he worked on scientific imaging and data exploration at Waters Corporation, battery-swapping analytics at Sun Mobility, and software delivery and chatbot development at Innoveo. His graduate work at NC State adds experience in computer vision and autonomous navigation.",
   [
     "experience-1",
     "experience-2",
