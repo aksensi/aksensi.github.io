@@ -13,7 +13,7 @@ for (const name of [
   "index.html",
   "portfolio.html",
   "privacy.html",
-  "recommend.html",
+  "testimonials.html",
   "review.html",
   "styles.css",
   "editorial.css",
@@ -75,7 +75,7 @@ for (const page of [
   "portfolio.html",
   "outside.html",
   "privacy.html",
-  "recommend.html",
+  "testimonials.html",
   "review.html",
 ]) {
   const path = page === "index.html" ? "/" : "/" + page;
@@ -105,6 +105,6 @@ for (const page of [
 }
 await writeFile(
   new URL("sitemap.xml", out),
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/portfolio.html", "/outside.html", "/privacy.html", "/recommend.html"].map((path) => `<url><loc>${origin}${path}</loc></url>`).join("")}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/portfolio.html", "/outside.html", "/privacy.html", "/testimonials.html"].map((path) => `<url><loc>${origin}${path}</loc></url>`).join("")}</urlset>`,
 );
 console.log("Static V2 build: " + fileURLToPath(out));

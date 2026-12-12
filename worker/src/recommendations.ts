@@ -89,7 +89,7 @@ export async function handleRecommendation(
         {
           error: {
             code: "METHOD_NOT_ALLOWED",
-            message: "Submit the recommendation form to continue.",
+            message: "Submit the testimonial form to continue.",
           },
         },
         405,
@@ -207,7 +207,7 @@ export async function handleRecommendation(
     return json(
       {
         status: "received",
-        message: "Thank you. Your recommendation has been received for review.",
+        message: "Thank you. Your testimonial has been received for review.",
       },
       201,
     );
@@ -215,7 +215,7 @@ export async function handleRecommendation(
     const code = e instanceof AppError ? e.code : "RECOMMENDATIONS_UNAVAILABLE";
     const messages: Record<string, string> = {
       INVALID_RECOMMENDATION:
-        "Please enter your name, role, company and a recommendation of 20 to 3,000 characters.",
+        "Please enter your name, role, company and a testimonial of 20 to 3,000 characters.",
       INVALID_LINKEDIN:
         "Use a LinkedIn profile URL starting with https://www.linkedin.com/in/, or leave it blank.",
       VERIFICATION_REQUIRED: "Please complete verification and try again.",
@@ -231,7 +231,7 @@ export async function handleRecommendation(
           code,
           message:
             messages[code] ||
-            "Recommendations are temporarily unavailable. Your text is still here. Please try again or email Akshay.",
+            "Testimonials are temporarily unavailable. Your text is still here. Please try again or email Akshay.",
         },
       },
       e instanceof AppError ? e.http : 503,

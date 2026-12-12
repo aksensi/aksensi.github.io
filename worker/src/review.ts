@@ -143,7 +143,7 @@ export async function handleReview(request: Request, env: Env) {
           status: "already_reviewed",
           decision: row.status,
           message:
-            "This recommendation has already been reviewed. Its decision has not been changed.",
+            "This testimonial has already been reviewed. Its decision has not been changed.",
         },
         409,
       );
@@ -151,8 +151,8 @@ export async function handleReview(request: Request, env: Env) {
       status,
       message:
         status === "approved"
-          ? "Approved. This recommendation is now available on your portfolio."
-          : "Rejected. This recommendation will remain private.",
+          ? "Approved. This testimonial is now available on your testimonials page."
+          : "Rejected. This testimonial will remain private.",
     });
   } catch (e) {
     const code = e instanceof AppError ? e.code : "REVIEW_UNAVAILABLE";
@@ -212,7 +212,7 @@ export async function publicRecommendations(request: Request, env: Env) {
       {
         error: {
           code: "RECOMMENDATIONS_UNAVAILABLE",
-          message: "Recommendations are temporarily unavailable.",
+          message: "Testimonials are temporarily unavailable.",
         },
       },
       503,

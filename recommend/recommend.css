@@ -243,3 +243,43 @@
     padding: 20px;
   }
 }
+
+.testimonials-main {
+  width: 100%;
+  min-width: 0;
+}
+.testimonials-intro {
+  max-width: 1280px;
+  padding-top: 48px;
+  padding-bottom: 16px;
+  min-height: 0;
+}
+.testimonials-intro h1 {
+  margin: 0;
+}
+.testimonials-main > .recommendations {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 28px 32px;
+}
+.testimonial-submission {
+  min-height: 0;
+  padding-top: 32px;
+}
+.testimonial-submission h2 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  text-transform: none;
+  letter-spacing: -0.03em;
+  margin: 8px 0 16px;
+}
+@media (max-width: 760px) {
+  .testimonials-intro {
+    padding-top: 32px;
+  }
+  .testimonials-main > .recommendations {
+    padding-inline: 20px;
+  }
+  .testimonial-submission {
+    padding-top: 24px;
+  }
+}

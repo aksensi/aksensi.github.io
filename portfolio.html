@@ -22,8 +22,6 @@
   <link rel="stylesheet" href="editorial.css">
   <link rel="stylesheet" href="refinement.css?v=themes-3">
   <script src="/shared/theme-init.js"></script>
-  <link rel="stylesheet" href="/testimonials/testimonials.css">
-  <script type="module" src="/testimonials/testimonials.js"></script>
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
 <script type="module" src="/shared/theme.js"></script></head>
@@ -31,10 +29,10 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header site-header">
     <a class="wordmark" href="/" aria-label="Akshay Khanna home">avk<span class="text-cursor" aria-hidden="true"></span></a>
-    <nav aria-label="Main navigation"><a href="/">AIM Chat</a><a href="/portfolio.html" aria-current="page">Portfolio</a><a href="/outside.html">Out of office</a><a href="/recommend.html">Give a recommendation</a></nav>
+    <nav aria-label="Main navigation"><a href="/">AIM Chat</a><a href="/portfolio.html" aria-current="page">Portfolio</a><a href="/outside.html">Out of office</a><a href="/testimonials.html">Testimonials</a></nav>
     <div class="header-actions"><select class="palette-select" aria-label="Website color scheme"><option value="green">Green</option><option value="gray">Gray</option><option value="red">Red</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="orange">Orange</option></select><button class="theme-toggle" aria-label="Switch to light theme" title="Change color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><a href="#contact" class="nav-contact">Let’s talk</a></div>
   </header>
-  <aside class="section-sidebar" aria-label="Portfolio sections"><p>EXPLORE PORTFOLIO</p><nav aria-label="Portfolio section navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Skills</a><a href="#recommendations" data-recommendations-link hidden>Recommendations</a><a href="#education">Education</a><a href="#projects">Projects</a></nav></aside>
+  <aside class="section-sidebar" aria-label="Portfolio sections"><p>EXPLORE PORTFOLIO</p><nav aria-label="Portfolio section navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a></nav></aside>
 
   <main id="main">
     <section class="hero section-shell about-hero" id="about" aria-labelledby="hero-heading">
@@ -58,14 +56,7 @@
 
     <section class="section-shell section-space" id="expertise" aria-labelledby="expertise-heading"><div class="section-top"><div><h2 id="expertise-heading">Technical Skills</h2></div></div><div class="full-toolkit"><div class="skill-filters" role="group" aria-label="Filter skills"><button class="filter active" data-filter="all" aria-pressed="true">All skills</button><button class="filter" data-filter="ai" aria-pressed="false">AI and ML</button><button class="filter" data-filter="engineering" aria-pressed="false">Engineering</button><button class="filter" data-filter="cloud" aria-pressed="false">Cloud and MLOps</button><button class="filter" data-filter="data" aria-pressed="false">Data</button><button class="filter" data-filter="vision" aria-pressed="false">Vision and robotics</button></div><div id="skills" class="skills-grid"></div><p id="skill-status" class="sr-only" role="status"></p><noscript><p>Python, SQL, Java, JavaScript, RAG, MCP, LangChain, LangGraph, PyTorch, GCP, Docker, Kubernetes, PostgreSQL, pgvector, Redis, and more.</p></noscript></div></section>
 
-    <!-- recommendations:start -->
-    <section id="recommendations" class="recommendations section-shell section-space" aria-labelledby="recommendations-heading" hidden>
-      <div class="section-top"><h2 id="recommendations-heading">From the people I built with.</h2></div>
-      <p class="recommendation-demo" hidden>Local preview only. All names, roles and quotations below are fictional samples, not professional endorsements.</p>
-      <div class="recommendation-rows"></div>
-      <dialog class="recommendation-dialog" aria-labelledby="recommendation-dialog-title"><button class="recommendation-close" type="button" autofocus>Close recommendation</button><div class="recommendation-dialog-content"></div></dialog>
-    </section>
-    <!-- recommendations:end -->
+
 
     <section class="education-section section-shell section-space" id="education" aria-labelledby="education-heading"><div class="section-top"><h2 id="education-heading">Education</h2></div><div class="education-tiles">
       <article class="education-tile project-card"><p class="project-kind">2022 to 2024</p><h3>North Carolina State University</h3><p>Master of Science in Electrical Engineering</p><p class="education-focus">Machine Learning concentration</p><button type="button" class="education-open text-link" data-degree="nc-state" aria-haspopup="dialog" aria-label="View North Carolina State University coursework">View coursework <span aria-hidden="true">+</span></button></article>
@@ -74,7 +65,7 @@
 
     <section class="projects-section section-space" id="projects" aria-labelledby="projects-heading"><div class="section-shell"><div class="section-top"><div><h2 id="projects-heading">PROJECTS</h2><p class="section-intro projects-intro">Academic, personal, and research projects.<br>Search by topic, technique, or technology.</p></div></div><label class="search-label" for="project-search">Find a project</label><input type="search" id="project-search" placeholder="Try computer vision, Python, NLP…" autocomplete="off"><div class="project-filters" role="group" aria-label="Filter projects"><button class="project-filter active" data-project-filter="all" aria-pressed="true">All projects</button><button class="project-filter" data-project-filter="ai" aria-pressed="false">AI and NLP</button><button class="project-filter" data-project-filter="vision" aria-pressed="false">Vision and imaging</button><button class="project-filter" data-project-filter="ml" aria-pressed="false">Applied ML</button><button class="project-filter" data-project-filter="data" aria-pressed="false">Data and analytics</button></div><p id="project-status" class="project-status" role="status"></p><div id="project-grid" class="project-grid"></div><div class="project-more-wrap"><button class="button secondary" id="project-more" aria-expanded="false" aria-controls="project-grid">Show all 22 projects</button></div><p id="project-empty" hidden>No projects match. Try another topic or choose All projects.</p><noscript><p>Enable JavaScript to explore the full catalog of academic and personal projects. Research and publications remain available on this page.</p></noscript></div></section>
 
-    <section class="section-shell section-space" id="publications" aria-labelledby="publications-heading"><div class="section-top"><div><h2 id="publications-heading">Peer-Reviewed Publications</h2></div><a class="text-link" href="https://ieeexplore.ieee.org/author/37088974843" target="_blank" rel="noopener noreferrer">IEEE author profile</a></div><div id="publication-list" class="publication-list"></div><noscript><p>Four conference papers on retinal disorder classification, speech classification, crop recommendation, and rainfall prediction. Visit my IEEE author profile for details.</p></noscript></section>
+    <section class="section-shell section-space" id="publications" aria-labelledby="publications-heading"><div class="section-top"><div><h2 id="publications-heading">Peer-Reviewed Publications</h2></div><a class="text-link" href="https://ieeexplore.ieee.org/author/37088974843" target="_blank" rel="noopener noreferrer">IEEE author profile</a></div><div id="publication-list" class="publication-list"></div><noscript><p>Four conference papers on retinal disorder classification, speech classification, crop testimonial, and rainfall prediction. Visit my IEEE author profile for details.</p></noscript></section>
 
 
 

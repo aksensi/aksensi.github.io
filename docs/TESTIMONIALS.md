@@ -2,7 +2,7 @@
 
 ## Owner workflow
 
-1. A colleague submits name, role, company, recommendation and optional LinkedIn profile through /recommend.
+1. A colleague submits name, role, company, recommendation and optional LinkedIn profile through /testimonials.
 2. The submission is stored privately with status pending. Cloudflare emails the owner its details and a **Review recommendation** button.
 3. The button opens /review with a private signed token in the URL fragment. The review page removes the fragment from browser history and loads the record through a POST preview request. Merely opening or previewing the link makes no database change.
 4. **Approve and publish** atomically changes pending to approved. **Reject** changes pending to rejected. A reviewed record cannot be changed by replaying the email decision link.
@@ -64,3 +64,9 @@ All private storage schema is in worker/recommendations.sql. No new schema migra
 New submissions require a company in the form, API and database insert trigger. Company is included in review notifications, the private review page and the approved public feed as organization. Earlier entries retain an empty company and remain reviewable; never infer a company for an existing author.
 
 For an existing database, inspect PRAGMA table_info(recommendations), then apply worker/migrate-company.sql once before deploying the company-aware Worker. For a fresh database use worker/recommendations.sql, which already includes the company column and triggers. Do not apply the additive migration to a database that already has the column.
+
+## Testimonials page
+
+The public navigation label and page title are Testimonials. The cards and full-text dialog live at /testimonials above the submission form, with no testimonial section or sidebar link on the Portfolio page. Earlier /recommend and /recommend.html links redirect to /testimonials. Internal recommendation API paths, table names, token purposes and existing approval links remain compatible.
+
+Zero approved testimonials keep the card display hidden. Real entries are published only after owner approval. Local preview at http://127.0.0.1:4175/testimonials uses ignored, explicitly labeled fictional samples; demo data never ships to production.

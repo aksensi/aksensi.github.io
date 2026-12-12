@@ -13,7 +13,7 @@ for (const page of [
   "portfolio.html",
   "outside.html",
   "privacy.html",
-  "recommend.html",
+  "testimonials.html",
   "review.html",
   "404.html",
 ]) {

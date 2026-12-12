@@ -42,7 +42,7 @@ function linkedin(value) {
 async function load() {
   if (!token) {
     status.textContent =
-      "Open the private review link in your recommendation notification email.";
+      "Open the private review link in your testimonial notification email.";
     return;
   }
   try {
@@ -67,8 +67,8 @@ async function load() {
     actions.hidden = row.status !== "pending";
     status.textContent =
       row.status === "pending"
-        ? "Review the recommendation below. Choose Approve and publish, or Reject."
-        : "This recommendation has already been reviewed.";
+        ? "Review the testimonial below. Choose Approve and publish, or Reject."
+        : "This testimonial has already been reviewed.";
     document.querySelector("#review-result").hidden = row.status !== "approved";
   } catch (error) {
     status.textContent =
@@ -83,7 +83,7 @@ async function decide(decision) {
   reject.disabled = true;
   status.textContent =
     decision === "approve"
-      ? "Publishing your approved recommendation..."
+      ? "Publishing your approved testimonial..."
       : "Saving your decision...";
   try {
     const result = await request(decision);

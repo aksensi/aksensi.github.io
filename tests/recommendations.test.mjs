@@ -251,7 +251,7 @@ test("Storage failure never returns a false success or private error", async () 
 });
 
 test("Built form requires name, role and recommendation, with LinkedIn optional and correct navigation order", async () => {
-  const html = await readFile("dist/recommend.html", "utf8");
+  const html = await readFile("dist/testimonials.html", "utf8");
   for (const id of ["rec-name", "rec-role", "rec-company", "rec-text"]) {
     const tag = [...html.matchAll(/<(?:input|textarea)\b[^>]*>/g)]
       .map((match) => match[0])
@@ -270,14 +270,14 @@ test("Built form requires name, role and recommendation, with LinkedIn optional 
     "portfolio.html",
     "outside.html",
     "privacy.html",
-    "recommend.html",
+    "testimonials.html",
   ]) {
     const text = await readFile("dist/" + page, "utf8");
     const nav = text.match(
       /<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/,
     )[1];
     assert(nav.indexOf("/portfolio.html") < nav.indexOf("/outside.html"));
-    assert(nav.indexOf("/outside.html") < nav.indexOf("/recommend.html"));
+    assert(nav.indexOf("/outside.html") < nav.indexOf("/testimonials.html"));
   }
 });
 

@@ -140,22 +140,35 @@ test("Testimonials: production output has no samples and hides the empty section
   assert(data.items.every((x) => x.approved === true && !x.mock));
   const files = await readdir("dist/testimonials");
   assert(!files.some((x) => /demo|local|fixture/.test(x)));
-  const html = await readFile("dist/portfolio.html", "utf8");
+  const html = await readFile("dist/testimonials.html", "utf8");
   if (!data.items.length) {
-    const section = html.match(/<section[^>]*id="recommendations"[^>]*>/)?.[0];
+    const section = html.match(/<section[^>]*id="testimonials"[^>]*>/)?.[0];
     assert(section && /\bhidden(?:\s|>)/.test(section));
-    const nav = html.match(/<a[^>]*data-recommendations-link[^>]*>/)?.[0];
-    assert(nav && /\bhidden(?:\s|>)/.test(nav));
   }
   const kb = await readFile("knowledge/bundle.json", "utf8");
   assert(!kb.includes("Sample colleague"));
 });
-test("Testimonials: section source is between skills and education and does not load on Chat", async () => {
-  const html = await readFile("portfolio.html", "utf8");
-  assert(html.indexOf('id="expertise"') < html.indexOf('id="recommendations"'));
-  assert(html.indexOf('id="recommendations"') < html.indexOf('id="education"'));
-  for (const page of ["index.html", "outside.html", "privacy.html"])
+test("Testimonials: cards belong above the submission form and never load on the portfolio", async () => {
+  const html = await readFile("testimonials.html", "utf8");
+  assert(
+    html.indexOf('id="testimonials"') < html.indexOf('id="recommend-form"'),
+  );
+  assert(html.includes("testimonials/testimonials.js"));
+  assert(html.includes("Share a testimonial"));
+  for (const page of [
+    "portfolio.html",
+    "index.html",
+    "outside.html",
+    "privacy.html",
+  ])
     assert(
       !(await readFile(page, "utf8")).includes("testimonials/testimonials.js"),
     );
+  assert(
+    !(await readFile("portfolio.html", "utf8")).includes(
+      'id="recommendations"',
+    ),
+  );
+  const redirects = await readFile("_redirects", "utf8");
+  assert(redirects.includes("/recommend /testimonials 301"));
 });

@@ -92,7 +92,7 @@ test("Notifications contain submitted details, use a fixed recipient and leave r
       assert(m.text.includes(text));
     assert(m.text.includes("Company: Example Company"));
     assert(m.html.includes("<strong>Company:</strong> Example Company"));
-    assert(m.html.includes("Review recommendation"));
+    assert(m.html.includes("Review testimonial"));
     assert(!m.html.includes("Example <colleague>"));
     assert.equal(
       t.sql.prepare("SELECT status FROM recommendations").get().status,

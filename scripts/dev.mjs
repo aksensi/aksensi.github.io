@@ -35,7 +35,9 @@ const routes = {
   "/portfolio": "/portfolio.html",
   "/outside-of-work": "/outside.html",
   "/privacy": "/privacy.html",
-  "/recommend": "/recommend.html",
+  "/testimonials": "/testimonials.html",
+  "/recommend": "/testimonials.html",
+  "/recommend.html": "/testimonials.html",
   "/review": "/review.html",
 };
 createServer(async (req, res) => {

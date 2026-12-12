@@ -6,14 +6,14 @@ import {
   previewText,
   mayAnimate,
 } from "./core.js";
-const section = document.querySelector("#recommendations");
+const section = document.querySelector("#testimonials");
 if (section)
   init().catch(() => {
     section.hidden = true;
   });
 async function init() {
   const response = await fetch("/testimonials/data.json");
-  if (!response.ok) throw Error("Recommendations unavailable");
+  if (!response.ok) throw Error("Testimonials unavailable");
   const payload = await response.json();
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   const demo = local && payload.preview === true;
@@ -99,7 +99,7 @@ async function init() {
     const wrap = element("div", "recommendation-links");
     for (const [url, label] of [
       [item.linkedinUrl, "LinkedIn profile"],
-      [item.recommendationUrl, "Original recommendation"],
+      [item.recommendationUrl, "Original testimonial"],
     ])
       if (url) {
         const link = element("a", "", label);
@@ -129,10 +129,7 @@ async function init() {
     more.dataset.shortened = String(preview.shortened);
     more.hidden = !preview.shortened;
     more.setAttribute("aria-haspopup", "dialog");
-    more.setAttribute(
-      "aria-label",
-      "Read full recommendation from " + item.name,
-    );
+    more.setAttribute("aria-label", "Read full testimonial from " + item.name);
     article.append(more, author(item), links(item));
     return article;
   }
@@ -229,7 +226,7 @@ async function init() {
       viewport.setAttribute("role", "region");
       viewport.setAttribute(
         "aria-label",
-        `Recommendations row ${index + 1}. Use left and right arrow keys to browse.`,
+        `Testimonials row ${index + 1}. Use left and right arrow keys to browse.`,
       );
       const track = element("div", "recommendation-track");
       const sequence = element("div", "recommendation-group");
@@ -306,7 +303,7 @@ async function init() {
         "recommendation-dialog-label",
         item.mock
           ? "Sample testimonial: local preview only"
-          : "Professional recommendation",
+          : "Professional testimonial",
       ),
     );
     const heading = element("h3", "", item.name);
@@ -359,7 +356,7 @@ async function init() {
     resizeFrame = requestAnimationFrame(measure);
   }).observe(rowsHost);
   renderRows();
-  if (location.hash === "#recommendations")
+  if (location.hash === "#testimonials")
     requestAnimationFrame(() =>
       section.scrollIntoView({ block: "start", behavior: "instant" }),
     );

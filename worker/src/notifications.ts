@@ -39,16 +39,16 @@ export async function notificationMessage(
   return {
     from: env.NOTIFICATION_FROM,
     to: env.NOTIFICATION_TO,
-    subject: "New portfolio recommendation to review",
+    subject: "New portfolio testimonial to review",
     text: [
-      "A new recommendation is waiting for your review.",
+      "A new testimonial is waiting for your review.",
       "",
       "Name: " + row.name,
       "Role: " + row.role,
       "Company: " + (row.company || "Not provided (earlier submission)"),
       "LinkedIn: " + (row.linkedin || "Not provided"),
       "",
-      "Recommendation:",
+      "Testimonial:",
       row.recommendation,
       "",
       "This submission is private and has not been published.",
@@ -61,7 +61,7 @@ export async function notificationMessage(
       "",
       "Portfolio: https://akshayvijaykhanna.dev/portfolio",
     ].join("\n"),
-    html: `<h2>A new recommendation is ready to review</h2><p><strong>Name:</strong> ${escape(row.name)}<br><strong>Role:</strong> ${escape(row.role)}<br><strong>Company:</strong> ${escape(row.company || "Not provided (earlier submission)")}<br><strong>LinkedIn:</strong> ${escape(row.linkedin || "Not provided")}</p><div style="white-space:pre-wrap">${escape(row.recommendation)}</div><p><a href="${escape(reviewURL)}" style="display:inline-block;padding:14px 22px;background:#c6ef86;color:#101714;border-radius:24px;text-decoration:none;font-weight:bold">Review recommendation</a></p><p>Approve or reject on the review page. Opening the link alone does not publish anything.</p><p>This private link expires in seven days. Do not forward it.</p>`,
+    html: `<h2>A new testimonial is ready to review</h2><p><strong>Name:</strong> ${escape(row.name)}<br><strong>Role:</strong> ${escape(row.role)}<br><strong>Company:</strong> ${escape(row.company || "Not provided (earlier submission)")}<br><strong>LinkedIn:</strong> ${escape(row.linkedin || "Not provided")}</p><div style="white-space:pre-wrap">${escape(row.recommendation)}</div><p><a href="${escape(reviewURL)}" style="display:inline-block;padding:14px 22px;background:#c6ef86;color:#101714;border-radius:24px;text-decoration:none;font-weight:bold">Review testimonial</a></p><p>Approve or reject on the review page. Opening the link alone does not publish anything.</p><p>This private link expires in seven days. Do not forward it.</p>`,
   };
 }
 // At-least-once delivery: an interrupted send may be retried. No submitted text

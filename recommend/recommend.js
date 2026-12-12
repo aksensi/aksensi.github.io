@@ -103,7 +103,7 @@ form.addEventListener("submit", async (event) => {
   }
   button.disabled = true;
   button.setAttribute("aria-busy", "true");
-  message("Sending your recommendation...");
+  message("Sending your testimonial...");
   try {
     const response = await fetch("/api/recommendations", {
       method: "POST",
@@ -123,7 +123,7 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok || result.status !== "received")
       throw Error(
         result.error?.message ||
-          "Your recommendation could not be sent. Please try again.",
+          "Your testimonial could not be sent. Please try again.",
       );
     form.hidden = true;
     const success = document.querySelector("#rec-success");

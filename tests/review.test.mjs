@@ -233,7 +233,7 @@ test("Email review links keep tokens in fragments and escape untrusted HTML", as
   assert.equal((await verifyReviewToken(secret, token)).id, "review-record");
   assert(!m.html.includes("<img src=x"));
   assert(m.html.includes("&lt;img"));
-  assert(m.html.includes("Review recommendation"));
+  assert(m.html.includes("Review testimonial"));
 });
 test("Private review page strips the token from browser history and never performs a GET approval", async () => {
   const html = await readFile("review.html", "utf8"),
