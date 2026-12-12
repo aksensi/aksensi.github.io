@@ -1,7 +1,14 @@
 import { readdir } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 const files = [];
-for (const dir of ["chat", "shared", "scripts", "tests", "tests-runtime"])
+for (const dir of [
+  "chat",
+  "shared",
+  "testimonials",
+  "scripts",
+  "tests",
+  "tests-runtime",
+])
   for (const name of await readdir(dir))
     if (/\.(js|mjs)$/.test(name)) files.push(dir + "/" + name);
 files.push("app.js", "outside.js", "content.js");

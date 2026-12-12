@@ -67,6 +67,6 @@ createServer(async (req, res) => {
     res.writeHead(404, { "Content-Type": "text/html" });
     res.end(await readFile(resolve(root, "404.html")));
   }
-}).listen(4174, "127.0.0.1", () =>
-  console.log("V2 preview: http://127.0.0.1:4174"),
+}).listen(Number(process.env.PORT || 4174), "127.0.0.1", () =>
+  console.log("V2 preview: http://127.0.0.1:" + (process.env.PORT || 4174)),
 );

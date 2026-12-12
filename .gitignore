@@ -117,3 +117,12 @@
 
 !/chat/availability.js
 !/tests/availability.test.mjs
+
+!/testimonials/
+!/testimonials/core.js
+!/testimonials/testimonials.js
+!/testimonials/testimonials.css
+!/testimonials/data.json
+!/scripts/testimonials-preview.mjs
+!/tests/testimonials.test.mjs
+!/docs/TESTIMONIALS.md
