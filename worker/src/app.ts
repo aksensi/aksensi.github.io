@@ -137,7 +137,10 @@ export async function handle(
         liveConfig(env);
         liveAI = true;
       } catch {}
-      return json({ liveAI });
+      const session = liveAI
+        ? await verifySession(env.SESSION_SIGNING_SECRET, getCookie(request))
+        : null;
+      return json({ liveAI, sessionVerified: Boolean(session) });
     }
     const allowed = String(env.ALLOWED_ORIGINS || "")
         .split(",")
@@ -324,6 +327,17 @@ export async function handle(
     } catch (e) {
       const name = (e as Error).name,
         code = (e as Error).message;
+      const safeFailure =
+        /^(OUTPUT_[A-Z_]+|PROVIDER_LIMIT|PROVIDER_UNAVAILABLE)$/.test(code)
+          ? code
+          : "UNEXPECTED_PROVIDER_FAILURE";
+      console.log(
+        JSON.stringify({
+          event: "provider_failure",
+          requestId: rid,
+          reason: safeFailure,
+        }),
+      );
       throw new AppError(
         name === "TimeoutError" || name === "AbortError"
           ? "UPSTREAM_TIMEOUT"

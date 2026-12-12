@@ -37,7 +37,14 @@ export function classify(message, bundle, topic = "") {
     return /\b(akshay|his|he|portfolio)\b/.test(n)
       ? "MIXED_SCOPE"
       : "OUT_OF_SCOPE";
-  if (/^(hi|hello|hey|good morning|good evening|thanks|thank you)$/.test(n))
+  if (
+    /^(hi|hello|hey|hi there|hello there|hey there|good morning|good evening|thanks|thank you)$/.test(
+      n,
+    ) ||
+    /^(?:(?:hi|hello|hey)(?: there)? )?(?:who are you|what are you|introduce yourself|what can you help (?:me )?with|how can you help me)$/.test(
+      n,
+    )
+  )
     return "GREETING";
   if (follow.test(n)) return topic ? "IN_SCOPE" : "AMBIGUOUS";
   if (/\b(largest|best|highest|biggest)\b/.test(n))

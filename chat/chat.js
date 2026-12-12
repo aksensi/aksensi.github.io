@@ -382,6 +382,7 @@ try {
     try {
       const health = await fetch("/api/status").then((r) => r.json());
       config.liveAI = health.liveAI === true;
+      verified = config.liveAI && health.sessionVerified === true;
     } catch {
       config.liveAI = false;
     }

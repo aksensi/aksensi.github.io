@@ -119,3 +119,17 @@ test("Biography answers do not impersonate Akshay", () => {
   assert(!/\bI[?']m|\bI build|\bI hold/.test(answer.answer));
   assert(answer.answer.startsWith("Akshay"));
 });
+
+for (const question of [
+  "hi who are you?",
+  "Hi, who are you?",
+  "Hello there, introduce yourself.",
+  "What can you help me with?",
+]) {
+  test("AIM introduction needs no model: " + question, () => {
+    const answer = localAnswer(question, kb);
+    assert.equal(answer.status, "answered");
+    assert.equal(answer.responseType, "curated");
+    assert(answer.answer.includes("Akshay's Intelligent Mirror"));
+  });
+}

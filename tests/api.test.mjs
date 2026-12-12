@@ -390,3 +390,35 @@ test("verified followup uses stored topic only", async () => {
   assert.equal((await r.json()).responseType, "curated");
   assert.equal(t.calls, 1);
 });
+
+test("Status restores a valid session without exposing its cookie or bypassing expiration", async () => {
+  const t = setup();
+  for (const [token, expected] of [
+    [
+      await signSession(t.env.SESSION_SIGNING_SECRET, crypto.randomUUID()),
+      true,
+    ],
+    [
+      await signSession(
+        t.env.SESSION_SIGNING_SECRET,
+        crypto.randomUUID(),
+        Date.now() - 1800001,
+      ),
+      false,
+    ],
+    ["tampered", false],
+    ["", false],
+  ]) {
+    const response = await handle(
+      new Request("https://portfolio.test/api/status", {
+        headers: { Cookie: "__Host-portfolio-session=" + token },
+      }),
+      t.env,
+    );
+    const data = await response.json();
+    assert.equal(data.liveAI, true);
+    assert.equal(data.sessionVerified, expected);
+    assert.equal(Object.keys(data).sort().join(","), "liveAI,sessionVerified");
+  }
+  assert.equal(t.calls, 0);
+});
