@@ -1,4 +1,4 @@
-import "../shared/theme.js?v=palette-4";
+import "../shared/theme.js?v=palette-5";
 import { presetAnswer } from "./presets.js";
 import { quotaFallback, quotaCooldown } from "./availability.js";
 import {

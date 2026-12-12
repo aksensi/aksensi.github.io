@@ -76,19 +76,19 @@ test("Every page and chat import use the same versioned theme module, with reval
     "review.html",
   ]) {
     const html = await readFile(file, "utf8");
-    assert(html.includes("/shared/theme-init.js?v=palette-4"));
-    assert(html.includes("/shared/theme.js?v=palette-4"));
-    assert(html.includes("refinement.css?v=palette-4"));
+    assert(html.includes("/shared/theme-init.js?v=palette-5"));
+    assert(html.includes("/shared/theme.js?v=palette-5"));
+    assert(html.includes("refinement.css?v=palette-5"));
   }
   const chat = await readFile("chat/chat.js", "utf8");
-  assert(chat.includes("../shared/theme.js?v=palette-4"));
+  assert(chat.includes("../shared/theme.js?v=palette-5"));
   const html = await readFile("index.html", "utf8");
-  assert(html.includes("/chat/chat.js?v=palette-4"));
+  assert(html.includes("/chat/chat.js?v=palette-5"));
   assert(
-    (await readFile("portfolio.html", "utf8")).includes("app.js?v=palette-4"),
+    (await readFile("portfolio.html", "utf8")).includes("app.js?v=palette-5"),
   );
   assert(
-    (await readFile("outside.html", "utf8")).includes("outside.js?v=palette-4"),
+    (await readFile("outside.html", "utf8")).includes("outside.js?v=palette-5"),
   );
   const headers = await readFile("_headers", "utf8");
   for (const asset of [
@@ -98,5 +98,5 @@ test("Every page and chat import use the same versioned theme module, with reval
     "/outside.js",
     "/refinement.css",
   ])
-    assert(headers.includes(asset + "\n  Cache-Control: no-cache"));
+    assert(headers.includes(asset + "\n  Cache-Control: no-store"));
 });

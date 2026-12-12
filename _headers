@@ -21,14 +21,14 @@
 /recommend/*
   Cache-Control: no-cache
 
-# Interactive theme assets must revalidate when visitors return after a deployment.
+# Do not retain interactive theme assets behind a browser-cache TTL override.
 /shared/*
-  Cache-Control: no-cache
+  Cache-Control: no-store
 /chat/*
-  Cache-Control: no-cache
+  Cache-Control: no-store
 /app.js
-  Cache-Control: no-cache
+  Cache-Control: no-store
 /outside.js
-  Cache-Control: no-cache
+  Cache-Control: no-store
 /refinement.css
-  Cache-Control: no-cache
+  Cache-Control: no-store
