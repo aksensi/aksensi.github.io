@@ -20,3 +20,15 @@
 
 /recommend/*
   Cache-Control: no-cache
+
+# Interactive theme assets must revalidate when visitors return after a deployment.
+/shared/*
+  Cache-Control: no-cache
+/chat/*
+  Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+/outside.js
+  Cache-Control: no-cache
+/refinement.css
+  Cache-Control: no-cache
