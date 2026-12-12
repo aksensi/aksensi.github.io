@@ -2,7 +2,7 @@
 
 ## Owner workflow
 
-1. A colleague submits name, role, recommendation and optional LinkedIn profile through /recommend.
+1. A colleague submits name, role, company, recommendation and optional LinkedIn profile through /recommend.
 2. The submission is stored privately with status pending. Cloudflare emails the owner its details and a **Review recommendation** button.
 3. The button opens /review with a private signed token in the URL fragment. The review page removes the fragment from browser history and loads the record through a POST preview request. Merely opening or previewing the link makes no database change.
 4. **Approve and publish** atomically changes pending to approved. **Reject** changes pending to rejected. A reviewed record cannot be changed by replaying the email decision link.
@@ -38,9 +38,9 @@ Configuration in testimonials/core.js: 25 pixels per second for row one, 22 for 
 
 ## Submission protection and privacy
 
-Name, role and a 20 to 3,000 character recommendation are required. LinkedIn is optional and restricted to HTTPS personal-profile URLs. The form explains publication permission and links to privacy information. Server checks include exact Origin, strict JSON fields/body limits, a honeypot, single-use Turnstile verification with exact action/hostname, challenge replay prevention and atomic limits of three submissions per daily keyed IP, thirty overall per UTC day and one thousand pending records. There is no public inbox listing or unauthenticated approval endpoint.
+Name, role, company (1 to 140 characters) and a 20 to 3,000 character recommendation are required. LinkedIn is optional and restricted to HTTPS personal-profile URLs. The form explains publication permission and links to privacy information. Server checks include exact Origin, strict JSON fields/body limits, a honeypot, single-use Turnstile verification with exact action/hostname, challenge replay prevention and atomic limits of three submissions per daily keyed IP, thirty overall per UTC day and one thousand pending records. There is no public inbox listing or unauthenticated approval endpoint.
 
-Public API returns only id, name, designation, recommendation, optional LinkedIn, public date and display metadata for approved rows. It never returns IP hashes, challenge hashes, email delivery metadata or review tokens. Review page uses textContent and safe links; notification HTML escapes submitted content. Publication requires an explicit owner decision, not a generated AI judgment.
+Public API returns only id, name, designation, organization (company), recommendation, optional LinkedIn, public date and display metadata for approved rows. It never returns IP hashes, challenge hashes, email delivery metadata or review tokens. Review page uses textContent and safe links; notification HTML escapes submitted content. Publication requires an explicit owner decision, not a generated AI judgment.
 
 Unpublished submissions are removed after 180 days by the scheduled maintenance job or subsequent submissions. Sent delivery metadata is removed after thirty days. Approved recommendations remain until the owner removes them. Emails have the recipient mailbox's retention. Requests for correction/removal go to the owner's contact email.
 
@@ -58,3 +58,9 @@ FROM recommendation_email ORDER BY next_attempt;
 ```
 
 All private storage schema is in worker/recommendations.sql. No new schema migration is needed for approval: the recommendations table already has pending, approved and rejected states. Backend deployment must precede frontend deployment. Tests use isolated SQLite and Miniflare; no fictional public recommendations are published for testing.
+
+## Company field migration
+
+New submissions require a company in the form, API and database insert trigger. Company is included in review notifications, the private review page and the approved public feed as organization. Earlier entries retain an empty company and remain reviewable; never infer a company for an existing author.
+
+For an existing database, inspect PRAGMA table_info(recommendations), then apply worker/migrate-company.sql once before deploying the company-aware Worker. For a fresh database use worker/recommendations.sql, which already includes the company column and triggers. Do not apply the additive migration to a database that already has the column.

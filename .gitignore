@@ -153,3 +153,5 @@
 
 !/chat/presets.js
 !/tests/presets.test.mjs
+
+!/worker/migrate-company.sql

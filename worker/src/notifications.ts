@@ -15,6 +15,7 @@ export async function notificationMessage(
     id: string;
     name: string;
     role: string;
+    company: string;
     recommendation: string;
     linkedin: string;
   },
@@ -44,6 +45,7 @@ export async function notificationMessage(
       "",
       "Name: " + row.name,
       "Role: " + row.role,
+      "Company: " + (row.company || "Not provided (earlier submission)"),
       "LinkedIn: " + (row.linkedin || "Not provided"),
       "",
       "Recommendation:",
@@ -59,7 +61,7 @@ export async function notificationMessage(
       "",
       "Portfolio: https://akshayvijaykhanna.dev/portfolio",
     ].join("\n"),
-    html: `<h2>A new recommendation is ready to review</h2><p><strong>Name:</strong> ${escape(row.name)}<br><strong>Role:</strong> ${escape(row.role)}<br><strong>LinkedIn:</strong> ${escape(row.linkedin || "Not provided")}</p><div style="white-space:pre-wrap">${escape(row.recommendation)}</div><p><a href="${escape(reviewURL)}" style="display:inline-block;padding:14px 22px;background:#c6ef86;color:#101714;border-radius:24px;text-decoration:none;font-weight:bold">Review recommendation</a></p><p>Approve or reject on the review page. Opening the link alone does not publish anything.</p><p>This private link expires in seven days. Do not forward it.</p>`,
+    html: `<h2>A new recommendation is ready to review</h2><p><strong>Name:</strong> ${escape(row.name)}<br><strong>Role:</strong> ${escape(row.role)}<br><strong>Company:</strong> ${escape(row.company || "Not provided (earlier submission)")}<br><strong>LinkedIn:</strong> ${escape(row.linkedin || "Not provided")}</p><div style="white-space:pre-wrap">${escape(row.recommendation)}</div><p><a href="${escape(reviewURL)}" style="display:inline-block;padding:14px 22px;background:#c6ef86;color:#101714;border-radius:24px;text-decoration:none;font-weight:bold">Review recommendation</a></p><p>Approve or reject on the review page. Opening the link alone does not publish anything.</p><p>This private link expires in seven days. Do not forward it.</p>`,
   };
 }
 // At-least-once delivery: an interrupted send may be retried. No submitted text
@@ -79,7 +81,7 @@ export async function deliverNotifications(
   const db = env.RECOMMENDATIONS_DB as D1Database;
   const rows = await db
     .prepare(
-      `SELECT r.id,r.name,r.role,r.recommendation,r.linkedin FROM recommendations r JOIN recommendation_email e ON r.id=e.recommendation_id
+      `SELECT r.id,r.name,r.role,r.company,r.recommendation,r.linkedin FROM recommendations r JOIN recommendation_email e ON r.id=e.recommendation_id
  WHERE r.status='pending' AND e.attempts<8 AND ((e.state='pending' AND e.next_attempt<=?) OR (e.state='sending' AND e.lease_until<?)) ${onlyId ? "AND r.id=?" : ""} ORDER BY r.created_at LIMIT 10`,
     )
     .bind(now, now, ...(onlyId ? [onlyId] : []))
@@ -87,6 +89,7 @@ export async function deliverNotifications(
       id: string;
       name: string;
       role: string;
+      company: string;
       recommendation: string;
       linkedin: string;
     }>();

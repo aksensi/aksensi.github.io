@@ -123,7 +123,7 @@ export async function handleReview(request: Request, env: Env) {
     const db = env.RECOMMENDATIONS_DB as D1Database;
     const row = await db
       .prepare(
-        "SELECT id,name,role,recommendation,linkedin,status,created_at FROM recommendations WHERE id=?",
+        "SELECT id,name,role,company,recommendation,linkedin,status,created_at FROM recommendations WHERE id=?",
       )
       .bind(claim.id)
       .first();
@@ -183,12 +183,13 @@ export async function publicRecommendations(request: Request, env: Env) {
     if (!env.RECOMMENDATIONS_DB) throw Error();
     const rows = await (env.RECOMMENDATIONS_DB as D1Database)
       .prepare(
-        "SELECT id,name,role,recommendation,linkedin,created_at FROM recommendations WHERE status='approved' ORDER BY created_at DESC,id LIMIT 100",
+        "SELECT id,name,role,company,recommendation,linkedin,created_at FROM recommendations WHERE status='approved' ORDER BY created_at DESC,id LIMIT 100",
       )
       .all<{
         id: string;
         name: string;
         role: string;
+        company: string;
         recommendation: string;
         linkedin: string;
         created_at: number;
@@ -197,6 +198,7 @@ export async function publicRecommendations(request: Request, env: Env) {
       id: row.id,
       name: row.name,
       designation: row.role,
+      organization: row.company || "",
       recommendation: row.recommendation,
       linkedinUrl: row.linkedin || null,
       date: new Date(row.created_at).toISOString().slice(0, 10),

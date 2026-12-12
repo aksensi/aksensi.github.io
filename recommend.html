@@ -101,6 +101,20 @@
               placeholder="Role or title"
             />
           </div>
+          <div>
+            <label for="rec-company"
+              >Your company <span aria-hidden="true">*</span></label
+            >
+            <input
+              id="rec-company"
+              name="company"
+              autocomplete="organization"
+              required
+              minlength="1"
+              maxlength="140"
+              placeholder="Company or organization"
+            />
+          </div>
         </div>
         <div>
           <label for="rec-linkedin"
@@ -150,7 +164,7 @@
           />
         </div>
         <p class="recommend-permission">
-          By submitting, you allow Akshay to publish your name, role,
+          By submitting, you allow Akshay to publish your name, role, company,
           recommendation and optional LinkedIn link on this portfolio after
           review. Please leave out confidential information.
           <a href="/privacy.html#recommendation-privacy"

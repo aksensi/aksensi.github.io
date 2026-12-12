@@ -25,8 +25,10 @@ export function validateRecommendation(body: Record<string, unknown>) {
   };
   const name = text("name", 2, 100),
     role = text("role", 2, 140),
+    company = text("company", 1, 140),
     recommendation = text("recommendation", 20, 3000);
-  if (/[\r\n]/.test(name + role)) throw new AppError("INVALID_RECOMMENDATION");
+  if (/[\r\n]/.test(name + role + company))
+    throw new AppError("INVALID_RECOMMENDATION");
   let linkedin = "";
   if (body.linkedin !== undefined && body.linkedin !== "") {
     if (typeof body.linkedin !== "string" || body.linkedin.length > 300)
@@ -57,7 +59,14 @@ export function validateRecommendation(body: Record<string, unknown>) {
     throw new AppError("VERIFICATION_REQUIRED", 403);
   if (body.website !== "" && body.website !== undefined)
     throw new AppError("INVALID_RECOMMENDATION");
-  return { name, role, recommendation, linkedin, token: body.turnstileToken };
+  return {
+    name,
+    role,
+    company,
+    recommendation,
+    linkedin,
+    token: body.turnstileToken,
+  };
 }
 export async function handleRecommendation(
   request: Request,
@@ -90,6 +99,7 @@ export async function handleRecommendation(
       [
         "name",
         "role",
+        "company",
         "recommendation",
         "linkedin",
         "website",
@@ -158,8 +168,8 @@ export async function handleRecommendation(
         .bind(now - 180 * 86400000),
       db
         .prepare(
-          `INSERT INTO recommendations (id,name,role,recommendation,linkedin,created_at,ip_hash,token_hash)
-       SELECT ?,?,?,?,?,?,?,? WHERE
+          `INSERT INTO recommendations (id,name,role,company,recommendation,linkedin,created_at,ip_hash,token_hash)
+       SELECT ?,?,?,?,?,?,?,?,? WHERE
        (SELECT COUNT(*) FROM recommendations WHERE created_at>=?)<30 AND
        (SELECT COUNT(*) FROM recommendations WHERE ip_hash=? AND created_at>=?)<3 AND
        (SELECT COUNT(*) FROM recommendations WHERE status='pending')<1000 AND
@@ -169,6 +179,7 @@ export async function handleRecommendation(
           id,
           data.name,
           data.role,
+          data.company,
           data.recommendation,
           data.linkedin,
           now,
@@ -204,7 +215,7 @@ export async function handleRecommendation(
     const code = e instanceof AppError ? e.code : "RECOMMENDATIONS_UNAVAILABLE";
     const messages: Record<string, string> = {
       INVALID_RECOMMENDATION:
-        "Please enter your name, role and a recommendation of 20 to 3,000 characters.",
+        "Please enter your name, role, company and a recommendation of 20 to 3,000 characters.",
       INVALID_LINKEDIN:
         "Use a LinkedIn profile URL starting with https://www.linkedin.com/in/, or leave it blank.",
       VERIFICATION_REQUIRED: "Please complete verification and try again.",

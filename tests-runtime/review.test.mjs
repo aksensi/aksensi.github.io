@@ -30,19 +30,20 @@ test("Cloudflare runtime: signed self-service decision publishes to the approved
       schema = await readFile("worker/recommendations.sql", "utf8");
     await db.batch(
       schema
-        .split(";")
+        .split(/;\s*(?=CREATE|$)/)
         .map((x) => x.trim())
         .filter(Boolean)
         .map((x) => db.prepare(x)),
     );
     await db
       .prepare(
-        "INSERT INTO recommendations(id,name,role,recommendation,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?)",
+        "INSERT INTO recommendations(id,name,role,company,recommendation,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?,?)",
       )
       .bind(
         "runtime-review",
         "Example runtime author",
         "Test-only role",
+        "Example Company",
         "Fictional test content confined to Miniflare.",
         Date.now(),
         "private-ip",
@@ -67,6 +68,7 @@ test("Cloudflare runtime: signed self-service decision publishes to the approved
     const body = await feed();
     assert.equal(body.items.length, 1);
     assert.equal(body.items[0].name, "Example runtime author");
+    assert.equal(body.items[0].organization, "Example Company");
     assert(!JSON.stringify(body).includes("private-ip"));
     assert.equal((await review("reject")).status, 409);
     assert.equal((await feed()).items.length, 1);

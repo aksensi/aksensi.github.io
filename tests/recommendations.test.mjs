@@ -8,13 +8,14 @@ const schema = await readFile("worker/recommendations.sql", "utf8");
 const valid = {
   name: "Example Colleague",
   role: "Engineering Manager",
+  company: "Example Company",
   recommendation:
     "A fictional recommendation used only in an isolated test database.",
   linkedin: "",
   website: "",
   turnstileToken: "unit-test-token",
 };
-for (const field of ["name", "role", "recommendation"])
+for (const field of ["name", "role", "company", "recommendation"])
   for (const value of ["", null, 123, " "])
     test("Required " + field + " rejects " + JSON.stringify(value), () =>
       assert.throws(() => validateRecommendation({ ...valid, [field]: value })),
@@ -148,6 +149,7 @@ test("Submission succeeds with AI disabled, no chat cookie and no region; remain
     const row = t.sql.prepare("SELECT * FROM recommendations").get();
     assert.equal(row.status, "pending");
     assert.equal(row.name, valid.name);
+    assert.equal(row.company, valid.company);
     assert.notEqual(row.ip_hash, "192.0.2.2");
     assert.notEqual(row.token_hash, valid.turnstileToken);
     assert.equal(t.calls, 1);
@@ -250,7 +252,7 @@ test("Storage failure never returns a false success or private error", async () 
 
 test("Built form requires name, role and recommendation, with LinkedIn optional and correct navigation order", async () => {
   const html = await readFile("dist/recommend.html", "utf8");
-  for (const id of ["rec-name", "rec-role", "rec-text"]) {
+  for (const id of ["rec-name", "rec-role", "rec-company", "rec-text"]) {
     const tag = [...html.matchAll(/<(?:input|textarea)\b[^>]*>/g)]
       .map((match) => match[0])
       .find((value) => value.includes('id="' + id + '"'));
@@ -301,5 +303,89 @@ test("Email delivery failure does not lose a submitted recommendation or report 
     assert.equal(job.last_code, "DELIVERY_FAILED");
   } finally {
     t.sql.close();
+  }
+});
+
+for (const company of [
+  "x".repeat(141),
+  "Example\nCompany",
+  "Example\rCompany",
+  "Example\u0000Company",
+])
+  test(
+    "Invalid company rejected before storage: " + JSON.stringify(company),
+    () => {
+      assert.throws(() => validateRecommendation({ ...valid, company }));
+    },
+  );
+test("Company is trimmed and one-character company names are supported", () => {
+  assert.equal(
+    validateRecommendation({ ...valid, company: " X " }).company,
+    "X",
+  );
+});
+test("Additive company migration preserves legacy rows and enforces new company values", async () => {
+  const sql = new DatabaseSync(":memory:");
+  try {
+    const legacy = schema
+      .slice(0, schema.indexOf("CREATE TRIGGER"))
+      .replace(/ company TEXT[^\n]*\n/, "");
+    sql.exec(legacy);
+    sql
+      .prepare(
+        "INSERT INTO recommendations(id,name,role,recommendation,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?)",
+      )
+      .run(
+        "legacy",
+        "Earlier author",
+        "Earlier role",
+        "Earlier recommendation remains unchanged.",
+        Date.now(),
+        "private-ip",
+        "private-token",
+      );
+    sql.exec(await readFile("worker/migrate-company.sql", "utf8"));
+    const row = sql
+      .prepare(
+        "SELECT name,company,status FROM recommendations WHERE id='legacy'",
+      )
+      .get();
+    assert.equal(row.name, "Earlier author");
+    assert.equal(row.company, "");
+    assert.equal(row.status, "pending");
+    sql
+      .prepare("UPDATE recommendations SET status='approved' WHERE id='legacy'")
+      .run();
+    assert.throws(
+      () =>
+        sql
+          .prepare(
+            "INSERT INTO recommendations(id,name,role,recommendation,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?)",
+          )
+          .run(
+            "missing-company",
+            "Example",
+            "Role",
+            "Test",
+            Date.now(),
+            "ip",
+            "new-token",
+          ),
+      /Company is required/,
+    );
+    sql
+      .prepare(
+        "UPDATE recommendations SET company='Example Company' WHERE id='legacy'",
+      )
+      .run();
+    assert.throws(
+      () =>
+        sql
+          .prepare("UPDATE recommendations SET company=' ' WHERE id='legacy'")
+          .run(),
+      /Company is required/,
+    );
+  } finally {
+    sql.close();
   }
 });

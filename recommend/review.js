@@ -50,6 +50,10 @@ async function load() {
       row = result.recommendation;
     document.querySelector("#review-name").textContent = row.name;
     document.querySelector("#review-role").textContent = row.role;
+    const company = document.querySelector("#review-company");
+    company.textContent = row.company
+      ? "Company: " + row.company
+      : "Company not provided (earlier submission)";
     document.querySelector("#review-quote").textContent = row.recommendation;
     document.querySelector("#review-state").textContent =
       row.status === "pending" ? "Awaiting your decision" : row.status;

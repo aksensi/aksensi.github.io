@@ -53,12 +53,13 @@ function setup() {
   function seed(id = "test-recommendation", created = Date.now()) {
     sql
       .prepare(
-        "INSERT INTO recommendations(id,name,role,recommendation,linkedin,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?,?)",
+        "INSERT INTO recommendations(id,name,role,company,recommendation,linkedin,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?,?,?)",
       )
       .run(
         id,
         "Example <colleague>",
         "Example role",
+        "Example Company",
         "A fictional recommendation in an isolated test database.",
         "https://www.linkedin.com/in/example/",
         created,
@@ -82,12 +83,15 @@ test("Notifications contain submitted details, use a fixed recipient and leave r
     for (const text of [
       "Example <colleague>",
       "Example role",
+      "Example Company",
       "A fictional recommendation",
       "linkedin.com/in/example/",
       "test-recommendation",
       "akshayvijaykhanna.dev/review#token=",
     ])
       assert(m.text.includes(text));
+    assert(m.text.includes("Company: Example Company"));
+    assert(m.html.includes("<strong>Company:</strong> Example Company"));
     assert(m.html.includes("Review recommendation"));
     assert(!m.html.includes("Example <colleague>"));
     assert.equal(

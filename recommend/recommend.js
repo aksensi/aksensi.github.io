@@ -111,6 +111,7 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({
         name: fields.get("name"),
         role: fields.get("role"),
+        company: fields.get("company"),
         linkedin: fields.get("linkedin"),
         recommendation: fields.get("recommendation"),
         website: "",

@@ -14,12 +14,13 @@ function setup() {
   sql.exec(schema);
   sql
     .prepare(
-      "INSERT INTO recommendations(id,name,role,recommendation,linkedin,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?,?)",
+      "INSERT INTO recommendations(id,name,role,company,recommendation,linkedin,created_at,ip_hash,token_hash) VALUES(?,?,?,?,?,?,?,?,?)",
     )
     .run(
       "review-record",
       "Example colleague",
       "Example role",
+      "Example Company",
       "Fictional text in an isolated test database.",
       "https://www.linkedin.com/in/example/",
       Date.now(),
@@ -111,6 +112,7 @@ test("Full self-service flow: preview is read-only and approval immediately make
     assert.equal(r.headers.get("Cache-Control"), "no-store");
     assert.equal(body.items.length, 1);
     assert.equal(body.items[0].designation, "Example role");
+    assert.equal(body.items[0].organization, "Example Company");
     assert(body.items[0].approved);
     assert(!body.items[0].mock);
     assert(!JSON.stringify(body).includes("private-ip-hash"));
@@ -212,6 +214,7 @@ test("Email review links keep tokens in fragments and escape untrusted HTML", as
       id: "review-record",
       name: "<img src=x onerror=alert(1)>",
       role: "Example role",
+      company: "Example <Company>",
       recommendation: "Example & text",
       linkedin: "",
     },

@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS recommendations (
  id TEXT PRIMARY KEY,
  name TEXT NOT NULL,
  role TEXT NOT NULL,
+ company TEXT NOT NULL DEFAULT '' CHECK(length(company)<=140),
  recommendation TEXT NOT NULL,
  linkedin TEXT NOT NULL DEFAULT '',
  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
@@ -23,3 +24,16 @@ CREATE TABLE IF NOT EXISTS recommendation_email (
  last_code TEXT
 );
 CREATE INDEX IF NOT EXISTS recommendation_email_due ON recommendation_email(state,next_attempt);
+
+CREATE TRIGGER IF NOT EXISTS recommendations_company_required_insert
+BEFORE INSERT ON recommendations
+WHEN length(trim(NEW.company)) < 1
+BEGIN
+ SELECT RAISE(ABORT, 'Company is required');
+END;
+CREATE TRIGGER IF NOT EXISTS recommendations_company_required_update
+BEFORE UPDATE OF company ON recommendations
+WHEN length(trim(NEW.company)) < 1
+BEGIN
+ SELECT RAISE(ABORT, 'Company is required');
+END;
