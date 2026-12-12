@@ -16,9 +16,10 @@
     "pages:dev": "wrangler pages dev dist --port 4174",
     "test:runtime": "node --test tests-runtime/*.test.mjs",
     "lint": "node scripts/lint.mjs",
-    "format:check": "prettier --check \"chat/**/*.{js,css}\" \"recommend/**/*.{js,css}\" \"shared/*.js\" \"testimonials/*.js\" \"testimonials/*.css\" \"worker/src/*.ts\" \"functions/**/*.ts\" \"tests/**/*.mjs\" \"tests-runtime/**/*.mjs\" \"scripts/{build,build-worker,check,dev,knowledge,lint,test}.mjs\" index.html privacy.html testimonials.html tsconfig.json package.json",
+    "format:check": "prettier --check \"chat/**/*.{js,css}\" \"recommend/**/*.{js,css}\" \"shared/*.js\" \"testimonials/*.js\" \"testimonials/*.css\" \"worker/src/*.ts\" \"functions/**/*.ts\" \"tests/**/*.mjs\" \"tests-runtime/**/*.mjs\" \"scripts/{build,build-worker,check,coverage,dev,knowledge,lint,test}.mjs\" index.html privacy.html testimonials.html tsconfig.json package.json",
     "pages:build": "wrangler pages functions build functions --outdir .pages-build",
-    "dev:testimonials": "node scripts/testimonials-preview.mjs"
+    "dev:testimonials": "node scripts/testimonials-preview.mjs",
+    "test:coverage": "node scripts/coverage.mjs"
   },
   "engines": {
     "node": ">=20"

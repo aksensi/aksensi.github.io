@@ -19,3 +19,7 @@ Assets: credentials, limited provider quota, approved knowledge integrity, reput
 | Supply chain | Minimal runtime dependencies; exact dev lockfile; npm audit | Upstream tooling remains a dependency |
 
 Retain pseudonymous counters/idempotency <=48 hours, topic <=30 minutes, challenge hash <=10 minutes; request-time cleanup plus hourly DO alarm. Logging remains disabled by default. Do not log raw prompts, tokens, cookies, IPs, provider bodies or secrets. Public source means system-policy text is not confidential infrastructure; it intentionally contains no secrets.
+
+## December 12, 2026 review
+
+See [the measured security review](SECURITY_AUDIT_2026-12-12.md). Pages API responses now receive their own security headers, including safe errors; `_headers` alone only covers static assets. Testimonial attempts are atomically throttled before D1 reads and external verification, in addition to successful-submission limits. CI requires at least 95% line, 85% branch and 95% function coverage of the instrumented backend/shared modules. SQL/HTML payloads are regression-tested through isolated submission, email and approval; browser framing and literal rendering were checked separately.

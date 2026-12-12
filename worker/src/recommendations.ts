@@ -1,14 +1,14 @@
 import { deliverNotifications } from "./notifications.ts";
 import { AppError, readBody, keyedHash, digest } from "./security.ts";
 type Env = Record<string, any>;
-const json = (value: unknown, status = 200) =>
+const json = (value: unknown, status = 200, retryAfter = 86400) =>
   Response.json(value, {
     status,
     headers: {
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
       "X-Robots-Tag": "noindex, nofollow",
-      ...(status === 429 ? { "Retry-After": "86400" } : {}),
+      ...(status === 429 ? { "Retry-After": String(retryAfter) } : {}),
     },
   });
 export function validateRecommendation(body: Record<string, unknown>) {
@@ -111,7 +111,8 @@ export async function handleRecommendation(
     if (
       !env.RECOMMENDATIONS_DB ||
       !env.TURNSTILE_SECRET_KEY ||
-      !env.IP_HASH_SECRET
+      !env.IP_HASH_SECRET ||
+      !env.QUOTA
     )
       throw new AppError("RECOMMENDATIONS_UNAVAILABLE", 503);
     const rawIP = request.headers.get("X-Portfolio-IP");
@@ -122,6 +123,13 @@ export async function handleRecommendation(
       env.IP_HASH_SECRET,
       "recommendation:" + start + ":" + rawIP,
     );
+    // Bound invalid verification attempts before D1 queries and outbound Siteverify calls.
+    // Reuse the atomic global/IP limiter; this does not consume Gemini inference quota.
+    const attempt = await env.QUOTA.getByName("portfolio-global-v1").cheap(
+      "testimonial:" + ip,
+      now,
+    );
+    if (!attempt.ok) throw new AppError("RECOMMENDATION_RATE_LIMIT", 429);
     const db = env.RECOMMENDATIONS_DB as D1Database;
     const counts = await db
       .prepare(
@@ -221,6 +229,8 @@ export async function handleRecommendation(
       VERIFICATION_REQUIRED: "Please complete verification and try again.",
       VERIFICATION_FAILED:
         "Verification expired or could not be completed. Please try again.",
+      RECOMMENDATION_RATE_LIMIT:
+        "Too many submission attempts. Please wait a minute and try again.",
       RECOMMENDATION_LIMIT:
         "The submission limit has been reached. Please try tomorrow or email Akshay.",
       FORBIDDEN: "This request is not available.",
@@ -235,6 +245,7 @@ export async function handleRecommendation(
         },
       },
       e instanceof AppError ? e.http : 503,
+      code === "RECOMMENDATION_RATE_LIMIT" ? 60 : 86400,
     );
   }
 }

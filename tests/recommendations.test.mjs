@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFile } from "node:fs/promises";
 import { handle } from "../worker/src/app.ts";
+import { signReviewToken } from "../worker/src/review.ts";
 import { validateRecommendation } from "../worker/src/recommendations.ts";
 const schema = await readFile("worker/recommendations.sql", "utf8");
 const valid = {
@@ -87,6 +88,7 @@ function setup() {
   const env = {
     SESSION_SIGNING_SECRET: "test-review-signing-secret-32-characters",
     AI_ENABLED: "false",
+    QUOTA: { getByName: () => ({ cheap: async () => ({ ok: true }) }) },
     ALLOWED_ORIGINS: "https://portfolio.test",
     RECOMMENDATIONS_DB: db,
     TURNSTILE_SECRET_KEY: "test-secret",
@@ -389,3 +391,111 @@ test("Additive company migration preserves legacy rows and enforces new company 
     sql.close();
   }
 });
+
+test("Attempt limiter runs before database reads and external verification", async () => {
+  const t = setup();
+  try {
+    t.env.QUOTA = { getByName: () => ({ cheap: async () => ({ ok: false }) }) };
+    t.env.RECOMMENDATIONS_DB.prepare = () => {
+      throw Error("Must not reach D1");
+    };
+    const response = await request(t);
+    assert.equal(response.status, 429);
+    assert.equal(response.headers.get("Retry-After"), "60");
+    assert.equal(
+      (await response.json()).error.code,
+      "RECOMMENDATION_RATE_LIMIT",
+    );
+    assert.equal(t.calls, 0);
+  } finally {
+    t.sql.close();
+  }
+});
+test("Attempt limiter failure closes submission without leaking internal details", async () => {
+  const t = setup();
+  try {
+    t.env.QUOTA = {
+      getByName: () => ({
+        cheap: async () => {
+          throw Error("private limiter detail");
+        },
+      }),
+    };
+    const r = await request(t);
+    assert.equal(r.status, 503);
+    assert(!(await r.text()).includes("private limiter detail"));
+    assert.equal(t.calls, 0);
+  } finally {
+    t.sql.close();
+  }
+});
+for (const payload of [
+  "Robert'); DROP TABLE recommendations;--",
+  "' OR 1=1 --",
+  "<img src=x onerror=alert(1)>",
+  "</div><script>alert(1)</script>",
+  "<svg onload=alert(1)>",
+])
+  test(
+    "Stored attack string stays data through submission, email and approval: " +
+      payload,
+    async () => {
+      const t = setup(),
+        messages = [];
+      t.env.NOTIFICATION_FROM = "notifications@example.test";
+      t.env.NOTIFICATION_TO = "owner@example.test";
+      t.env.RECOMMENDATION_EMAIL = {
+        send: async (message) => messages.push(message),
+      };
+      try {
+        const data = {
+          ...valid,
+          name: payload,
+          company: payload,
+          recommendation: "An isolated security test: " + payload,
+        };
+        assert.equal((await request(t, data)).status, 201);
+        const row = t.sql.prepare("SELECT * FROM recommendations").get();
+        assert.equal(row.name, payload);
+        assert.equal(row.company, payload);
+        assert.equal(row.recommendation, data.recommendation);
+        assert.equal(row.status, "pending");
+        assert.equal(
+          t.sql.prepare("SELECT COUNT(*) AS n FROM recommendations").get().n,
+          1,
+        );
+        assert.equal(messages.length, 1);
+        if (payload.includes("<")) {
+          assert(!messages[0].html.includes(payload));
+          assert(messages[0].html.includes("&lt;"));
+        }
+        const token = await signReviewToken(
+          t.env.SESSION_SIGNING_SECRET,
+          row.id,
+        );
+        const approved = await handle(
+          new Request("https://portfolio.test/api/recommendation-review", {
+            method: "POST",
+            headers: {
+              Origin: "https://portfolio.test",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ token, decision: "approve" }),
+          }),
+          t.env,
+        );
+        assert.equal(approved.status, 200);
+        const feed = await handle(
+          new Request("https://portfolio.test/api/public-recommendations"),
+          t.env,
+        );
+        const publicData = await feed.json();
+        assert.equal(publicData.items[0].organization, payload);
+        assert.equal(publicData.items[0].recommendation, data.recommendation);
+        assert(!JSON.stringify(publicData).includes(row.ip_hash));
+        assert(!JSON.stringify(publicData).includes(row.token_hash));
+      } finally {
+        t.sql.close();
+      }
+    },
+  );

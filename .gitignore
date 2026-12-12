@@ -155,3 +155,9 @@
 !/tests/presets.test.mjs
 
 !/worker/migrate-company.sql
+
+!/tests/edge-security.test.mjs
+!/tests-runtime/testimonial-security.test.mjs
+!/scripts/coverage.mjs
+!/tests/frontend-security.test.mjs
+!/docs/SECURITY_AUDIT_2026-12-12.md
