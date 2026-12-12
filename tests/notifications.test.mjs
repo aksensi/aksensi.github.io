@@ -40,6 +40,7 @@ function setup() {
   const messages = [];
   const env = {
     RECOMMENDATIONS_DB: db,
+    SESSION_SIGNING_SECRET: "test-review-signing-secret-32-characters",
     NOTIFICATION_FROM: "notifications@akshayvijaykhanna.dev",
     NOTIFICATION_TO: "owner@example.test",
     RECOMMENDATION_EMAIL: {
@@ -84,10 +85,11 @@ test("Notifications contain submitted details, use a fixed recipient and leave r
       "A fictional recommendation",
       "linkedin.com/in/example/",
       "test-recommendation",
-      "dash.cloudflare.com",
+      "akshayvijaykhanna.dev/review#token=",
     ])
       assert(m.text.includes(text));
-    assert(!m.html);
+    assert(m.html.includes("Review recommendation"));
+    assert(!m.html.includes("Example <colleague>"));
     assert.equal(
       t.sql.prepare("SELECT status FROM recommendations").get().status,
       "pending",

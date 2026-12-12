@@ -1,3 +1,4 @@
+import { handleReview, publicRecommendations } from "./review.ts";
 import { handleRecommendation } from "./recommendations.ts";
 import bundle from "../../knowledge/bundle.json" with { type: "json" };
 import {
@@ -135,6 +136,10 @@ export async function handle(
     return r;
   };
   try {
+    if (url.pathname === "/api/public-recommendations")
+      return publicRecommendations(request, env);
+    if (url.pathname === "/api/recommendation-review")
+      return handleReview(request, env);
     if (url.pathname === "/api/health" && request.method === "GET")
       return json({ status: "ok" });
     if (url.pathname === "/api/status" && request.method === "GET") {

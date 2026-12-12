@@ -142,8 +142,10 @@ test("Testimonials: production output has no samples and hides the empty section
   assert(!files.some((x) => /demo|local|fixture/.test(x)));
   const html = await readFile("dist/portfolio.html", "utf8");
   if (!data.items.length) {
-    assert(!html.includes('id="recommendations"'));
-    assert(!html.includes("data-recommendations-link"));
+    const section = html.match(/<section[^>]*id="recommendations"[^>]*>/)?.[0];
+    assert(section && /\bhidden(?:\s|>)/.test(section));
+    const nav = html.match(/<a[^>]*data-recommendations-link[^>]*>/)?.[0];
+    assert(nav && /\bhidden(?:\s|>)/.test(nav));
   }
   const kb = await readFile("knowledge/bundle.json", "utf8");
   assert(!kb.includes("Sample colleague"));

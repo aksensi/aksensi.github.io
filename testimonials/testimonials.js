@@ -17,7 +17,22 @@ async function init() {
   const payload = await response.json();
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   const demo = local && payload.preview === true;
-  const items = approvedTestimonials(payload.items, { demo });
+  let publicItems = [];
+  if (!demo && !local) {
+    try {
+      const live = await fetch("/api/public-recommendations", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (live.ok) {
+        const data = await live.json();
+        if (Array.isArray(data.items)) publicItems = data.items;
+      }
+    } catch {}
+  }
+  const combined = [...payload.items, ...publicItems];
+  const unique = [...new Map(combined.map((item) => [item.id, item])).values()];
+  const items = approvedTestimonials(unique, { demo });
   if (!items.length) return;
   const byId = new Map(items.map((item) => [item.id, item]));
   const rowsHost = section.querySelector(".recommendation-rows");

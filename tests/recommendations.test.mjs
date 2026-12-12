@@ -84,6 +84,7 @@ function setup() {
     },
   };
   const env = {
+    SESSION_SIGNING_SECRET: "test-review-signing-secret-32-characters",
     AI_ENABLED: "false",
     ALLOWED_ORIGINS: "https://portfolio.test",
     RECOMMENDATIONS_DB: db,

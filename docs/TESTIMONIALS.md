@@ -1,92 +1,60 @@
-# Professional recommendations
+# Recommendations: collection, review and publication
 
-Placement: Portfolio only, below Technical Skills and above Education. No new framework, backend, paid service, analytics or Gemini requests. The forest/lime tokens and IBM Plex Mono are inherited from the portfolio.
+## Owner workflow
 
-## Publication and authenticity
+1. A colleague submits name, role, recommendation and optional LinkedIn profile through /recommend.
+2. The submission is stored privately with status pending. Cloudflare emails the owner its details and a **Review recommendation** button.
+3. The button opens /review with a private signed token in the URL fragment. The review page removes the fragment from browser history and loads the record through a POST preview request. Merely opening or previewing the link makes no database change.
+4. **Approve and publish** atomically changes pending to approved. **Reject** changes pending to rejected. A reviewed record cannot be changed by replaying the email decision link.
+5. The portfolio reads GET /api/public-recommendations on page load. It returns approved records only, with an explicit public-field allowlist. Approval is visible on the next portfolio load without editing files, GitHub actions or a deployment. Rejection never displays publicly.
 
-`testimonials/data.json` is the single canonical production dataset. It starts empty. Add only the original wording supplied by a genuine author and explicitly approved for publication. Obtain permission for the attribution, professional title, organization and any photograph. Keep pending private quotations outside the public repository; `approved: false` prevents display but does not make committed source private.
+The owner does not need to tell the developer to approve anything. A fresh visitor gets the current approved feed; an already open portfolio can be refreshed. Existing notification emails sent before this workflow was deployed need a replacement review email.
 
-Each record needs a unique `id`, `name`, `designation`, `recommendation`, and boolean `approved`. Optional fields: `organization`, `relationship`, `profileImage`, `linkedinUrl`, `recommendationUrl`, `date`, `displayOrder`, `featured`. URLs must be absolute HTTP(S) without credentials. Photos must be authorized local files at `/assets/testimonials/author-name.webp` or `.avif` (JPG/PNG also supported). Add the `/assets/testimonials/` parent directory and each authorized image to the repository allowlist deliberately. Initials appear when there is no photo or an image fails.
+## Private links
 
-Example schema (replace all placeholders with real, approved information before setting approved true):
+Review tokens are HMAC-signed with the existing backend signing secret, purpose-separated from chat session cookies, tied to one submission and valid for seven days. They travel in email and the browser fragment, not in HTTP request URLs or referrers. Review requests require the exact allowed Origin and JSON POST body. Tokens are never placed in local storage, application logs or the public feed. Email scanners cannot publish by issuing GET/HEAD requests or loading the preview. Decisions use an atomic conditional update, so concurrent opposite decisions have one winner. No Gemini call, chat verification session or AI quota is involved.
 
-```json
-{
-  "id": "recommendation-001",
-  "name": "[Authorized author name]",
-  "designation": "[Authorized professional title]",
-  "organization": "[Authorized organization]",
-  "relationship": "[Professional relationship]",
-  "recommendation": "[Original recommendation text, preserving paragraphs]",
-  "approved": false,
-  "displayOrder": 1
-}
-```
+The link grants review of one submission. Do not forward it. Anyone with the valid private link can act on that submission until it is decided or expires. Inbox access remains restricted to the owner's Cloudflare account. Do not publish fictional, confidential or unverified statements.
 
-Production builds sanitize the canonical data and exclude `mock: true` even if someone also marks it approved. An empty approved dataset removes the whole section and sidebar entry from generated HTML. The browser applies the approval filter again. Duplicate IDs or malformed approved entries fail the build. No testimonial data is added to AIM's knowledge automatically.
+## Owner fallback and removal
 
-## Local demo
+Open Cloudflare > Storage and databases > D1 SQLite Database > akshay-recommendations > Explore Data, then select recommendations. Changing a record's status to approved publishes it on the next page load; changing it to rejected hides it. This is also the self-service fallback for expired email links and removing an approved recommendation. Never expose this authenticated database interface through public routes.
 
-Run `npm run dev:testimonials` and open `http://127.0.0.1:4175/portfolio.html#recommendations`. It reads ignored `testimonials/demo.local.json`. Every example must have `mock: true` and should have `approved: false`; use plainly fictional names such as Sample colleague 01. The file is deliberately never committed or copied to output. This workspace already contains six labeled fixtures. In a fresh clone, create that local file using the same record schema before running the command.
+To resend a private review email for a pending submission after its link expires, set its recommendation_email row to state pending, attempts 0 and next_attempt 0 in the authenticated Console. The 15-minute scheduled job sends a fresh expiring link. Do not change the recommendation's status merely to resend mail.
 
-The preview shows a prominent fictional-content banner and a Sample testimonial label on every card. Demo build mode is rejected when CI or CF_PAGES is set, and demo records cannot render on non-loopback hosts. Never upload a demo dist directory. Normal `npm run build` always returns to the production dataset and removes the local examples. Normal `npm test` rebuilds production output; if a demo server is open, restart it after testing to restore the local preview.
+Inbox: https://dash.cloudflare.com/180219357d8f85864dc4dae0964c7226/workers/d1/databases/1b6d839b-95a7-42ac-a351-9b5b05cd2d57/studio
 
-## Interaction and animation
+## Public display
 
-`testimonials/core.js` holds the shared configuration. Defaults: 25 px/s first row, 22 px/s second row, five preview lines, 360-character text preview, three records minimum for motion, six for two rows. One or two recommendations use static cards. Six or more split into disjoint alternating rows. Touch devices, widths below 760px and reduced-motion users get one manually scrollable row containing every unique recommendation.
+The section sits below Technical Skills and above Education. It stays hidden with zero approved records, shows static cards with one or two, one animated row with three to five and two opposing rows with six or more on desktop. Touch devices, narrow screens and reduced-motion users get a manual row. Cards preserve original wording and safely render text; long entries open a dialog. The Pause and View all controls and subtitle were removed at the owner's request. Hover, focus, offscreen, tab visibility and dialog states still suspend motion.
 
-Each visual sequence includes its trailing gap. ResizeObserver measures that complete width to derive travel distance and duration, avoiding a hardcoded seam. The duplicate is presentation-only, aria-hidden and removed from tab order. Its pointer Read more action remains usable; closing returns focus to the visible View all control. No extra endorsements or reviewer counts are implied.
+The hidden section shell is included in production so the first database approval can reveal it without rebuilding. testimonials/data.json is an approved-only static fallback, initially empty; live approved records are merged without duplicates. No pending database rows or internal metadata are included in build output, knowledge data or Git. Source and network views of a public website can reveal its approved published content.
 
-Hover and keyboard focus pause each row. Manual Pause persists until Play is clicked, independently of hover. View all offers a stationary responsive grid with every unique record. Horizontal trackpad gestures and left/right arrows on a focused row seek the CSS animation timeline and briefly pause it, then resume from the new position. Vertical wheel scrolling is left untouched. Native swipe scrolling is used on touch devices. No mouse dragging is added, preserving text selection and links.
+## Local samples
 
-Offscreen sections and hidden tabs pause movement. A dialog pauses all rows, uses native showModal focus trapping and Escape dismissal, and restores focus to the trigger. Full recommendations preserve paragraphs. Read more appears only when the character preview or actual five-line clamp truncates the text. Borders and fades use theme tokens; reduced motion disables animation and hover movement.
+The ignored testimonials/demo.local.json contains explicitly fictional samples and is used only by npm run dev:testimonials on 127.0.0.1:4175. Every sample has mock true and approved false. Demo builds are rejected in CI or Cloudflare Pages. Production builds never copy this file or any mock recommendation. Local static forms do not send recommendations to production or pretend to succeed.
 
-## Validation and limits
+Configuration in testimonials/core.js: 25 pixels per second for row one, 22 for row two, five preview lines, 360 preview characters, motion from three records, two rows from six records. Keyboard and horizontal trackpad browsing are supported; hovering, focus and dialogs pause movement.
 
-Node tests cover approvals, sample exclusion, malformed/duplicate IDs, optional fields, safe URLs/images, initials, zero/one/two/many records, previews, independent pause reasons, build exclusion and correct placement. Native browser review covers the rendered cards and dialog interactions. Real touchscreen gestures and formal assistive-technology auditing need device testing; desktop touch layouts are approximations. No genuine recommendations exist yet, so the production section remains hidden.
+## Submission protection and privacy
 
-Reference reviewed: https://www.ryanshumway.com/ on December 11, 2026. Its current section is a single rotating quote card with initials, next/previous controls and five selectors, rather than the two-row marquee described in the feature brief. This implementation uses the brief's requested marquee, borrowing only the calm quote/author hierarchy.
+Name, role and a 20 to 3,000 character recommendation are required. LinkedIn is optional and restricted to HTTPS personal-profile URLs. The form explains publication permission and links to privacy information. Server checks include exact Origin, strict JSON fields/body limits, a honeypot, single-use Turnstile verification with exact action/hostname, challenge replay prevention and atomic limits of three submissions per daily keyed IP, thirty overall per UTC day and one thousand pending records. There is no public inbox listing or unauthenticated approval endpoint.
 
-## Implementation review, December 11, 2026
+Public API returns only id, name, designation, recommendation, optional LinkedIn, public date and display metadata for approved rows. It never returns IP hashes, challenge hashes, email delivery metadata or review tokens. Review page uses textContent and safe links; notification HTML escapes submitted content. Publication requires an explicit owner decision, not a generated AI judgment.
 
-125 Node tests passed; JavaScript syntax checks, backend TypeScript checks and Cloudflare Pages Functions compilation passed. Native Chrome review captured the desktop dark/light cards and dialog, plus 375 px and 320 px responsive views. Checked persistent Pause/Play, View all/return, left/right keyboard browsing in the mobile row, full multi-paragraph dialog display and Escape dismissal. Desktop motion was observed progressing into the repeated sequence without a blank seam.
+Unpublished submissions are removed after 180 days by the scheduled maintenance job or subsequent submissions. Sent delivery metadata is removed after thirty days. Approved recommendations remain until the owner removes them. Emails have the recipient mailbox's retention. Requests for correction/removal go to the owner's contact email.
 
-The browser captures are displayed in the work session. No exportable image files were created. Physical touchscreen gestures and an actual reduced-motion browser preference were not verified; the CSS/media logic and independent pause-state tests cover the implemented fallback. Native dialog focus behavior is used; a formal screen-reader audit remains outstanding.
+## Email delivery
 
+The primary site is https://akshayvijaykhanna.dev. Cloudflare Email Sending uses SPF, DKIM, DMARC and bounce records for the owned domain. Sender: notifications@akshayvijaykhanna.dev. RECOMMENDATION_EMAIL is restricted to the owner's verified Gmail destination; sender and recipient never come from a form field. Existing free-tier accounts are retained; no extra API key or Gmail password is required.
 
-## Recommendation submissions
+A recommendation_email row is created in the same D1 transaction as the submission. waitUntil sends after storage; a temporary email failure does not reject or lose a saved recommendation. A private scheduled job retries every fifteen minutes, up to eight attempts, using atomic five-minute delivery leases. An interruption after provider acceptance but before marking sent can produce a duplicate email. Application logs contain neither submitted text, private links nor provider error bodies.
 
-`/recommend.html` is a separate page after Outside of work. Name, role and 20 to 3,000 characters of recommendation are required. A LinkedIn personal profile URL is optional. Visitors grant publication permission in the form; submissions remain pending until manually reviewed. There are no AI calls or chat-session dependencies.
-
-The private Worker accepts POST `/api/recommendations` through the existing Pages service binding. It checks origin, request size and schema, required fields, safe LinkedIn URLs, a honeypot and a single-use Turnstile token with the exact hostname and `portfolio-recommendation` action. Its atomic database insert also prevents duplicate challenge use, caps submissions at 3 per daily keyed IP and 30 total per UTC day, and caps the pending inbox at 1,000 rows. Errors never erase entered text. No public list/read/update endpoint exists. No new secrets, third-party form service, collaborator or paid plan is required.
-
-The inbox is the private D1 database **akshay-recommendations**, bound only to the backend as `RECOMMENDATIONS_DB`. Schema is in `worker/recommendations.sql`. Unpublished rows older than 180 days are removed on subsequent submissions; run the equivalent cleanup from the authenticated Console if there has been no traffic. Application logs do not contain form contents or raw IP addresses. Publication and form consent do not verify the submitter's identity; validate authenticity before approval.
-
-### Review and publish a genuine recommendation
-
-1. Open Cloudflare > Storage and databases > D1 SQLite Database > akshay-recommendations > Explore Data. Only your account can access this inbox.
-2. Read pending rows in the `recommendations` table and verify the person and content. Do not publish unverified, fictional or confidential statements.
-3. Add the approved text to `testimonials/data.json`: use a stable unique `id`; map `name` directly, `role` to `designation`, `recommendation` directly and optional `linkedin` to `linkedinUrl`; set `approved: true`, `mock: false`. Keep the author's wording. Do not copy `ip_hash` or `token_hash` into public files.
-4. Run the normal tests and deploy the V2 branch. The section is absent with zero approved entries, static with one or two, one animated row with three to five, and two opposing rows with six or more on desktop. Touch and reduced-motion users get manual browsing. Updating a D1 row alone does not publish it.
-5. Mark the private inbox row approved after publication, or rejected if unsuitable. Approved public entries remain until removed; remove a public entry from `testimonials/data.json` and redeploy to take it down.
-
-Dashboard inbox: https://dash.cloudflare.com/180219357d8f85864dc4dae0964c7226/workers/d1/databases/1b6d839b-95a7-42ac-a351-9b5b05cd2d57/studio
-
-Local static preview deliberately does not submit to production or pretend a submission succeeded. Submission endpoint tests use an isolated in-memory SQLite database and simulated Turnstile responses; no fake recommendations are sent to the production inbox.
-
-
-## Email notifications and custom domain
-
-The primary site is https://akshayvijaykhanna.dev. Production pages.dev links redirect to the primary site, while the API temporarily permits both owned origins for cached clients. The existing Managed Turnstile widget must include the new hostname; no wildcard or challenge-mode change is required.
-
-Cloudflare Email Sending is onboarded for akshayvijaykhanna.dev with SPF, DKIM, DMARC and bounce DNS records. The Worker `RECOMMENDATION_EMAIL` binding is restricted to the owner's verified Gmail destination. Sender is notifications@akshayvijaykhanna.dev. Recipient and sender come from deployment configuration, never form input. No Gmail password, extra API key or paid plan is needed. The notification contains name, role, recommendation, optional LinkedIn URL, submission ID and a link to the authenticated Cloudflare inbox. It does not approve or publish the recommendation. Reply-by-email approval is not implemented.
-
-A `recommendation_email` row is created in the same D1 transaction as each recommendation. Sending runs through `waitUntil` after storage; failure does not reject or lose the saved recommendation. A private scheduled job retries due notifications every 15 minutes, up to 8 attempts, with atomic five-minute delivery leases. A crash between provider acceptance and marking a row sent can produce a duplicate notification; this is an at-least-once queue. No submitted text or email-provider error body is logged. The scheduled job also removes expired unpublished recommendations after 180 days and sent delivery rows after 30 days. Delivered emails have the recipient's mailbox retention.
-
-In the private D1 Console, inspect delivery status using:
+Review delivery status in the authenticated D1 Console:
 
 ```sql
-SELECT recommendation_id,state,attempts,next_attempt,sent_at,last_code FROM recommendation_email ORDER BY next_attempt;
+SELECT recommendation_id,state,attempts,next_attempt,sent_at,last_code
+FROM recommendation_email ORDER BY next_attempt;
 ```
 
-After resolving a delivery issue, manually reset a specific failed row's attempts and next_attempt in the authenticated console. This never changes recommendation approval. Never expose this table through public routes. New schema additions are additive and in worker/recommendations.sql.
+All private storage schema is in worker/recommendations.sql. No new schema migration is needed for approval: the recommendations table already has pending, approved and rejected states. Backend deployment must precede frontend deployment. Tests use isolated SQLite and Miniflare; no fictional public recommendations are published for testing.

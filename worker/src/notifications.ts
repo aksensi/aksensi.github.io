@@ -1,3 +1,4 @@
+import { signReviewToken } from "./review.ts";
 type Env = Record<string, any>;
 export const notificationSchema = `CREATE TABLE IF NOT EXISTS recommendation_email (
  recommendation_id TEXT PRIMARY KEY REFERENCES recommendations(id) ON DELETE CASCADE,
@@ -9,7 +10,7 @@ export const notificationSchema = `CREATE TABLE IF NOT EXISTS recommendation_ema
  last_code TEXT
 );
 CREATE INDEX IF NOT EXISTS recommendation_email_due ON recommendation_email(state,next_attempt);`;
-export function notificationMessage(
+export async function notificationMessage(
   row: {
     id: string;
     name: string;
@@ -19,6 +20,21 @@ export function notificationMessage(
   },
   env: Env,
 ) {
+  const token = await signReviewToken(env.SESSION_SIGNING_SECRET, row.id);
+  const reviewURL =
+    "https://akshayvijaykhanna.dev/review#token=" + encodeURIComponent(token);
+  const escape = (value: string) =>
+    value.replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character] || character,
+    );
   return {
     from: env.NOTIFICATION_FROM,
     to: env.NOTIFICATION_TO,
@@ -34,13 +50,16 @@ export function notificationMessage(
       row.recommendation,
       "",
       "This submission is private and has not been published.",
-      "Review in your authenticated Cloudflare inbox:",
-      "https://dash.cloudflare.com/180219357d8f85864dc4dae0964c7226/workers/d1/databases/1b6d839b-95a7-42ac-a351-9b5b05cd2d57/studio",
+      "Review and approve or reject:",
+      reviewURL,
+      "",
+      "This private link expires in seven days. Do not forward it. Opening it does not publish anything; you must confirm a decision on the review page.",
       "",
       "Submission ID: " + row.id,
       "",
       "Portfolio: https://akshayvijaykhanna.dev/portfolio",
     ].join("\n"),
+    html: `<h2>A new recommendation is ready to review</h2><p><strong>Name:</strong> ${escape(row.name)}<br><strong>Role:</strong> ${escape(row.role)}<br><strong>LinkedIn:</strong> ${escape(row.linkedin || "Not provided")}</p><div style="white-space:pre-wrap">${escape(row.recommendation)}</div><p><a href="${escape(reviewURL)}" style="display:inline-block;padding:14px 22px;background:#c6ef86;color:#101714;border-radius:24px;text-decoration:none;font-weight:bold">Review recommendation</a></p><p>Approve or reject on the review page. Opening the link alone does not publish anything.</p><p>This private link expires in seven days. Do not forward it.</p>`,
   };
 }
 // At-least-once delivery: an interrupted send may be retried. No submitted text
@@ -82,7 +101,7 @@ export async function deliverNotifications(
       .first();
     if (!claim) continue;
     try {
-      await env.RECOMMENDATION_EMAIL.send(notificationMessage(row, env));
+      await env.RECOMMENDATION_EMAIL.send(await notificationMessage(row, env));
       await db
         .prepare(
           "UPDATE recommendation_email SET state='sent',sent_at=?,lease_until=0,last_code=NULL WHERE recommendation_id=?",

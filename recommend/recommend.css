@@ -196,3 +196,50 @@
     justify-content: center;
   }
 }
+
+.review-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.review-card[hidden],
+#review-actions[hidden],
+#review-result[hidden] {
+  display: none;
+}
+.review-card h2 {
+  font-size: 1.5rem;
+  text-transform: none;
+  margin: 8px 0;
+}
+.review-card blockquote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 24px 0;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+.review-card > a {
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
+.review-card .recommend-submit {
+  margin-top: 24px;
+}
+.review-card .review-reject {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.review-card button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .review-card {
+    padding: 20px;
+  }
+}

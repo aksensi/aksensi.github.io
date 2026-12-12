@@ -143,3 +143,10 @@
 
 !/functions/_middleware.ts
 !/tests/domain-redirect.test.mjs
+
+!/review.html
+!/recommend/review.js
+!/worker/src/review.ts
+!/tests/review.test.mjs
+
+!/tests-runtime/review.test.mjs

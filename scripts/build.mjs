@@ -14,6 +14,7 @@ for (const name of [
   "portfolio.html",
   "privacy.html",
   "recommend.html",
+  "review.html",
   "styles.css",
   "editorial.css",
   "refinement.css",
@@ -56,17 +57,8 @@ await writeFile(
   new URL("testimonials/data.json", out),
   JSON.stringify({ preview: demoTestimonials, items: testimonialItems }),
 );
-if (!demoTestimonials && !testimonialItems.length) {
-  const portfolioPath = new URL("portfolio.html", out);
-  let portfolio = await readFile(portfolioPath, "utf8");
-  portfolio = portfolio
-    .replace(
-      /\s*<!-- recommendations:start -->[\s\S]*?<!-- recommendations:end -->/,
-      "",
-    )
-    .replace(/<a[^>]*data-recommendations-link[^>]*>.*?<\/a>/, "");
-  await writeFile(portfolioPath, portfolio);
-}
+// Keep the section hidden until the runtime approved-only feed has entries.
+// This allows the first approval to appear without a rebuild or deployment.
 const site = process.env.SITE_URL || "http://localhost:4174";
 if (!/^https?:\/\/[^/]+\/?$/.test(site))
   throw Error("SITE_URL must be an origin");
@@ -84,6 +76,7 @@ for (const page of [
   "outside.html",
   "privacy.html",
   "recommend.html",
+  "review.html",
 ]) {
   const path = page === "index.html" ? "/" : "/" + page;
   let html = await readFile(new URL(page, out), "utf8");
