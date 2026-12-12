@@ -34,7 +34,7 @@ for (const page of [
     assert(
       />\s*AIM Chat\s*<\/a\s*>/.test(html) &&
         />\s*Portfolio\s*<\/a\s*>/.test(html) &&
-        />\s*Outside of work\s*<\/a\s*>/.test(html),
+        />\s*Out of office\s*<\/a\s*>/.test(html),
       page + " missing nav",
     );
   assert(

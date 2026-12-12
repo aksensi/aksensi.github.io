@@ -30,7 +30,7 @@ const sources = {
     title: "Peer-reviewed publications",
     url: "/portfolio.html#publications",
   },
-  interests: { title: "Outside of work", url: "/outside.html" },
+  interests: { title: "Out of office", url: "/outside.html" },
   contact: { title: "Contact Akshay", url: "/portfolio.html#contact" },
 };
 function thirdPerson(s) {
@@ -160,7 +160,7 @@ for (const [i, p] of data.publications.entries())
 add(
   "interests",
   "interests",
-  "Outside of work",
+  "Out of office",
   text(outside.match(/<div class="journal-intro">(.*?)<\/div>/s)[1]),
   [
     "triathlon",
