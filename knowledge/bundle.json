@@ -1,6 +1,10 @@
 {
   "version": "2026-12-11.1",
   "sources": {
+    "aim": {
+      "title": "Meet AIM",
+      "url": "/index.html#aim-description"
+    },
     "profile": {
       "title": "About Akshay",
       "url": "/portfolio.html#about"
@@ -123,6 +127,43 @@
     }
   },
   "records": [
+    {
+      "id": "aim",
+      "category": "aim",
+      "title": "AIM: Akshay's Intelligent Mirror",
+      "summary": "AIM stands for Akshay's Intelligent Mirror. AIM is Akshay Vijay Khanna's AI portfolio assistant, helping visitors explore his experience, technical skills, projects, education and interests. It is an assistant, not Akshay himself.",
+      "tags": [
+        "AIM",
+        "acronym",
+        "assistant",
+        "chat"
+      ],
+      "sourceIds": [
+        "aim"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
+    {
+      "id": "coffee",
+      "category": "interests",
+      "title": "Akshay's morning coffee",
+      "summary": "Akshay likes to start his day with strong black coffee.",
+      "tags": [
+        "coffee",
+        "morning",
+        "day",
+        "routine",
+        "black coffee"
+      ],
+      "sourceIds": [
+        "interests"
+      ],
+      "visibility": "public",
+      "approved": true,
+      "lastReviewed": "2026-12-11"
+    },
     {
       "id": "profile",
       "category": "profile",
@@ -321,7 +362,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-ai-10",
+      "id": "skills-ai-12",
       "category": "skills",
       "title": "AI and machine learning",
       "summary": "Agentic AI, RAG, Context Engineering, LLM Evaluation, Vector Embeddings, Supervised and Unsupervised Learning",
@@ -341,7 +382,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-ai-11",
+      "id": "skills-ai-13",
       "category": "skills",
       "title": "Models and frameworks",
       "summary": "PyTorch, TensorFlow, Keras, Hugging Face, LangChain, LangGraph, Google ADK, LiteLLM",
@@ -363,7 +404,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-engineering-12",
+      "id": "skills-engineering-14",
       "category": "skills",
       "title": "Languages",
       "summary": "Python, SQL, Java, JavaScript, MATLAB",
@@ -382,7 +423,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-cloud-13",
+      "id": "skills-cloud-15",
       "category": "skills",
       "title": "Cloud and delivery",
       "summary": "GCP, Terraform, Docker, Kubernetes, Jenkins, Airflow, Spark / PySpark, Hadoop, Databricks, Artifactory",
@@ -406,7 +447,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-cloud-14",
+      "id": "skills-cloud-16",
       "category": "skills",
       "title": "Observability and MLOps",
       "summary": "Langfuse, OpenTelemetry, MLflow, Grafana",
@@ -424,7 +465,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-data-15",
+      "id": "skills-data-17",
       "category": "skills",
       "title": "Data and storage",
       "summary": "PostgreSQL, pgvector, Redis, BigQuery, AlloyDB, Cloud SQL, MySQL, MongoDB, SQL Server / T SQL, Snowflake",
@@ -448,7 +489,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-engineering-16",
+      "id": "skills-engineering-18",
       "category": "skills",
       "title": "Tools and protocols",
       "summary": "MCP, OpenSpec, Jira, Confluence, Postman, Dialogflow, Selenium, GitLab CI/CD, Linux",
@@ -471,7 +512,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-vision-17",
+      "id": "skills-vision-19",
       "category": "skills",
       "title": "Computer vision and robotics",
       "summary": "OpenCV, Open3D, ROS / ROS 2, RTAB MAP, Nav2, AMCL, YOLO, Gazebo, rviz, LiDAR, 3D Reconstruction",
@@ -496,7 +537,7 @@
       "lastReviewed": "2026-12-11"
     },
     {
-      "id": "skills-data-18",
+      "id": "skills-data-20",
       "category": "skills",
       "title": "Analytics and visualization",
       "summary": "pandas, NumPy, SciPy, Scikit learn, Tableau, Power BI, Excel, Streamlit, Plotly, Matplotlib, Seaborn",
@@ -1006,7 +1047,7 @@
       "id": "interests",
       "category": "interests",
       "title": "Outside of work",
-      "summary": "Outside work, I am training for a triathlon. I run long distances, swim, cycle, go to the gym, skydive, spend time in the mountains, and travel.",
+      "summary": "Outside work, I am training for a triathlon. I run long distances, swim, cycle, go to the gym, skydive, spend time in the mountains, and travel. My day starts with a strong black coffee.",
       "tags": [
         "triathlon",
         "running",
@@ -1155,10 +1196,10 @@
       "answer": "His portfolio spans Python, SQL, Java and JavaScript; RAG, agent workflows and LLM evaluation; PostgreSQL, pgvector and Redis; and GCP, Docker, Kubernetes and observability. You can explore the Skills section for his broader background in data, machine learning and computer vision.",
       "recordIds": [
         "profile",
-        "skills-ai-10",
-        "skills-ai-11",
-        "skills-engineering-12",
-        "skills-cloud-13"
+        "skills-ai-12",
+        "skills-ai-13",
+        "skills-engineering-14",
+        "skills-cloud-15"
       ],
       "topic": "skills"
     },
@@ -1170,7 +1211,7 @@
       ],
       "answer": "The portfolio lists Python, SQL, Java, JavaScript and MATLAB.",
       "recordIds": [
-        "skills-engineering-12"
+        "skills-engineering-14"
       ],
       "topic": "skills"
     },
@@ -1342,7 +1383,36 @@
         "experience-1"
       ],
       "topic": "profile"
+    },
+    {
+      "id": "aim",
+      "question": "What is AIM?",
+      "aliases": [
+        "What does AIM stand for?",
+        "Who is AIM?",
+        "What is Akshay's Intelligent Mirror?"
+      ],
+      "answer": "AIM stands for **Akshay's Intelligent Mirror**. It's your guide to Akshay's experience, projects, technical skills and life outside work. Think of it as a way to get to know his work before starting a conversation with him.",
+      "recordIds": [
+        "aim"
+      ],
+      "topic": "aim"
+    },
+    {
+      "id": "coffee",
+      "question": "What gets his day started?",
+      "aliases": [
+        "What is the most important thing he starts his day with?",
+        "How does he like his coffee?",
+        "Does he like coffee?",
+        "What is his morning essential?"
+      ],
+      "answer": "Coffee. Strong, black coffee. Before the first line of code, there's the first cup. Priorities, right?",
+      "recordIds": [
+        "coffee"
+      ],
+      "topic": "interests"
     }
   ],
-  "checksum": "e3d1b65189f2e58a9d3841957e46471eef44df85de3958d5637049b00dbca314"
+  "checksum": "90a80b2047b4ae8e0908d3da15e7c7905daa327f7a753881d70a59b07a88f736"
 }

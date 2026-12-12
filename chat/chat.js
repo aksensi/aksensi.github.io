@@ -56,7 +56,7 @@ function append(role, text, answer) {
   article.className = "message " + role;
   const label = document.createElement("p");
   label.className = "message-label";
-  label.textContent = role === "user" ? "You" : "Akshay's portfolio assistant";
+  label.textContent = role === "user" ? "You" : "AIM";
   const body = document.createElement("div");
   body.className = "message-body";
   textWithBold(body, text);

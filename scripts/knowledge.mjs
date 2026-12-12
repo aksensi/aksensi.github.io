@@ -17,6 +17,7 @@ const text = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 const sources = {
+  aim: { title: "Meet AIM", url: "/index.html#aim-description" },
   profile: { title: "About Akshay", url: "/portfolio.html#about" },
   experience: {
     title: "Professional experience",
@@ -60,6 +61,22 @@ function add(id, category, title, summary, tags = [], sourceIds = [category]) {
     lastReviewed: "2026-12-11",
   });
 }
+add(
+  "aim",
+  "aim",
+  "AIM: Akshay's Intelligent Mirror",
+  "AIM stands for Akshay's Intelligent Mirror. AIM is Akshay Vijay Khanna's AI portfolio assistant, helping visitors explore his experience, technical skills, projects, education and interests. It is an assistant, not Akshay himself.",
+  ["AIM", "acronym", "assistant", "chat"],
+  ["aim"],
+);
+add(
+  "coffee",
+  "interests",
+  "Akshay's morning coffee",
+  "Akshay likes to start his day with strong black coffee.",
+  ["coffee", "morning", "day", "routine", "black coffee"],
+  ["interests"],
+);
 const about = html.split('id="about"')[1].split("</section>")[0];
 add(
   "profile",
@@ -389,6 +406,31 @@ answer(
   "Akshay is interested in applied AI engineering problems that combine model quality, reliable software and practical use. His experience is relevant to AI/ML software engineering, RAG, agent workflows and AI evaluation. He is especially interested in building reliable AI systems that solve practical problems and make work easier for the people using them.",
   ["profile", "experience-1"],
   "profile",
+);
+answer(
+  "aim",
+  "What is AIM?",
+  [
+    "What does AIM stand for?",
+    "Who is AIM?",
+    "What is Akshay's Intelligent Mirror?",
+  ],
+  "AIM stands for **Akshay's Intelligent Mirror**. It's your guide to Akshay's experience, projects, technical skills and life outside work. Think of it as a way to get to know his work before starting a conversation with him.",
+  ["aim"],
+  "aim",
+);
+answer(
+  "coffee",
+  "What gets his day started?",
+  [
+    "What is the most important thing he starts his day with?",
+    "How does he like his coffee?",
+    "Does he like coffee?",
+    "What is his morning essential?",
+  ],
+  "Coffee. Strong, black coffee. Before the first line of code, there's the first cup. Priorities, right?",
+  ["coffee"],
+  "interests",
 );
 const base = { version: "2026-12-11.1", sources, records, faq };
 const bundle = {

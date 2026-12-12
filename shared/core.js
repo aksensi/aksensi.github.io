@@ -136,7 +136,7 @@ export function localAnswer(message, bundle, topic = "") {
   if (state === "GREETING")
     return response(
       "answered",
-      "Hi! I'm Akshay's portfolio assistant. Ask about his experience, projects, skills, education or interests.",
+      "Hi! I'm AIM, Akshay's Intelligent Mirror. I can help you explore his experience, projects, skills and interests.",
       [],
       bundle,
       "curated",

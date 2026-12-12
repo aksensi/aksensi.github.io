@@ -1,6 +1,6 @@
 # Knowledge base
 
-Run npm run knowledge. scripts/knowledge.mjs reads only portfolio.html, outside.html and content.js, never a resume, repository history, LinkedIn, private documents or arbitrary URLs. It emits 49 approved public records, 21 FAQs, a source registry, version 2026-12-11.1 and SHA-256 checksum into knowledge/bundle.json. Public build copies that bundle into chat/knowledge.json; Worker imports the same bundle at build time.
+Run npm run knowledge. scripts/knowledge.mjs reads only portfolio.html, outside.html and content.js, never a resume, repository history, LinkedIn, private documents or arbitrary URLs. It emits 51 approved public records, 23 FAQs, a source registry, version 2026-12-11.1 and SHA-256 checksum into knowledge/bundle.json. Public build copies that bundle into chat/knowledge.json; Worker imports the same bundle at build time.
 
 Records have stable ID, category, title, summary, tags, sourceIds, visibility=public, approved=true and lastReviewed. Flags express use of the owner's previously approved public site content, not a new third-party verification. Dates/metrics are not independently inferred. First-person biography is rewritten in the third person for the assistant. Awards, grades, private contact details, visa data and source files are excluded. Public email is approved.
 

@@ -38,7 +38,7 @@
         >avk<span class="text-cursor" aria-hidden="true"></span
       ></a>
       <nav aria-label="Main navigation">
-        <a href="/" aria-current="page">Chat</a
+        <a href="/" aria-current="page">AIM Chat</a
         ><a href="/portfolio.html">Portfolio</a
         ><a href="/outside.html">Outside of work</a>
       </nav>
@@ -76,10 +76,13 @@
         </figure>
         <h1 id="chat-heading">Akshay Vijay Khanna</h1>
         <p class="chat-role">AI/ML Software Engineer</p>
+        <p class="aim-identity" id="aim-description">
+          <strong>AIM</strong> ? Akshay's Intelligent Mirror
+        </p>
         <h2 class="chat-prompt">What do you want to know about me?</h2>
       </section>
       <div class="chat-toolbar" id="chat-toolbar" hidden>
-        <p>Akshay's portfolio assistant</p>
+        <p>AIM</p>
         <button id="chat-reset" class="quiet-button" type="button">
           New conversation
         </button>
@@ -95,14 +98,13 @@
       ></section>
       <div class="composer-area">
         <form id="chat-form" class="chat-composer">
-          <label class="sr-only" for="question"
-            >Ask a question about Akshay</label
+          <label class="sr-only" for="question">Ask AIM about Akshay</label
           ><textarea
             id="question"
             name="question"
             rows="1"
             maxlength="1000"
-            placeholder="Ask about Akshay..."
+            placeholder="Ask AIM about Akshay..."
             aria-describedby="composer-hint"
             required
           ></textarea>
@@ -157,6 +159,12 @@
           >
             What technologies does he work with?
           </button>
+          <button type="button" data-question="What is AIM?">
+            What is AIM?
+          </button>
+          <button type="button" data-question="What gets his day started?">
+            What gets his day started?
+          </button>
         </div>
         <p
           id="chat-status"
@@ -191,7 +199,7 @@
       >
     </main>
     <footer class="footer section-shell">
-      <a class="wordmark" href="/" aria-label="Chat home"
+      <a class="wordmark" href="/" aria-label="AIM Chat home"
         >avk<span class="text-cursor" aria-hidden="true"></span
       ></a>
       <p>Akshay Vijay Khanna</p>
