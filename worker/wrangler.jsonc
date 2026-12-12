@@ -26,7 +26,7 @@
   },
   "vars": {
     "APP_ENV": "production",
-    "AI_ENABLED": "false",
+    "AI_ENABLED": "true",
     "GEMINI_MODEL": "gemini-3.5-flash-lite",
     "GEMINI_VERIFIED_DAILY_QUOTA": "500",
     "GEMINI_VERIFIED_RPM": "15",
