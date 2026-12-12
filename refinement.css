@@ -188,3 +188,5 @@ body,body *{font-family:var(--body)!important}
 @media(max-width:430px){.header.site-header{display:grid;grid-template-columns:1fr auto;height:auto;min-height:110px;padding:12px 20px 4px;gap:0 12px}.header.site-header .header-actions{grid-column:2;grid-row:1}.header.site-header nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:12px}.section-sidebar{top:110px}html{scroll-padding-top:180px}}
 
 .footer .footer-updated { display: block; margin-top: 4px; font-size: 0.68rem; line-height: 1.5; color: var(--muted); }
+
+.footer > p { text-align: center; margin-block: 0; }

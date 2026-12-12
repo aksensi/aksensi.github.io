@@ -411,7 +411,7 @@
   }
   .chat-page .footer p {
     font-size: 0.65rem;
-    text-align: right;
+    text-align: center;
   }
   .chat-page .footer > div {
     justify-content: flex-end;
