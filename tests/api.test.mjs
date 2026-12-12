@@ -321,7 +321,7 @@ test("API kill switch prevents generation", async () => {
   );
   assert.equal(t.calls, 0);
 });
-test("Turnstile hostname action and replay validated", async () => {
+test("Automatic Turnstile session needs no age checkbox; hostname action and replay validated", async () => {
   const t = setup();
   const verification = {
     success: true,
@@ -330,7 +330,7 @@ test("Turnstile hostname action and replay validated", async () => {
     challenge_ts: new Date().toISOString(),
   };
   const send = async () => Response.json(verification);
-  const body = { turnstileToken: "test-token", adultConfirmed: true };
+  const body = { turnstileToken: "test-token" };
   const first = await request(t, "/api/session", body, {}, { fetch: send });
   assert.equal(first.status, 200);
   assert(first.headers.get("set-cookie").includes("HttpOnly"));
@@ -358,7 +358,7 @@ test("Turnstile unavailable never bypassed", async () => {
   const r = await request(
     t,
     "/api/session",
-    { turnstileToken: "test-token", adultConfirmed: true },
+    { turnstileToken: "test-token" },
     {},
     {
       fetch: async () => {

@@ -5,7 +5,7 @@ The application is prepared locally. These account-owned steps are needed before
 - [ ] Cloudflare: sign in, verify email/account eligibility and confirm the Free plan.
 - [ ] Google AI Studio: create a dedicated unpaid portfolio project and restricted API key. Keep billing disabled.
 - [ ] In AI Studio, record the exact free-tier model ID, daily request limit, RPM and TPM. Check model JSON support and regional availability. Share only these non-secret settings when needed.
-- [ ] Review Gemini's current audience/data-use/region terms. The initial live feature is adult-confirmed and US-only; quick answers remain global.
+- [ ] Review Gemini's current audience/data-use/region terms. The initial live feature is intended for an adult professional audience and US-only; quick answers remain global.
 - [ ] Turnstile: create a Managed widget for the actual Pages hostname. Save its public site key and server secret separately.
 - [ ] Cloudflare Pages: connect only this GitHub repository and choose feature/conversational-portfolio as the V2 production branch. Reserve akshayvijaykhanna.pages.dev if available; otherwise pick a name.
 - [ ] Authenticate Wrangler using your browser or an appropriately scoped deployment credential; do not send credentials through chat.

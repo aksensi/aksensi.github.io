@@ -19,7 +19,7 @@ One repository, independent deployment units. The root static site/chat/shared d
 A monorepo prevents source-ID, knowledge and API-contract drift for a single-maintainer project. Separate repositories remain possible if teams or release ownership diverge. No React migration, agent framework, runtime SDK, embeddings or vector service is needed. Dev tools are exact-version pinned in package-lock.json.
 
 ## Lifecycle and trust
-Browser FAQ requests never need the API. Unrecognized portfolio questions use a clearly labeled deterministic reference while inference is off. With live AI enabled, the user verifies adulthood and Turnstile; /api/session validates the hostname/action/time and atomically claims the token hash before setting a 30-minute Secure/HttpOnly/SameSite=Strict cookie. The frontend never receives the cookie value.
+Browser FAQ requests never need the API. Unrecognized portfolio questions use a clearly labeled deterministic reference while inference is off. With live AI enabled, Turnstile runs automatically, showing a challenge only if needed; /api/session validates the hostname/action/time and atomically claims the token hash before setting a 30-minute Secure/HttpOnly/SameSite=Strict cookie. The frontend never receives the cookie value.
 
 The Pages Function overwrites geographic/IP headers using platform values. The Worker has workers_dev=false and preview_urls=false and is exposed only through its service binding. POSTs require an exact allowed Origin in addition to session authentication; CORS is not treated as authorization. Unknown or restricted countries fail closed. There is no wildcard production origin.
 

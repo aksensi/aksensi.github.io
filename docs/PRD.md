@@ -6,6 +6,6 @@ Chat is the first-class default page in V2. Portfolio and Outside of work remain
 
 The assistant must identify itself as an assistant, use third-person facts from public approved knowledge, avoid awards/grades/private resume content, and never operate as a general model proxy. Curated questions cost zero inference requests. An uncached eligible question consumes at most one provider request. No streaming, uploads, accounts, voice, web fetching or tool execution.
 
-Live inference requires valid request schema, allowed origin, successful Turnstile verification, short-lived signed session, eligible region/adult confirmation, local scope gate, sufficient retrieved records and an atomic quota reservation. Failure at any required dependency must prevent inference. No automatic retry, paid provider or enabled billing.
+Live inference requires valid request schema, allowed origin, successful Turnstile verification, short-lived signed session, eligible region, local scope gate, sufficient retrieved records and an atomic quota reservation. Failure at any required dependency must prevent inference. No automatic retry, paid provider or enabled billing.
 
 Release criteria: local/static functionality and security tests pass; operator configures and verifies free-tier account/model quotas and secrets; Pages and private Worker deploy; controlled live smoke test confirms grounding, sources, rates and failure paths. M6 cannot be called complete before those account-dependent checks. M7 traffic tuning and M8 custom-domain migration are future work.

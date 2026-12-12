@@ -184,11 +184,7 @@ async function request(path, body) {
 }
 async function challenge() {
   $("#verification").hidden = false;
-  setStatus("Complete verification for live AI, or choose a quick question.");
-  if (!$("#adult-confirmed").checked) {
-    $("#adult-confirmed").focus();
-    return;
-  }
+  setStatus("Preparing your answer...");
   if (widget !== null) {
     window.turnstile?.reset(widget);
     return;
@@ -219,15 +215,15 @@ async function challenge() {
     action: "portfolio-chat",
     theme: "auto",
     size: "flexible",
+    appearance: "interaction-only",
     callback: async (token) => {
       try {
         await request("session", {
           turnstileToken: token,
-          adultConfirmed: $("#adult-confirmed").checked,
         });
         verified = true;
         $("#verification").hidden = true;
-        setStatus("Verified. Preparing your answer.");
+        setStatus("Preparing your answer...");
         form.requestSubmit();
       } catch (e) {
         fail(e.message, Boolean(quotaFallback(e.code)));
@@ -344,9 +340,6 @@ $("#suggestions").addEventListener("click", (e) => {
   const button = e.target.closest("[data-question]");
   if (button) ask(button.dataset.question);
 });
-$("#adult-confirmed").addEventListener("change", () => {
-  if ($("#adult-confirmed").checked) challenge();
-});
 $("#chat-reset").addEventListener("click", async () => {
   if (busy) {
     setStatus(
@@ -395,7 +388,7 @@ try {
   } else config.liveAI = false;
   setStatus(
     config.liveAI
-      ? "Quick answers are ready. Live AI is available after verification."
+      ? "Quick answers and live AI are ready."
       : "Quick questions are ready.",
   );
 } catch {

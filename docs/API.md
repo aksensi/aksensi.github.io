@@ -4,7 +4,7 @@ Same-origin /api/* is proxied by Pages Functions to a private service-bound Work
 
 - GET /api/health: {status:"ok"}; no provider, configuration or counters exposed.
 - GET /api/status: {liveAI:boolean}; coarse availability only. Requires no provider call. Region eligibility is checked for live POSTs.
-- POST /api/session: {turnstileToken:string, adultConfirmed:true}. Verifies the token, hostname, action portfolio-chat, timestamp and replay claim; returns {status:"verified",expiresIn:1800} and an HttpOnly cookie.
+- POST /api/session: {turnstileToken:string}. Verifies the token, hostname, action portfolio-chat, timestamp and replay claim; returns {status:"verified",expiresIn:1800} and an HttpOnly cookie.
 - POST /api/chat: {message:string,requestId:UUID}. Requires verified cookie and Origin. Returns status, requestId, answer, sources [{id,title,url}], suggestedQuestions, responseType and a public topic ID. Generated status is answered/out_of_scope/insufficient_information/clarification_required/restricted. responseType is curated/generated/fallback; cached is reserved for a future reviewed implementation.
 - POST /api/reset: {}. Authenticated; clears server topic only. Does not reset counters. Added so browser reset cannot leave stale server context.
 

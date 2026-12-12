@@ -182,7 +182,6 @@ export async function handle(
     if (!cheap.ok) throw new AppError("RATE_LIMITED", 429);
     if (url.pathname === "/api/session") {
       if (
-        body.adultConfirmed !== true ||
         typeof body.turnstileToken !== "string" ||
         !body.turnstileToken ||
         body.turnstileToken.length > 2048
