@@ -66,13 +66,14 @@ export class GeminiProvider implements AIProvider {
         responseJsonSchema: schema,
       },
     };
-    const upstream = await this.send(
+    const send = this.send;
+    const upstream = await send(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.env.GEMINI_MODEL)}:generateContent`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": this.env.GEMINI_API_KEY,
+          "x-goog-api-key": this.env.GEMINI_API_KEY.trim(),
         },
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(Number(this.env.MODEL_TIMEOUT_MS || 15000)),

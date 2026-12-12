@@ -57,3 +57,30 @@ test("Gemini error never auto retries", async () => {
   );
   assert.equal(calls, 1);
 });
+
+test("Gemini transport is called without a provider-instance receiver and trims pasted key whitespace", async () => {
+  let called = false;
+  const provider = new GeminiProvider(
+    { GEMINI_API_KEY: "  test-key  ", GEMINI_MODEL: "configured-model" },
+    async function (url, init) {
+      assert.equal(this, undefined);
+      assert.equal(init.headers["x-goog-api-key"], "test-key");
+      called = true;
+      return Response.json({
+        candidates: [
+          {
+            finishReason: "STOP",
+            content: { parts: [{ text: '{"status":"answered"}' }] },
+          },
+        ],
+      });
+    },
+  );
+  await provider.generate({
+    message: "Question",
+    topic: "",
+    records: [],
+    sourceIds: [],
+  });
+  assert(called);
+});

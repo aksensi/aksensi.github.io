@@ -21,8 +21,6 @@ async function init() {
   if (!items.length) return;
   const byId = new Map(items.map((item) => [item.id, item]));
   const rowsHost = section.querySelector(".recommendation-rows");
-  const pause = section.querySelector(".recommendation-pause");
-  const browse = section.querySelector(".recommendation-browse");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(max-width: 760px), (pointer: coarse)");
   let manual = false,
@@ -124,18 +122,6 @@ async function init() {
     return article;
   }
   function update() {
-    pause.hidden =
-      manual ||
-      touch.matches ||
-      reduced.matches ||
-      items.length < config.minimumForMotion;
-    pause.textContent = permanentlyPaused
-      ? "Play recommendations"
-      : "Pause recommendations";
-    pause.setAttribute("aria-pressed", String(permanentlyPaused));
-    browse.textContent = manual
-      ? "Return to carousel"
-      : "View all recommendations";
     for (const row of rows) {
       row.state.manual =
         manual || touch.matches || reduced.matches || !row.moving;
@@ -288,20 +274,14 @@ async function init() {
     });
     requestAnimationFrame(measure);
   }
-  pause.addEventListener("click", () => {
-    permanentlyPaused = !permanentlyPaused;
-    update();
-  });
-  browse.addEventListener("click", () => {
-    manual = !manual;
-    renderRows();
-  });
   rowsHost.addEventListener("click", (event) => {
     const button = event.target.closest("[data-read]");
     if (!button) return;
     const item = byId.get(button.dataset.read);
     if (!item) return;
-    trigger = button.closest(".recommendation-copy") ? browse : button;
+    trigger = button.closest(".recommendation-copy")
+      ? rows.find((row) => row.viewport.contains(button))?.viewport
+      : button;
     activeRow = rows.find((row) => row.viewport.contains(button));
     const content = dialog.querySelector(".recommendation-dialog-content");
     content.replaceChildren();

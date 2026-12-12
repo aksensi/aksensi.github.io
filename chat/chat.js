@@ -262,7 +262,9 @@ form.addEventListener("submit", async (event) => {
     quotaNotice && Date.now() < quotaNotice.until
       ? quotaFallback(quotaNotice.code)
       : null;
-  const local = localAnswer(question, bundle, topic) || activeLimit;
+  const local =
+    localAnswer(question, bundle, topic, { semantic: config.liveAI }) ||
+    activeLimit;
   if (!local && config.liveAI && config.turnstileSiteKey && !verified) {
     await challenge();
     return;

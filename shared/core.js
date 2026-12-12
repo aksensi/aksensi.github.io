@@ -138,8 +138,31 @@ export function response(
     topic,
   };
 }
-export function localAnswer(message, bundle, topic = "") {
+export function localAnswer(
+  message,
+  bundle,
+  topic = "",
+  { semantic = false } = {},
+) {
   const state = classify(message, bundle, topic);
+  // Live conversation uses Gemini for intent and phrasing. Deterministic screening
+  // remains in front of the model; an unknown phrasing is not a missing fact.
+  if (
+    semantic &&
+    state !== "SUSPICIOUS" &&
+    state !== "OUT_OF_SCOPE" &&
+    state !== "MIXED_SCOPE" &&
+    !privateInfo.test(canonical(message))
+  ) {
+    if (clearlyUnrelated(message))
+      return response(
+        "out_of_scope",
+        "I'm here to help you get to know Akshay and his work. You can ask about his experience, projects, technical skills or interests.",
+        [],
+        bundle,
+      );
+    return null;
+  }
   if (state === "GREETING")
     return response(
       "answered",
@@ -213,6 +236,49 @@ export function localAnswer(message, bundle, topic = "") {
     }
   }
   return null;
+}
+export function clearlyUnrelated(message) {
+  return (
+    /\b(?:weather|forecast|world cup|sports scores?|pasta recipe|recipes?|stock (?:price|picks?)|which stock|medication|diagnose|headache)\b/i.test(
+      message,
+    ) &&
+    !/\b(?:akshay|his work|his project|his experience|his research)\b/i.test(
+      message,
+    )
+  );
+}
+export function conversationalContext(message, bundle, topic = "") {
+  const identity = bundle.records.find((record) => record.id === "aim");
+  const profile = bundle.records.find((record) => record.id === "profile");
+  // Only explicit follow-ups inherit a retrieval boost. The authenticated topic
+  // still reaches the system prompt as context, never as proof of relevance.
+  const matches = retrieve(
+    message,
+    bundle,
+    follow.test(canonical(message)) ? topic : "",
+  );
+  const candidates = [
+    identity,
+    ...matches,
+    ...(!matches.length ? [profile] : []),
+  ].filter(Boolean);
+  const selected = [],
+    seen = new Set();
+  let size = 0;
+  for (const record of candidates) {
+    if (
+      !record.approved ||
+      record.visibility !== "public" ||
+      seen.has(record.id) ||
+      size + record.summary.length > 7000 ||
+      selected.length >= 6
+    )
+      continue;
+    selected.push(record);
+    seen.add(record.id);
+    size += record.summary.length;
+  }
+  return selected;
 }
 export function topicQuestions(topic) {
   return topic.includes("knowledge")

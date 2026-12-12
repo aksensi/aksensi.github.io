@@ -1,6 +1,7 @@
 import bundle from "../../knowledge/bundle.json" with { type: "json" };
 import {
   localAnswer,
+  conversationalContext,
   classify,
   retrieve,
   recordSources,
@@ -113,7 +114,7 @@ export async function handle(
         requestId: rid,
         applicationVersion: "2.0.0",
         knowledgeVersion: bundle.version,
-        promptVersion: "portfolio-2",
+        promptVersion: "portfolio-3",
         route: url.pathname,
         responseType,
         scopeClassification: scope,
@@ -255,7 +256,7 @@ export async function handle(
     rid = body.requestId;
     const topic = (await coordinator.getTopic(session.id, Date.now())) || "";
     scope = classify(body.message, bundle, topic);
-    const local = localAnswer(body.message, bundle, topic);
+    const local = localAnswer(body.message, bundle, topic, { semantic: true });
     if (local) {
       responseType = local.responseType;
       result = local.status;
@@ -263,7 +264,7 @@ export async function handle(
         await coordinator.setTopic(session.id, local.topic, session.exp);
       return finish(json({ ...local, requestId: rid }));
     }
-    const records = retrieve(body.message, bundle, topic);
+    const records = conversationalContext(body.message, bundle, topic);
     if (!records.length) {
       result = "insufficient_information";
       return finish(
@@ -298,6 +299,7 @@ export async function handle(
         reservation.code,
         reservation.code === "DUPLICATE_REQUEST" ? 409 : 429,
       );
+    let providerStage = "generation";
     try {
       invoked = true;
       const provider = deps.provider || new GeminiProvider(env);
@@ -309,10 +311,19 @@ export async function handle(
       });
       reportedInputTokens = generated.inputTokens;
       reportedOutputTokens = generated.outputTokens;
+      providerStage = "validation";
       const valid = validateOutput(generated.value, records, bundle);
       responseType = "generated";
       result = valid.status;
-      await coordinator.setTopic(session.id, records[0].id, session.exp);
+      providerStage = "topic_update";
+      const citedRecord = records.find(
+        (record) =>
+          record.id !== "aim" &&
+          record.sourceIds.some((id: string) => valid.sourceIds.includes(id)),
+      );
+      const nextTopic = citedRecord?.id || topic;
+      if (nextTopic)
+        await coordinator.setTopic(session.id, nextTopic, session.exp);
       return finish(
         json({
           status: valid.status,
@@ -321,7 +332,7 @@ export async function handle(
           suggestedQuestions: valid.suggestedQuestions,
           responseType,
           requestId: rid,
-          topic: records[0].id,
+          topic: nextTopic,
         }),
       );
     } catch (e) {
@@ -330,7 +341,12 @@ export async function handle(
       const safeFailure =
         /^(OUTPUT_[A-Z_]+|PROVIDER_LIMIT|PROVIDER_UNAVAILABLE)$/.test(code)
           ? code
-          : "UNEXPECTED_PROVIDER_FAILURE";
+          : "UNEXPECTED_" +
+            providerStage.toUpperCase() +
+            "_" +
+            (["TypeError", "SyntaxError", "RangeError", "Error"].includes(name)
+              ? name
+              : "Error");
       console.log(
         JSON.stringify({
           event: "provider_failure",

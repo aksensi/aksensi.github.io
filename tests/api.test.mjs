@@ -129,15 +129,46 @@ test("API known blocked requests never call provider", async () => {
     assert.equal(t.calls, 0);
   }
 });
-test("API curated FAQ uses zero calls", async () => {
-  const t = setup(),
-    r = await request(t, "/api/chat", {
-      message: "What does Akshay currently do?",
-      requestId: crypto.randomUUID(),
-    });
-  assert.equal((await r.json()).responseType, "curated");
-  assert.equal(t.calls, 0);
+test("API conversational identity uses Gemini with approved AIM context", async () => {
+  for (const message of [
+    "what are you brother?",
+    "yo who am I talking to?",
+    "hi who are you?",
+    "What does Akshay currently do?",
+  ]) {
+    const t = setup();
+    let calls = 0;
+    const provider = {
+      generate: async (input) => {
+        calls++;
+        assert(input.records.some((record) => record.id === "aim"));
+        return {
+          value: {
+            status: "answered",
+            answer:
+              "I'm AIM, Akshay's Intelligent Mirror, his AI portfolio assistant.",
+            sourceIds: ["aim"],
+            suggestedQuestions: [],
+          },
+          inputTokens: 100,
+          outputTokens: 30,
+        };
+      },
+    };
+    const r = await request(
+      t,
+      "/api/chat",
+      { message, requestId: crypto.randomUUID() },
+      {},
+      { provider },
+    );
+    const body = await r.json();
+    assert.equal(body.responseType, "generated");
+    assert.match(body.answer, /I'm AIM/);
+    assert.equal(calls, 1);
+  }
 });
+
 test("API grounded request calls provider once", async () => {
   const t = setup(),
     r = await request(t, "/api/chat", {
@@ -387,8 +418,8 @@ test("verified followup uses stored topic only", async () => {
     },
     { sid },
   );
-  assert.equal((await r.json()).responseType, "curated");
-  assert.equal(t.calls, 1);
+  assert.equal((await r.json()).responseType, "generated");
+  assert.equal(t.calls, 2);
 });
 
 test("Status restores a valid session without exposing its cookie or bypassing expiration", async () => {
