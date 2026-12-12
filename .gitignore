@@ -140,3 +140,6 @@
 
 !/worker/src/notifications.ts
 !/tests/notifications.test.mjs
+
+!/functions/_middleware.ts
+!/tests/domain-redirect.test.mjs
