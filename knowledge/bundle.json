@@ -3,7 +3,7 @@
   "sources": {
     "aim": {
       "title": "Meet AIM",
-      "url": "/index.html#aim-description"
+      "url": "/index.html#chat-heading"
     },
     "profile": {
       "title": "About Akshay",
@@ -1414,5 +1414,5 @@
       "topic": "interests"
     }
   ],
-  "checksum": "90a80b2047b4ae8e0908d3da15e7c7905daa327f7a753881d70a59b07a88f736"
+  "checksum": "80c8b5355ba7d749095ec8e99ae95e464fba22539cbb3d3bc0662faaa0497805"
 }

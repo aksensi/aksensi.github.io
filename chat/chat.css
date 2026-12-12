@@ -580,20 +580,8 @@
   display: block;
 }
 
-.aim-identity {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-.aim-identity strong {
-  color: var(--accent);
-}
 @media (max-width: 760px) {
   .chat-suggestions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .aim-identity {
-    margin-top: 7px;
-    font-size: 0.66rem;
   }
 }

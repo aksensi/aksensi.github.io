@@ -17,7 +17,7 @@ const text = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 const sources = {
-  aim: { title: "Meet AIM", url: "/index.html#aim-description" },
+  aim: { title: "Meet AIM", url: "/index.html#chat-heading" },
   profile: { title: "About Akshay", url: "/portfolio.html#about" },
   experience: {
     title: "Professional experience",
