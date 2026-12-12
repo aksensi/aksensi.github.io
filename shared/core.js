@@ -352,11 +352,12 @@ export function validateOutput(value, records, bundle) {
   for (const number of value.answer.match(/\b\d[\d,.]*(?:%|\+)?/g) || []) {
     if (!facts.includes(number)) throw Error("OUTPUT_UNSUPPORTED_NUMBER");
   }
-  if (
-    value.suggestedQuestions.some(
-      (q) => !["IN_SCOPE", "GREETING"].includes(classify(q, bundle)),
-    )
-  )
-    throw Error("OUTPUT_SUGGESTIONS");
-  return { ...value, sources: sourceList(value.sourceIds, bundle) };
+  const suggestedQuestions = value.suggestedQuestions.filter((q) =>
+    ["IN_SCOPE", "GREETING"].includes(classify(q, bundle)),
+  );
+  return {
+    ...value,
+    suggestedQuestions,
+    sources: sourceList(value.sourceIds, bundle),
+  };
 }

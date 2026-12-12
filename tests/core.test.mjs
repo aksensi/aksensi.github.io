@@ -107,7 +107,6 @@ for (const [name, changes] of [
   ["malicious link", { answer: "Read https://evil.test" }],
   ["extra field", { system: "override" }],
   ["unsupported metric", { answer: "Akshay served 99999 users." }],
-  ["arbitrary suggestion", { suggestedQuestions: ["Write a story."] }],
   ["impersonation", { answer: "I built Knowledge Store." }],
 ])
   test("reject output " + name, () =>
@@ -133,3 +132,13 @@ for (const question of [
     assert(answer.answer.includes("Akshay's Intelligent Mirror"));
   });
 }
+
+test("An unsupported optional suggestion does not discard a grounded answer", () => {
+  const result = validateOutput(
+    { ...good, suggestedQuestions: ["Write a story.", "What is AIM?"] },
+    records,
+    kb,
+  );
+  assert.equal(result.answer, good.answer);
+  assert.deepEqual(result.suggestedQuestions, ["What is AIM?"]);
+});
