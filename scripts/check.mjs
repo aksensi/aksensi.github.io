@@ -13,6 +13,7 @@ for (const page of [
   "portfolio.html",
   "outside.html",
   "privacy.html",
+  "recommend.html",
   "404.html",
 ]) {
   const html = await load(page),

@@ -22,6 +22,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
       "/api/session",
       "/api/chat",
       "/api/reset",
+      "/api/recommendations",
     ].includes(path)
   )
     return new Response("Not found", { status: 404 });

@@ -52,3 +52,24 @@ Reference reviewed: https://www.ryanshumway.com/ on December 11, 2026. Its curre
 125 Node tests passed; JavaScript syntax checks, backend TypeScript checks and Cloudflare Pages Functions compilation passed. Native Chrome review captured the desktop dark/light cards and dialog, plus 375 px and 320 px responsive views. Checked persistent Pause/Play, View all/return, left/right keyboard browsing in the mobile row, full multi-paragraph dialog display and Escape dismissal. Desktop motion was observed progressing into the repeated sequence without a blank seam.
 
 The browser captures are displayed in the work session. No exportable image files were created. Physical touchscreen gestures and an actual reduced-motion browser preference were not verified; the CSS/media logic and independent pause-state tests cover the implemented fallback. Native dialog focus behavior is used; a formal screen-reader audit remains outstanding.
+
+
+## Recommendation submissions
+
+`/recommend.html` is a separate page after Outside of work. Name, role and 20 to 3,000 characters of recommendation are required. A LinkedIn personal profile URL is optional. Visitors grant publication permission in the form; submissions remain pending until manually reviewed. There are no AI calls or chat-session dependencies.
+
+The private Worker accepts POST `/api/recommendations` through the existing Pages service binding. It checks origin, request size and schema, required fields, safe LinkedIn URLs, a honeypot and a single-use Turnstile token with the exact hostname and `portfolio-recommendation` action. Its atomic database insert also prevents duplicate challenge use, caps submissions at 3 per daily keyed IP and 30 total per UTC day, and caps the pending inbox at 1,000 rows. Errors never erase entered text. No public list/read/update endpoint exists. No new secrets, third-party form service, collaborator or paid plan is required.
+
+The inbox is the private D1 database **akshay-recommendations**, bound only to the backend as `RECOMMENDATIONS_DB`. Schema is in `worker/recommendations.sql`. Unpublished rows older than 180 days are removed on subsequent submissions; run the equivalent cleanup from the authenticated Console if there has been no traffic. Application logs do not contain form contents or raw IP addresses. Publication and form consent do not verify the submitter's identity; validate authenticity before approval.
+
+### Review and publish a genuine recommendation
+
+1. Open Cloudflare > Storage and databases > D1 SQLite Database > akshay-recommendations > Explore Data. Only your account can access this inbox.
+2. Read pending rows in the `recommendations` table and verify the person and content. Do not publish unverified, fictional or confidential statements.
+3. Add the approved text to `testimonials/data.json`: use a stable unique `id`; map `name` directly, `role` to `designation`, `recommendation` directly and optional `linkedin` to `linkedinUrl`; set `approved: true`, `mock: false`. Keep the author's wording. Do not copy `ip_hash` or `token_hash` into public files.
+4. Run the normal tests and deploy the V2 branch. The section is absent with zero approved entries, static with one or two, one animated row with three to five, and two opposing rows with six or more on desktop. Touch and reduced-motion users get manual browsing. Updating a D1 row alone does not publish it.
+5. Mark the private inbox row approved after publication, or rejected if unsuitable. Approved public entries remain until removed; remove a public entry from `testimonials/data.json` and redeploy to take it down.
+
+Dashboard inbox: https://dash.cloudflare.com/180219357d8f85864dc4dae0964c7226/workers/d1/databases/1b6d839b-95a7-42ac-a351-9b5b05cd2d57/studio
+
+Local static preview deliberately does not submit to production or pretend a submission succeeded. Submission endpoint tests use an isolated in-memory SQLite database and simulated Turnstile responses; no fake recommendations are sent to the production inbox.

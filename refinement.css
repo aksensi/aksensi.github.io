@@ -190,3 +190,8 @@ body,body *{font-family:var(--body)!important}
 .footer .footer-updated { display: block; margin-top: 4px; font-size: 0.68rem; line-height: 1.5; color: var(--muted); }
 
 .footer > p { text-align: center; margin-block: 0; }
+
+/* Four destinations remain visible on narrow screens. */
+@media(max-width:760px){.site-header{flex-wrap:wrap;gap:12px}.site-header nav{order:3;width:100%;max-width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;overflow:visible}.site-header nav a{white-space:normal;text-align:center;font-size:.7rem}.site-header .header-actions{margin-left:auto}}
+
+@media(max-width:760px){.header.site-header nav{gap:0 14px;align-content:start}.header.site-header nav a{white-space:normal;justify-content:center}.header.site-header{height:auto;min-height:112px;padding-block:12px}}

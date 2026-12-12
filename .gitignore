@@ -128,3 +128,12 @@
 !/docs/TESTIMONIALS.md
 
 !/tests/chat-verification.test.mjs
+
+!/recommend.html
+!/recommend/
+!/recommend/recommend.js
+!/recommend/recommend.css
+!/worker/src/recommendations.ts
+!/worker/recommendations.sql
+!/tests/recommendations.test.mjs
+!/tests/semantic-routing.test.mjs

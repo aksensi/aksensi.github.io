@@ -40,5 +40,12 @@
     "ALLOWED_ORIGINS": "https://akshayvijaykhanna.pages.dev",
     "TURNSTILE_HOSTNAMES": "akshayvijaykhanna.pages.dev",
     "AI_ALLOWED_COUNTRIES": "US"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "RECOMMENDATIONS_DB",
+      "database_name": "akshay-recommendations",
+      "database_id": "1b6d839b-95a7-42ac-a351-9b5b05cd2d57"
+    }
+  ]
 }

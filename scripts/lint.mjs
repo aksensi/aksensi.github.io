@@ -5,6 +5,7 @@ for (const dir of [
   "chat",
   "shared",
   "testimonials",
+  "recommend",
   "scripts",
   "tests",
   "tests-runtime",

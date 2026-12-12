@@ -13,6 +13,7 @@ for (const name of [
   "index.html",
   "portfolio.html",
   "privacy.html",
+  "recommend.html",
   "styles.css",
   "editorial.css",
   "refinement.css",
@@ -26,6 +27,7 @@ for (const name of [
   "assets",
   "chat",
   "shared",
+  "recommend",
   "_headers",
   "_redirects",
   "robots.txt",
@@ -81,6 +83,7 @@ for (const page of [
   "portfolio.html",
   "outside.html",
   "privacy.html",
+  "recommend.html",
 ]) {
   const path = page === "index.html" ? "/" : "/" + page;
   let html = await readFile(new URL(page, out), "utf8");
@@ -105,6 +108,6 @@ for (const page of [
 }
 await writeFile(
   new URL("sitemap.xml", out),
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/portfolio.html", "/outside.html", "/privacy.html"].map((path) => `<url><loc>${origin}${path}</loc></url>`).join("")}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/portfolio.html", "/outside.html", "/privacy.html", "/recommend.html"].map((path) => `<url><loc>${origin}${path}</loc></url>`).join("")}</urlset>`,
 );
 console.log("Static V2 build: " + fileURLToPath(out));

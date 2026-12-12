@@ -1,3 +1,4 @@
+import { handleRecommendation } from "./recommendations.ts";
 import bundle from "../../knowledge/bundle.json" with { type: "json" };
 import {
   localAnswer,
@@ -161,6 +162,8 @@ export async function handle(
           Vary: "Origin",
         },
       });
+    if (url.pathname === "/api/recommendations")
+      return handleRecommendation(request, env, deps.fetch || fetch);
     if (request.method !== "POST")
       return finish(error("INVALID_REQUEST", 405, rid));
     if (!["/api/session", "/api/chat", "/api/reset"].includes(url.pathname))
