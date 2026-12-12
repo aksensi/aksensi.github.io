@@ -195,3 +195,5 @@ body,body *{font-family:var(--body)!important}
 @media(max-width:760px){.site-header{flex-wrap:wrap;gap:12px}.site-header nav{order:3;width:100%;max-width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;overflow:visible}.site-header nav a{white-space:normal;text-align:center;font-size:.7rem}.site-header .header-actions{margin-left:auto}}
 
 @media(max-width:760px){.header.site-header nav{gap:0 14px;align-content:start}.header.site-header nav a{white-space:normal;justify-content:center}.header.site-header{height:auto;min-height:112px;padding-block:12px}}
+
+.footer .footer-socials{display:flex;align-items:center;justify-content:center;gap:8px}.footer .footer-socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--muted);transition:color .2s,background .2s}.footer .footer-socials a:hover{background:var(--panel);color:var(--accent)}.footer .footer-socials svg{display:block;width:22px;height:22px;fill:currentColor;flex:none}
