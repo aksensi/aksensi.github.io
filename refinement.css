@@ -186,3 +186,5 @@ body,body *{font-family:var(--body)!important}
 /* V2 three-page navigation. */
 @media(max-width:760px){.header.site-header{gap:12px;padding-inline:20px}.header.site-header nav{gap:14px}.header.site-header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.75rem;white-space:nowrap}.site-header .wordmark{font-size:1.85rem}.site-header .nav-contact{display:none}.has-section-sidebar{--header-offset:80px}}
 @media(max-width:430px){.header.site-header{display:grid;grid-template-columns:1fr auto;height:auto;min-height:110px;padding:12px 20px 4px;gap:0 12px}.header.site-header .header-actions{grid-column:2;grid-row:1}.header.site-header nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:12px}.section-sidebar{top:110px}html{scroll-padding-top:180px}}
+
+.footer .footer-updated { display: block; margin-top: 4px; font-size: 0.68rem; line-height: 1.5; color: var(--muted); }
