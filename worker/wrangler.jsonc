@@ -5,14 +5,40 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  "durable_objects": {"bindings": [{"name":"QUOTA","class_name":"QuotaCoordinator"}]},
-  "migrations": [{"tag":"v1","new_sqlite_classes":["QuotaCoordinator"]}],
-  "observability": {"enabled":false},
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "QUOTA",
+        "class_name": "QuotaCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "QuotaCoordinator"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
   "vars": {
-    "APP_ENV":"production", "AI_ENABLED":"false", "GEMINI_MODEL":"",
-    "GEMINI_VERIFIED_DAILY_QUOTA":"0", "GEMINI_VERIFIED_RPM":"0", "GEMINI_VERIFIED_TPM":"0",
-    "GLOBAL_DAILY_REQUEST_BUDGET":"0", "GLOBAL_REQUESTS_PER_MINUTE":"0", "GLOBAL_TOKENS_PER_MINUTE":"0", "GLOBAL_DAILY_TOKEN_BUDGET":"0",
-    "MAX_OUTPUT_TOKENS":"400", "MODEL_TIMEOUT_MS":"15000",
-    "ALLOWED_ORIGINS":"https://akshayvijaykhanna.pages.dev", "TURNSTILE_HOSTNAMES":"akshayvijaykhanna.pages.dev", "AI_ALLOWED_COUNTRIES":"US"
+    "APP_ENV": "production",
+    "AI_ENABLED": "false",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "GEMINI_VERIFIED_DAILY_QUOTA": "500",
+    "GEMINI_VERIFIED_RPM": "15",
+    "GEMINI_VERIFIED_TPM": "250000",
+    "GLOBAL_DAILY_REQUEST_BUDGET": "400",
+    "GLOBAL_REQUESTS_PER_MINUTE": "12",
+    "GLOBAL_TOKENS_PER_MINUTE": "200000",
+    "GLOBAL_DAILY_TOKEN_BUDGET": "2000000",
+    "MAX_OUTPUT_TOKENS": "400",
+    "MODEL_TIMEOUT_MS": "15000",
+    "ALLOWED_ORIGINS": "https://akshayvijaykhanna.pages.dev",
+    "TURNSTILE_HOSTNAMES": "akshayvijaykhanna.pages.dev",
+    "AI_ALLOWED_COUNTRIES": "US"
   }
 }
