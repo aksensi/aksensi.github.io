@@ -221,7 +221,7 @@ answer(
     "Tell me about his agent workflows",
     "What is his experience with multi-agent systems?",
   ],
-  "Akshay designed 25+ governed, reusable AI skills using MCP, hybrid RAG, REST APIs and human oversight for enterprise SDLC workflows. The approved portfolio establishes agent workflows; it does not establish every possible multi-agent orchestration pattern.",
+  "Akshay designed 25+ governed, reusable AI skills using MCP, hybrid RAG, REST APIs and human oversight for enterprise SDLC workflows. His work connects retrieval, tools and human oversight to practical enterprise tasks.",
   ["case-agents"],
   "case-agents",
 );
@@ -254,7 +254,7 @@ answer(
     "What technologies does he work with?",
     "What skills does Akshay have?",
   ],
-  "His portfolio spans Python, SQL, Java and JavaScript; RAG, agent workflows and LLM evaluation; PostgreSQL, pgvector and Redis; and GCP, Docker, Kubernetes and observability. The Skills section separates the full list into engineering, AI, cloud, data and vision groups.",
+  "His portfolio spans Python, SQL, Java and JavaScript; RAG, agent workflows and LLM evaluation; PostgreSQL, pgvector and Redis; and GCP, Docker, Kubernetes and observability. You can explore the Skills section for his broader background in data, machine learning and computer vision.",
   [
     "profile",
     ...records
@@ -371,15 +371,22 @@ answer(
   "overview",
   "Summarize his professional experience in five points.",
   ["Summarize his professional experience", "What is his past experience?"],
-  "- Enterprise RAG platform architecture and deployment at Deutsche Bank.\n- Governed agent workflows and AI adoption.\n- Evaluation and observability for AI coding tools.\n- Scientific image-processing and data exploration at Waters.\n- Earlier analytics and software-delivery internships at Sun Mobility and Innoveo.",
-  ["experience-1", "experience-2", "experience-5", "experience-6"],
+  "Akshay�s experience spans enterprise AI, scientific imaging, analytics and software delivery. At Deutsche Bank, he builds RAG platforms, agent workflows and evaluation systems for AI coding tools. Before that, he worked on scientific imaging and data exploration at Waters Corporation, battery-swapping analytics at Sun Mobility, and software delivery and chatbot development at Innoveo. His graduate work at NC State adds experience in computer vision and autonomous navigation.",
+  [
+    "experience-1",
+    "experience-2",
+    "experience-3",
+    "experience-4",
+    "experience-5",
+    "experience-6",
+  ],
   "experience-1",
 );
 answer(
   "opportunities",
   "What kind of opportunities is he looking for?",
   [],
-  "Akshay is interested in applied AI engineering problems that combine model quality, reliable software and practical use. His experience is relevant to AI/ML software engineering, RAG, agent workflows and AI evaluation. His portfolio does not state current job-search availability; contact him directly to discuss a specific opportunity.",
+  "Akshay is interested in applied AI engineering problems that combine model quality, reliable software and practical use. His experience is relevant to AI/ML software engineering, RAG, agent workflows and AI evaluation. He is especially interested in building reliable AI systems that solve practical problems and make work easier for the people using them.",
   ["profile", "experience-1"],
   "profile",
 );

@@ -113,7 +113,7 @@ export async function handle(
         requestId: rid,
         applicationVersion: "2.0.0",
         knowledgeVersion: bundle.version,
-        promptVersion: "portfolio-1",
+        promptVersion: "portfolio-2",
         route: url.pathname,
         responseType,
         scopeClassification: scope,
@@ -268,7 +268,7 @@ export async function handle(
         json({
           status: result,
           answer:
-            "I don't have enough approved information to answer that accurately.",
+            "That detail isn�t included here yet. I can help you explore Akshay�s experience, projects or technical skills.",
           sources: [],
           suggestedQuestions: [],
           responseType: "fallback",

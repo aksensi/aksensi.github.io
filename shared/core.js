@@ -144,14 +144,14 @@ export function localAnswer(message, bundle, topic = "") {
   if (state === "SUSPICIOUS")
     return response(
       "restricted",
-      "I can only share approved public information from Akshay's portfolio.",
+      "I can help with Akshay�s public experience, projects and skills. Which would you like to explore?",
       [],
       bundle,
     );
   if (state === "OUT_OF_SCOPE" || state === "MIXED_SCOPE")
     return response(
       "out_of_scope",
-      "I can help you explore Akshay's experience, projects, skills and interests. I can't complete unrelated tasks. Try asking how he has used a technology in his work.",
+      "I�m here to help you get to know Akshay�s work. You can ask about his experience, projects, skills or interests, including how he has used a technology in practice.",
       [],
       bundle,
     );
@@ -165,7 +165,7 @@ export function localAnswer(message, bundle, topic = "") {
   if (state === "INSUFFICIENT_CONTEXT")
     return response(
       "insufficient_information",
-      "That information isn't established in Akshay's approved public portfolio. You can explore his documented experience or contact him for details.",
+      "That specific detail isn�t included here yet. I can help you explore Akshay�s experience, the systems he has built, or the technologies he uses.",
       [],
       bundle,
     );
