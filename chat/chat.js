@@ -129,7 +129,9 @@ function setBusy(value) {
   send.disabled = value;
   input.disabled = value;
   form.setAttribute("aria-busy", String(value));
-  send.textContent = value ? "Thinking..." : "Send";
+  send.setAttribute("aria-busy", String(value));
+  send.setAttribute("aria-label", value ? "Preparing answer" : "Send question");
+  send.title = value ? "Preparing answer" : "Send question";
 }
 function fallback(question) {
   const records = retrieve(question, bundle, topic).slice(0, 1);
