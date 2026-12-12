@@ -564,3 +564,18 @@
   display: flex;
   width: fit-content;
 }
+
+.composer-controls #send {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.composer-controls #send svg {
+  display: block;
+}
