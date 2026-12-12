@@ -12,3 +12,14 @@ CREATE TABLE IF NOT EXISTS recommendations (
 CREATE INDEX IF NOT EXISTS recommendations_created ON recommendations(created_at);
 CREATE INDEX IF NOT EXISTS recommendations_ip_created ON recommendations(ip_hash,created_at);
 CREATE INDEX IF NOT EXISTS recommendations_status ON recommendations(status);
+
+CREATE TABLE IF NOT EXISTS recommendation_email (
+ recommendation_id TEXT PRIMARY KEY REFERENCES recommendations(id) ON DELETE CASCADE,
+ state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','sending','sent')),
+ attempts INTEGER NOT NULL DEFAULT 0,
+ next_attempt INTEGER NOT NULL DEFAULT 0,
+ lease_until INTEGER NOT NULL DEFAULT 0,
+ sent_at INTEGER,
+ last_code TEXT
+);
+CREATE INDEX IF NOT EXISTS recommendation_email_due ON recommendation_email(state,next_attempt);

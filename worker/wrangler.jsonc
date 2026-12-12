@@ -37,9 +37,11 @@
     "GLOBAL_DAILY_TOKEN_BUDGET": "2000000",
     "MAX_OUTPUT_TOKENS": "400",
     "MODEL_TIMEOUT_MS": "15000",
-    "ALLOWED_ORIGINS": "https://akshayvijaykhanna.pages.dev",
-    "TURNSTILE_HOSTNAMES": "akshayvijaykhanna.pages.dev",
-    "AI_ALLOWED_COUNTRIES": "US"
+    "ALLOWED_ORIGINS": "https://akshayvijaykhanna.dev,https://akshayvijaykhanna.pages.dev",
+    "TURNSTILE_HOSTNAMES": "akshayvijaykhanna.dev,akshayvijaykhanna.pages.dev",
+    "AI_ALLOWED_COUNTRIES": "US",
+    "NOTIFICATION_FROM": "notifications@akshayvijaykhanna.dev",
+    "NOTIFICATION_TO": "akshayvijaykhanna@gmail.com"
   },
   "d1_databases": [
     {
@@ -47,5 +49,16 @@
       "database_name": "akshay-recommendations",
       "database_id": "1b6d839b-95a7-42ac-a351-9b5b05cd2d57"
     }
-  ]
+  ],
+  "send_email": [
+    {
+      "name": "RECOMMENDATION_EMAIL",
+      "destination_address": "akshayvijaykhanna@gmail.com"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  }
 }

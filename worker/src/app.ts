@@ -96,7 +96,11 @@ function region(request: Request, env: Env) {
 export async function handle(
   request: Request,
   env: Env,
-  deps: { fetch?: typeof fetch; provider?: AIProvider } = {},
+  deps: {
+    fetch?: typeof fetch;
+    provider?: AIProvider;
+    waitUntil?: (promise: Promise<unknown>) => void;
+  } = {},
 ) {
   const started = Date.now(),
     url = new URL(request.url);
@@ -163,7 +167,12 @@ export async function handle(
         },
       });
     if (url.pathname === "/api/recommendations")
-      return handleRecommendation(request, env, deps.fetch || fetch);
+      return handleRecommendation(
+        request,
+        env,
+        deps.fetch || fetch,
+        deps.waitUntil,
+      );
     if (request.method !== "POST")
       return finish(error("INVALID_REQUEST", 405, rid));
     if (!["/api/session", "/api/chat", "/api/reset"].includes(url.pathname))

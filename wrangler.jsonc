@@ -13,7 +13,7 @@
     "preview": {
       "services": [],
       "vars": {
-        "SITE_URL": "https://akshayvijaykhanna.pages.dev",
+        "SITE_URL": "https://akshayvijaykhanna.dev",
         "PUBLIC_LIVE_AI": "false",
         "PUBLIC_TURNSTILE_SITE_KEY": "",
         "INDEX_SITE": "false",
@@ -22,7 +22,7 @@
     }
   },
   "vars": {
-    "SITE_URL": "https://akshayvijaykhanna.pages.dev",
+    "SITE_URL": "https://akshayvijaykhanna.dev",
     "PUBLIC_LIVE_AI": "true",
     "PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGrj0QMfXiXhAy3L",
     "INDEX_SITE": "false",

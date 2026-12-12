@@ -137,3 +137,6 @@
 !/worker/recommendations.sql
 !/tests/recommendations.test.mjs
 !/tests/semantic-routing.test.mjs
+
+!/worker/src/notifications.ts
+!/tests/notifications.test.mjs

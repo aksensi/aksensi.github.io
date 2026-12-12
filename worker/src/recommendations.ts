@@ -1,3 +1,4 @@
+import { deliverNotifications } from "./notifications.ts";
 import { AppError, readBody, keyedHash, digest } from "./security.ts";
 type Env = Record<string, any>;
 const json = (value: unknown, status = 200) =>
@@ -62,6 +63,7 @@ export async function handleRecommendation(
   request: Request,
   env: Env,
   send: typeof fetch = fetch,
+  waitUntil?: (promise: Promise<unknown>) => void,
 ) {
   try {
     const origin = request.headers.get("Origin");
@@ -177,9 +179,20 @@ export async function handleRecommendation(
           start,
           tokenHash,
         ),
+      db
+        .prepare(
+          "INSERT OR IGNORE INTO recommendation_email (recommendation_id) SELECT id FROM recommendations WHERE id=?",
+        )
+        .bind(id),
     ]);
     if (!results[1].meta.changes)
       throw new AppError("RECOMMENDATION_LIMIT", 429);
+    const notify = deliverNotifications(env, id).catch(() => ({
+      sent: 0,
+      failed: 1,
+    }));
+    if (waitUntil) waitUntil(notify);
+    else await notify;
     return json(
       {
         status: "received",

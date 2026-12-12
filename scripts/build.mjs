@@ -94,6 +94,10 @@ for (const page of [
     "</head>",
     `<link rel="canonical" href="${origin}${path}"><meta property="og:url" content="${origin}${path}"></head>`,
   );
+  html = html.replace(
+    /https:\/\/(?:aksensi\.github\.io|akshayvijaykhanna\.pages\.dev)(?=\/assets\/)/g,
+    origin,
+  );
   if (process.env.INDEX_SITE !== "true" && !html.includes('name="robots"'))
     html = html.replace(
       "</head>",

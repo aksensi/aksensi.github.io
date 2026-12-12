@@ -55,6 +55,16 @@ function setup() {
         async first() {
           return sql.prepare(query).get(...this.values) || null;
         },
+        async all() {
+          return { results: sql.prepare(query).all(...this.values) };
+        },
+        async run() {
+          return {
+            meta: {
+              changes: Number(sql.prepare(query).run(...this.values).changes),
+            },
+          };
+        },
       };
     },
     async batch(statements) {
@@ -265,5 +275,30 @@ test("Built form requires name, role and recommendation, with LinkedIn optional 
     )[1];
     assert(nav.indexOf("/portfolio.html") < nav.indexOf("/outside.html"));
     assert(nav.indexOf("/outside.html") < nav.indexOf("/recommend.html"));
+  }
+});
+
+test("Email delivery failure does not lose a submitted recommendation or report failure", async () => {
+  const t = setup();
+  t.env.NOTIFICATION_FROM = "notifications@example.test";
+  t.env.NOTIFICATION_TO = "owner@example.test";
+  t.env.RECOMMENDATION_EMAIL = {
+    send: async () => {
+      throw Error("Temporary email outage");
+    },
+  };
+  try {
+    const r = await request(t);
+    assert.equal(r.status, 201);
+    assert.equal(
+      t.sql.prepare("SELECT COUNT(*) AS n FROM recommendations").get().n,
+      1,
+    );
+    const job = t.sql.prepare("SELECT * FROM recommendation_email").get();
+    assert.equal(job.state, "pending");
+    assert.equal(job.attempts, 1);
+    assert.equal(job.last_code, "DELIVERY_FAILED");
+  } finally {
+    t.sql.close();
   }
 });

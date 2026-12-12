@@ -73,3 +73,20 @@ The inbox is the private D1 database **akshay-recommendations**, bound only to t
 Dashboard inbox: https://dash.cloudflare.com/180219357d8f85864dc4dae0964c7226/workers/d1/databases/1b6d839b-95a7-42ac-a351-9b5b05cd2d57/studio
 
 Local static preview deliberately does not submit to production or pretend a submission succeeded. Submission endpoint tests use an isolated in-memory SQLite database and simulated Turnstile responses; no fake recommendations are sent to the production inbox.
+
+
+## Email notifications and custom domain
+
+The primary site is https://akshayvijaykhanna.dev. Production pages.dev links redirect to the primary site, while the API temporarily permits both owned origins for cached clients. The existing Managed Turnstile widget must include the new hostname; no wildcard or challenge-mode change is required.
+
+Cloudflare Email Sending is onboarded for akshayvijaykhanna.dev with SPF, DKIM, DMARC and bounce DNS records. The Worker `RECOMMENDATION_EMAIL` binding is restricted to the owner's verified Gmail destination. Sender is notifications@akshayvijaykhanna.dev. Recipient and sender come from deployment configuration, never form input. No Gmail password, extra API key or paid plan is needed. The notification contains name, role, recommendation, optional LinkedIn URL, submission ID and a link to the authenticated Cloudflare inbox. It does not approve or publish the recommendation. Reply-by-email approval is not implemented.
+
+A `recommendation_email` row is created in the same D1 transaction as each recommendation. Sending runs through `waitUntil` after storage; failure does not reject or lose the saved recommendation. A private scheduled job retries due notifications every 15 minutes, up to 8 attempts, with atomic five-minute delivery leases. A crash between provider acceptance and marking a row sent can produce a duplicate notification; this is an at-least-once queue. No submitted text or email-provider error body is logged. The scheduled job also removes expired unpublished recommendations after 180 days and sent delivery rows after 30 days. Delivered emails have the recipient's mailbox retention.
+
+In the private D1 Console, inspect delivery status using:
+
+```sql
+SELECT recommendation_id,state,attempts,next_attempt,sent_at,last_code FROM recommendation_email ORDER BY next_attempt;
+```
+
+After resolving a delivery issue, manually reset a specific failed row's attempts and next_attempt in the authenticated console. This never changes recommendation approval. Never expose this table through public routes. New schema additions are additive and in worker/recommendations.sql.
