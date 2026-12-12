@@ -189,7 +189,7 @@ async function challenge() {
     window.turnstile?.reset(widget);
     return;
   }
-  if (!window.turnstile) {
+  if (typeof window.turnstile?.render !== "function") {
     if (verificationPending) return;
     verificationPending = true;
     try {

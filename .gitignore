@@ -126,3 +126,5 @@
 !/scripts/testimonials-preview.mjs
 !/tests/testimonials.test.mjs
 !/docs/TESTIMONIALS.md
+
+!/tests/chat-verification.test.mjs
